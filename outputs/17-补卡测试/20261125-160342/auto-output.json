@@ -1,0 +1,1654 @@
+{
+  "contract_version": "0.1",
+  "request_id": "98d4d97f-f1ed-432e-a0eb-65a8550af772",
+  "status": "ready_for_match",
+  "request": {
+    "text": "按日期区间列出每一次补卡业务：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+    "tenant": "851315",
+    "default_database": "db_yzl2_tenant_851315",
+    "result_databases": [
+      "db_yzl2_tenant_851315",
+      "db_user_center"
+    ],
+    "evidence_refs": [
+      "input",
+      "request_text",
+      "chifeng_context",
+      "relations"
+    ],
+    "initial_request": "按日期区间列出每一次补卡业务：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+    "clarification_result": {
+      "answer_type": "rewritten_question",
+      "content": "按日期区间列出每一次补卡业务，展示项包括：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。"
+    },
+    "confirmed_answers": []
+  },
+  "graph_hints": {
+    "tables": [
+      {
+        "ref": "card",
+        "role": "补卡业务流水",
+        "use": "结果取数",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_card_record"
+          }
+        },
+        "column_names": [
+          "client_no",
+          "client_name",
+          "card_no",
+          "remark",
+          "created_by",
+          "created_date",
+          "busi_type"
+        ],
+        "evidence_refs": [
+          "projection",
+          "relations",
+          "filters"
+        ]
+      },
+      {
+        "ref": "client",
+        "role": "展示客户资料",
+        "use": "结果取数",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_arc_client_info"
+          }
+        },
+        "column_names": [
+          "client_no",
+          "client_name",
+          "address",
+          "card_no",
+          "water_model"
+        ],
+        "evidence_refs": [
+          "projection",
+          "relations",
+          "filters"
+        ]
+      },
+      {
+        "ref": "client_price",
+        "role": "客户价格关联",
+        "use": "结果取数",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_arc_client_price"
+          }
+        },
+        "column_names": [
+          "client_no",
+          "algorithm_no"
+        ],
+        "evidence_refs": [
+          "relations"
+        ]
+      },
+      {
+        "ref": "price",
+        "role": "水价算法名称",
+        "use": "结果取数",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_alg_fee_price"
+          }
+        },
+        "column_names": [
+          "algorithm_no",
+          "algorithm_name"
+        ],
+        "evidence_refs": [
+          "projection",
+          "relations",
+          "filters"
+        ]
+      },
+      {
+        "ref": "operator",
+        "role": "办理补卡的操作员",
+        "use": "结果取数",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_user_center",
+            "table": "tb_sys_user"
+          }
+        },
+        "column_names": [
+          "id",
+          "real_name"
+        ],
+        "evidence_refs": [
+          "projection",
+          "relations"
+        ]
+      }
+    ],
+    "joins": [
+      {
+        "ref": "card_client",
+        "left_table_ref": "card",
+        "right_table_ref": "client",
+        "selector": {
+          "type": "X.JoinSpecification",
+          "properties": {
+            "left_type": "D.tb_card_record",
+            "right_type": "D.tb_arc_client_info",
+            "keys": [
+              [
+                "client_no",
+                "client_no"
+              ]
+            ],
+            "scope_keys": []
+          }
+        },
+        "join_kind": "inner",
+        "purpose": "卡业务补客户资料",
+        "evidence_refs": [
+          "relations"
+        ]
+      },
+      {
+        "ref": "client_price_link",
+        "left_table_ref": "client",
+        "right_table_ref": "client_price",
+        "selector": {
+          "type": "X.JoinSpecification",
+          "properties": {
+            "left_type": "D.tb_arc_client_info",
+            "right_type": "D.tb_arc_client_price",
+            "keys": [
+              [
+                "client_no",
+                "client_no"
+              ]
+            ],
+            "scope_keys": []
+          }
+        },
+        "join_kind": "inner",
+        "purpose": "客户的水价编号",
+        "evidence_refs": [
+          "relations"
+        ]
+      },
+      {
+        "ref": "price_name",
+        "left_table_ref": "client_price",
+        "right_table_ref": "price",
+        "selector": {
+          "type": "X.JoinSpecification",
+          "properties": {
+            "left_type": "D.tb_arc_client_price",
+            "right_type": "D.tb_alg_fee_price",
+            "keys": [
+              [
+                "algorithm_no",
+                "algorithm_no"
+              ]
+            ],
+            "scope_keys": []
+          }
+        },
+        "join_kind": "inner",
+        "purpose": "由算法编号取用水类别",
+        "evidence_refs": [
+          "relations"
+        ]
+      },
+      {
+        "ref": "card_operator",
+        "left_table_ref": "card",
+        "right_table_ref": "operator",
+        "selector": {
+          "type": "X.JoinSpecification",
+          "properties": {
+            "left_type": "D.tb_card_record",
+            "right_type": "D.tb_sys_user",
+            "keys": [
+              [
+                "created_by",
+                "id"
+              ]
+            ],
+            "scope_keys": []
+          }
+        },
+        "join_kind": "inner",
+        "purpose": "从办卡事件的创建人取操作员姓名",
+        "evidence_refs": [
+          "relations"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "mode": "复现当前赤峰补卡报表",
+    "grain": "逐笔业务展示，按九个输出列整行去重，另含一条合计",
+    "parameters": [
+      {
+        "name": "st_date",
+        "required": true,
+        "binding": "调用方提供",
+        "meaning": "日期区间起值"
+      },
+      {
+        "name": "end_date",
+        "required": true,
+        "binding": "调用方提供",
+        "meaning": "日期区间止值"
+      },
+      {
+        "name": "address",
+        "required": false,
+        "field": "client.address",
+        "apply_when": "非 NULL 且非空字符串",
+        "comparison": "eq"
+      },
+      {
+        "name": "hh",
+        "required": false,
+        "field": "client.client_no",
+        "apply_when": "非 NULL 且非空字符串",
+        "comparison": "eq"
+      },
+      {
+        "name": "hm",
+        "required": false,
+        "field": "card.client_name",
+        "apply_when": "非 NULL 且非空字符串",
+        "comparison": "eq"
+      },
+      {
+        "name": "kh",
+        "required": false,
+        "field": "client.card_no",
+        "apply_when": "非 NULL 且非空字符串",
+        "comparison": "eq"
+      },
+      {
+        "name": "czy",
+        "required": false,
+        "field": "card.created_by",
+        "apply_when": "非 NULL 且非空字符串",
+        "comparison": "eq"
+      },
+      {
+        "name": "yslx",
+        "required": false,
+        "field": "client.water_model",
+        "apply_when": "非 NULL 且非空字符串",
+        "comparison": "eq"
+      }
+    ],
+    "steps": [
+      {
+        "id": "joined",
+        "op": "join",
+        "inputs": [],
+        "args": {
+          "base_table_ref": "card",
+          "join_refs": [
+            "card_client",
+            "client_price_link",
+            "price_name",
+            "card_operator"
+          ]
+        },
+        "evidence_refs": [
+          "relations"
+        ]
+      },
+      {
+        "id": "filtered",
+        "op": "filter",
+        "inputs": [
+          "joined"
+        ],
+        "args": {
+          "all": [
+            {
+              "op": "eq",
+              "field": "card.busi_type",
+              "literal": 3
+            },
+            {
+              "op": "between_inclusive",
+              "field": "card.created_date",
+              "parameters": [
+                "st_date",
+                "end_date"
+              ]
+            },
+            {
+              "op": "ne",
+              "field": "price.algorithm_name",
+              "literal": "低保水费"
+            }
+          ],
+          "optional_equalities": {
+            "address": "client.address",
+            "hh": "client.client_no",
+            "hm": "card.client_name",
+            "kh": "client.card_no",
+            "czy": "card.created_by",
+            "yslx": "client.water_model"
+          },
+          "optional_condition": "相应参数非 NULL 且非空字符串时应用"
+        },
+        "evidence_refs": [
+          "filters"
+        ]
+      },
+      {
+        "id": "projected",
+        "op": "project",
+        "inputs": [
+          "filtered"
+        ],
+        "args": {
+          "ordered_columns": [
+            {
+              "name": "户号",
+              "field": "client.client_no"
+            },
+            {
+              "name": "户名",
+              "field": "client.client_name"
+            },
+            {
+              "name": "地址",
+              "field": "client.address"
+            },
+            {
+              "name": "旧卡号",
+              "field": "card.card_no"
+            },
+            {
+              "name": "用水类别",
+              "field": "price.algorithm_name"
+            },
+            {
+              "name": "手续费",
+              "literal": 30,
+              "unit": "元/展示明细行",
+              "scope": "仅复现当前报表"
+            },
+            {
+              "name": "补卡时间",
+              "field": "card.created_date"
+            },
+            {
+              "name": "操作员",
+              "field": "operator.real_name"
+            },
+            {
+              "name": "补卡备注",
+              "field": "card.remark"
+            }
+          ]
+        },
+        "evidence_refs": [
+          "projection"
+        ]
+      },
+      {
+        "id": "detail",
+        "op": "distinct",
+        "inputs": [
+          "projected"
+        ],
+        "args": {
+          "columns": [
+            "户号",
+            "户名",
+            "地址",
+            "旧卡号",
+            "用水类别",
+            "手续费",
+            "补卡时间",
+            "操作员",
+            "补卡备注"
+          ]
+        },
+        "evidence_refs": [
+          "projection"
+        ]
+      },
+      {
+        "id": "totals",
+        "op": "aggregate",
+        "inputs": [
+          "detail"
+        ],
+        "args": {
+          "metrics": [
+            {
+              "name": "手续费合计",
+              "op": "sum",
+              "column": "手续费",
+              "on_empty": null
+            },
+            {
+              "name": "补卡笔数",
+              "op": "count_rows",
+              "on_empty": 0
+            }
+          ]
+        },
+        "evidence_refs": [
+          "totals_sql"
+        ]
+      },
+      {
+        "id": "result",
+        "op": "union_all",
+        "inputs": [
+          "detail",
+          "totals"
+        ],
+        "args": {
+          "total_row_in_detail_column_order": [
+            {
+              "literal": "合计"
+            },
+            {
+              "literal": ""
+            },
+            {
+              "literal": ""
+            },
+            {
+              "literal": ""
+            },
+            {
+              "literal": ""
+            },
+            {
+              "metric": "手续费合计"
+            },
+            {
+              "literal": ""
+            },
+            {
+              "metric": "补卡笔数"
+            },
+            {
+              "literal": ""
+            }
+          ]
+        },
+        "evidence_refs": [
+          "totals_sql"
+        ]
+      }
+    ],
+    "calculation_preview": {
+      "symbol": "n",
+      "meaning": "步骤 detail 输出的行数",
+      "actual_n": null,
+      "count_expr": "n",
+      "fee_expr_if_n_positive": "30 × n",
+      "currency": "CNY",
+      "fee_if_n_zero": null
+    },
+    "presentation": {
+      "output_columns": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "pagination": "db.page 对含合计行的结果分页",
+      "count_display_column": "操作员",
+      "explicit_order_by": false,
+      "evidence_refs": [
+        "presentation",
+        "totals_sql"
+      ]
+    },
+    "auxiliary_lookups": [
+      {
+        "purpose": "操作员下拉",
+        "database": "db_user_center",
+        "table": "tb_sys_user",
+        "key_name": "sfy",
+        "report_parameter": "czy",
+        "option_value": "id",
+        "display": "real_name 为空时取 username",
+        "filters": [
+          "IFNULL(deleted,0)=0",
+          "tenant_id 取下拉租户参数，原默认 851315"
+        ],
+        "evidence_refs": [
+          "options"
+        ]
+      },
+      {
+        "purpose": "用水性质下拉",
+        "database": "db_yzl2_tenant_851315",
+        "table": "tb_alg_fee_price",
+        "key_name": "ysxz",
+        "report_parameter": "yslx",
+        "option_value": "algorithm_no",
+        "display": "algorithm_name",
+        "filters": [
+          "deleted=0"
+        ],
+        "actual_filter_field": "client.water_model",
+        "evidence_refs": [
+          "options",
+          "filters"
+        ]
+      }
+    ],
+    "parsed_sql_blocks": [
+      {
+        "tables": [
+          "db_user_center.tb_sys_user",
+          "db_yzl2_tenant_851315.tb_alg_fee_price",
+          "db_yzl2_tenant_851315.tb_arc_client_info",
+          "db_yzl2_tenant_851315.tb_arc_client_price",
+          "db_yzl2_tenant_851315.tb_card_record"
+        ],
+        "operations": [
+          "union_all",
+          "distinct",
+          "sum",
+          "count"
+        ],
+        "projections": [
+          {
+            "name": "户号",
+            "expression": "'合计'"
+          },
+          {
+            "name": "户名",
+            "expression": "''"
+          },
+          {
+            "name": "地址",
+            "expression": "''"
+          },
+          {
+            "name": "旧卡号",
+            "expression": "''"
+          },
+          {
+            "name": "用水类别",
+            "expression": "''"
+          },
+          {
+            "name": "补卡时间",
+            "expression": "''"
+          },
+          {
+            "name": "补卡备注",
+            "expression": "''"
+          },
+          {
+            "name": "手续费",
+            "expression": "30"
+          }
+        ],
+        "joins": [
+          {
+            "scope": 0,
+            "target": "t2",
+            "target_source": "db_yzl2_tenant_851315.tb_arc_client_info",
+            "kind": "inner",
+            "on": "t1.client_no = t2.client_no"
+          },
+          {
+            "scope": 0,
+            "target": "t4",
+            "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+            "kind": "inner",
+            "on": "t4.client_no = t2.client_no"
+          },
+          {
+            "scope": 0,
+            "target": "t3",
+            "target_source": "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "kind": "inner",
+            "on": "t3.algorithm_no = t4.algorithm_no"
+          },
+          {
+            "scope": 0,
+            "target": "t9",
+            "target_source": "db_user_center.tb_sys_user",
+            "kind": "inner",
+            "on": "t9.id = t1.created_by"
+          }
+        ],
+        "scopes": [
+          {
+            "id": 0,
+            "physical_sources": {
+              "t1": "db_yzl2_tenant_851315.tb_card_record",
+              "t2": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "t4": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "t3": "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "t9": "db_user_center.tb_sys_user"
+            },
+            "derived_sources": {},
+            "where": "t1.busi_type = 3 AND t1.created_date BETWEEN :st_date AND :end_date AND t3.algorithm_name <> '低保水费' AND t2.address = :address AND t2.client_no = :hh AND t1.client_name = :hm AND t2.card_no = :kh AND t1.created_by = :czy AND t2.water_model = :yslx",
+            "group_by": []
+          },
+          {
+            "id": 1,
+            "physical_sources": {},
+            "derived_sources": {
+              "base": 0
+            },
+            "where": null,
+            "group_by": []
+          },
+          {
+            "id": 2,
+            "physical_sources": {},
+            "derived_sources": {
+              "base": 0
+            },
+            "where": null,
+            "group_by": []
+          },
+          {
+            "id": 3,
+            "physical_sources": {},
+            "derived_sources": {},
+            "where": null,
+            "group_by": []
+          }
+        ],
+        "optional_conditions": [
+          {
+            "guard": "address != null && address != ''",
+            "fragment": "and t2.address = :address"
+          },
+          {
+            "guard": "hh != null && hh != ''",
+            "fragment": "and t2.client_no = :hh"
+          },
+          {
+            "guard": "hm != null && hm != ''",
+            "fragment": "and t1.client_name = :hm"
+          },
+          {
+            "guard": "kh != null && kh != ''",
+            "fragment": "and t2.card_no = :kh"
+          },
+          {
+            "guard": "czy != null && czy != ''",
+            "fragment": "and t1.created_by = :czy"
+          },
+          {
+            "guard": "yslx != null && yslx != ''",
+            "fragment": "and t2.water_model = :yslx"
+          }
+        ],
+        "bound_parameters": [
+          "address",
+          "czy",
+          "end_date",
+          "hh",
+          "hm",
+          "kh",
+          "st_date",
+          "yslx"
+        ],
+        "role": "result",
+        "evidence_refs": [
+          "case-17-145-193"
+        ]
+      }
+    ],
+    "reasoning_steps": [
+      {
+        "order": 1,
+        "title": "取补卡流水",
+        "text": "1. **取补卡流水**：以 `tb_card_record` 为事实表，`busi_type = 3`（按业务命名推断为补卡），按 `created_date` 限定区间。",
+        "section": "2.2",
+        "start_char": 1542,
+        "end_char": 1629,
+        "line": 66,
+        "evidence_refs": [
+          "case-17-66-66"
+        ]
+      },
+      {
+        "order": 2,
+        "title": "补客户与水价信息",
+        "text": "2. **补客户与水价信息**：内连客户档案 `tb_arc_client_info`（户号、户名、地址）、客户水价 `tb_arc_client_price`、水价算法 `tb_alg_fee_price`（用水类别），内连 `db_user_center.tb_sys_user`（按 `created_by` 取操作员）。",
+        "section": "2.2",
+        "start_char": 1630,
+        "end_char": 1794,
+        "line": 67,
+        "evidence_refs": [
+          "case-17-67-67"
+        ]
+      },
+      {
+        "order": 3,
+        "title": "固定手续费与业务排除",
+        "text": "3. **固定手续费与业务排除**：手续费直接写常量 `30`；旧卡号取 `t1.card_no`；排除用水类别为「低保水费」的客户；对整行 `distinct` 去重。",
+        "section": "2.2",
+        "start_char": 1795,
+        "end_char": 1880,
+        "line": 68,
+        "evidence_refs": [
+          "case-17-68-68"
+        ]
+      },
+      {
+        "order": 4,
+        "title": "可选条件与合计",
+        "text": "4. **可选条件与合计**：6 个 `?{}` 条件（地址、户号、户名、卡号、操作员、用水性质），最后 `union all` 一行合计，交 `db.page(sql)` 分页。",
+        "section": "2.2",
+        "start_char": 1881,
+        "end_char": 1971,
+        "line": 69,
+        "evidence_refs": [
+          "case-17-69-69"
+        ]
+      }
+    ],
+    "reasoning_notes": [
+      {
+        "text": "> 代码里没有\"补卡\"字典或类型名称，`busi_type = 3` 是唯一判据；该常量含义需业务确认。",
+        "section": "2.2",
+        "start_char": 1973,
+        "end_char": 2025,
+        "line": 71,
+        "evidence_refs": [
+          "case-17-71-71"
+        ]
+      }
+    ],
+    "applied_rules": []
+  },
+  "evidence": [
+    {
+      "id": "chifeng_context",
+      "origin": "调用方上下文",
+      "source": "用户指定的赤峰案例本机连接上下文"
+    },
+    {
+      "id": "request_text",
+      "origin": "需求原文",
+      "source": "sources/17.md",
+      "section": "1.1",
+      "lines": [
+        27,
+        29
+      ]
+    },
+    {
+      "id": "projection",
+      "origin": "SQL原文",
+      "source": "sources/17.md",
+      "section": "3",
+      "lines": [
+        145,
+        155
+      ]
+    },
+    {
+      "id": "relations",
+      "origin": "SQL原文",
+      "source": "sources/17.md",
+      "section": "3",
+      "lines": [
+        156,
+        160
+      ]
+    },
+    {
+      "id": "filters",
+      "origin": "SQL原文",
+      "source": "sources/17.md",
+      "section": "3",
+      "lines": [
+        161,
+        169
+      ]
+    },
+    {
+      "id": "totals_sql",
+      "origin": "SQL原文",
+      "source": "sources/17.md",
+      "section": "3",
+      "lines": [
+        170,
+        193
+      ]
+    },
+    {
+      "id": "options",
+      "origin": "报表配置",
+      "source": "sources/17.md",
+      "section": "2.5",
+      "lines": [
+        108,
+        131
+      ]
+    },
+    {
+      "id": "presentation",
+      "origin": "报表配置",
+      "source": "sources/17.md",
+      "section": "2.6",
+      "lines": [
+        133,
+        138
+      ]
+    },
+    {
+      "id": "input",
+      "origin": "需求原文",
+      "source": "request.initial_request"
+    },
+    {
+      "id": "case-17-145-193",
+      "origin": "SQL原文",
+      "source": "sources/17.md",
+      "lines": [
+        145,
+        193
+      ]
+    },
+    {
+      "id": "case-17-66-66",
+      "origin": "报表配置",
+      "source": "sources/17.md",
+      "lines": [
+        66,
+        66
+      ]
+    },
+    {
+      "id": "case-17-67-67",
+      "origin": "报表配置",
+      "source": "sources/17.md",
+      "lines": [
+        67,
+        67
+      ]
+    },
+    {
+      "id": "case-17-68-68",
+      "origin": "报表配置",
+      "source": "sources/17.md",
+      "lines": [
+        68,
+        68
+      ]
+    },
+    {
+      "id": "case-17-69-69",
+      "origin": "报表配置",
+      "source": "sources/17.md",
+      "lines": [
+        69,
+        69
+      ]
+    },
+    {
+      "id": "case-17-71-71",
+      "origin": "报表配置",
+      "source": "sources/17.md",
+      "lines": [
+        71,
+        71
+      ]
+    }
+  ],
+  "open_items": [
+    "图谱侧需在本请求规定的两个库中返回匹配端点及其证据，尚无已匹配节点 ID。",
+    "30 元、类型码 3 和低保排除有本报表 SQL 依据。公司的通用政策及有效期仍待业务确认。",
+    "一个户号可能连接多个水价条目，业务事件唯一性仍需核定。旧卡号展示列与卡号筛选列、户名展示列与户名筛选列分别保留。"
+  ],
+  "match_trace": {
+    "case_ids": [
+      "17"
+    ],
+    "rule_ids": [],
+    "binding_state": "awaiting_graph",
+    "selection": "reviewed_full_request",
+    "planning_mode": "templates"
+  },
+  "channel_trace": {
+    "selected": "original",
+    "reason": "reviewed_original_without_new_answers",
+    "clarification_source": "latest",
+    "provisional": false
+  },
+  "channels": {
+    "original": {
+      "status": "ready_for_match",
+      "plan_ref": "#"
+    },
+    "clarified": {
+      "status": "ready_for_match",
+      "plan": {
+        "contract_version": "0.1",
+        "request_id": "62ef9634-52c1-4593-b864-bb992c4f10b8",
+        "status": "ready_for_match",
+        "request": {
+          "text": "按日期区间列出每一次补卡业务，展示项包括：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [
+            "db_yzl2_tenant_851315",
+            "db_user_center"
+          ],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [
+            {
+              "ref": "t2",
+              "role": "智能表操作记录",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_card_record"
+                }
+              },
+              "column_names": [
+                "busi_type",
+                "card_no",
+                "client_no",
+                "created_by",
+                "created_date",
+                "remark"
+              ],
+              "evidence_refs": [
+                "ddl-t2"
+              ]
+            },
+            {
+              "ref": "t4",
+              "role": "用户水卡",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_arc_client_info"
+                }
+              },
+              "column_names": [
+                "client_no",
+                "client_name",
+                "address"
+              ],
+              "evidence_refs": [
+                "ddl-t4"
+              ]
+            },
+            {
+              "ref": "t7",
+              "role": "用户子表",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_arc_client_price"
+                }
+              },
+              "column_names": [
+                "client_no",
+                "algorithm_no",
+                "major_port"
+              ],
+              "evidence_refs": [
+                "ddl-t7"
+              ]
+            },
+            {
+              "ref": "t8",
+              "role": "水费单价",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_alg_fee_price"
+                }
+              },
+              "column_names": [
+                "algorithm_no",
+                "algorithm_name"
+              ],
+              "evidence_refs": [
+                "ddl-t8"
+              ]
+            },
+            {
+              "ref": "t1",
+              "role": "tb_sys_user",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_user_center",
+                  "table": "tb_sys_user"
+                }
+              },
+              "column_names": [
+                "id",
+                "real_name"
+              ],
+              "evidence_refs": [
+                "ddl-t1"
+              ]
+            }
+          ],
+          "joins": [
+            {
+              "ref": "j0",
+              "left_table_ref": "t2",
+              "right_table_ref": "t4",
+              "purpose": "以户号关联客户档案获取户名、地址",
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "ddl-t4",
+                "relation-67168f29336790-0"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "户名、地址",
+                "basis": "历史局部规则",
+                "candidate_keys": [
+                  [
+                    "client_no",
+                    "client_no"
+                  ]
+                ],
+                "structural_basis": null,
+                "scope_candidates": [],
+                "historical_role": "以户号补户名、地址",
+                "operands": {
+                  "left_columns": [
+                    "client_no"
+                  ],
+                  "right_columns": [
+                    "client_no"
+                  ]
+                }
+              },
+              "join_kind": "inner",
+              "selector": {
+                "type": "X.JoinSpecification",
+                "properties": {
+                  "left_type": "D.tb_card_record",
+                  "right_type": "D.tb_arc_client_info",
+                  "keys": [
+                    [
+                      "client_no",
+                      "client_no"
+                    ]
+                  ],
+                  "scope_keys": [],
+                  "review_status": "awaiting_graph"
+                }
+              }
+            },
+            {
+              "ref": "j1",
+              "left_table_ref": "t4",
+              "right_table_ref": "t7",
+              "purpose": "取客户主用水价算法编号",
+              "evidence_refs": [
+                "input",
+                "ddl-t4",
+                "ddl-t7",
+                "relation-3c77d9c8a3385a-0"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "用水类别",
+                "basis": "历史局部规则",
+                "candidate_keys": [
+                  [
+                    "client_no",
+                    "client_no"
+                  ]
+                ],
+                "structural_basis": null,
+                "scope_candidates": [],
+                "historical_role": "取 major_port=1 的客户主价格",
+                "operands": {
+                  "left_columns": [
+                    "client_no"
+                  ],
+                  "right_columns": [
+                    "client_no"
+                  ]
+                }
+              },
+              "join_kind": "left",
+              "selector": {
+                "type": "X.JoinSpecification",
+                "properties": {
+                  "left_type": "D.tb_arc_client_info",
+                  "right_type": "D.tb_arc_client_price",
+                  "keys": [
+                    [
+                      "client_no",
+                      "client_no"
+                    ]
+                  ],
+                  "scope_keys": [],
+                  "review_status": "awaiting_graph"
+                }
+              }
+            },
+            {
+              "ref": "j2",
+              "left_table_ref": "t7",
+              "right_table_ref": "t8",
+              "purpose": "通过算法编号获取用水类别名称",
+              "evidence_refs": [
+                "input",
+                "ddl-t7",
+                "ddl-t8",
+                "relation-9c060e58467bd1-0"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "用水类别",
+                "basis": "历史局部规则",
+                "candidate_keys": [
+                  [
+                    "algorithm_no",
+                    "algorithm_no"
+                  ]
+                ],
+                "structural_basis": null,
+                "scope_candidates": [],
+                "historical_role": "取得用水类别 algorithm_name",
+                "operands": {
+                  "left_columns": [
+                    "algorithm_no"
+                  ],
+                  "right_columns": [
+                    "algorithm_no"
+                  ]
+                }
+              },
+              "join_kind": "inner",
+              "selector": {
+                "type": "X.JoinSpecification",
+                "properties": {
+                  "left_type": "D.tb_arc_client_price",
+                  "right_type": "D.tb_alg_fee_price",
+                  "keys": [
+                    [
+                      "algorithm_no",
+                      "algorithm_no"
+                    ]
+                  ],
+                  "scope_keys": [],
+                  "review_status": "awaiting_graph"
+                }
+              }
+            },
+            {
+              "ref": "j3",
+              "left_table_ref": "t2",
+              "right_table_ref": "t1",
+              "purpose": "取补卡业务创建人作为操作员姓名",
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "ddl-t1",
+                "relation-40d4d7d925b714-0"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "操作员",
+                "basis": "历史局部规则",
+                "candidate_keys": [
+                  [
+                    "created_by",
+                    "id"
+                  ]
+                ],
+                "structural_basis": null,
+                "scope_candidates": [],
+                "historical_role": "跨库取操作员 real_name",
+                "operands": {
+                  "left_columns": [
+                    "created_by"
+                  ],
+                  "right_columns": [
+                    "id"
+                  ]
+                }
+              },
+              "join_kind": "inner",
+              "selector": {
+                "type": "X.JoinSpecification",
+                "properties": {
+                  "left_type": "D.tb_card_record",
+                  "right_type": "D.tb_sys_user",
+                  "keys": [
+                    [
+                      "created_by",
+                      "id"
+                    ]
+                  ],
+                  "scope_keys": [],
+                  "review_status": "awaiting_graph"
+                }
+              }
+            }
+          ],
+          "role_lookups": [
+            {
+              "source_table_ref": "t2",
+              "target_table_ref": "t1",
+              "role": "经办人",
+              "requirement_span": "操作员",
+              "source_columns": [
+                "created_by"
+              ],
+              "display_column": "real_name",
+              "basis": "reviewed_role_relation",
+              "ambiguous_source": false,
+              "rule_id": "relation-40d4d7d925b714",
+              "key_pairs": [
+                [
+                  "created_by",
+                  "id"
+                ]
+              ],
+              "open_items": [],
+              "binding_state": "awaiting_graph",
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "ddl-t1",
+                "relation-40d4d7d925b714-0"
+              ]
+            }
+          ]
+        },
+        "semantics": {
+          "steps": [
+            {
+              "id": "s0",
+              "op": "time_window",
+              "inputs": [],
+              "args": {
+                "requirement_span": "按日期区间",
+                "detail": "对补卡业务流水的创建时间 created_date 按用户输入的日期区间过滤；区间边界（含/不含）待核。",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.created_date"
+                ],
+                "rule_guard": "其他业务时间或不同日界不继承。",
+                "historical_calculation": "补卡事件使用 created_date；原区间是原始起止值。"
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "operation-1a700812c0750e-0"
+              ]
+            },
+            {
+              "id": "s1",
+              "op": "filter",
+              "inputs": [],
+              "args": {
+                "requirement_span": "补卡业务",
+                "detail": "筛选 busi_type=3 的卡业务流水，代表补卡；其他业务类型不纳入。",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.busi_type"
+                ],
+                "rule_guard": "仅补卡；换表、售卡、充值等其他卡业务不得沿用。",
+                "historical_calculation": "补卡事件的流水类型为 busi_type=3。"
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "operation-aa9d9a66bf4eb1-0"
+              ]
+            },
+            {
+              "id": "s2",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "旧卡号",
+                "detail": "补卡明细的旧卡号取 card_no。",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.card_no"
+                ],
+                "rule_guard": "不要取当前客户的最新卡号。",
+                "historical_calculation": "补卡明细的旧卡号取 card_no。"
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "operation-73d66798f79a6f-0"
+              ]
+            },
+            {
+              "id": "s3",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "户号",
+                "detail": "展示户号 client_no。",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.client_no"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2"
+              ]
+            },
+            {
+              "id": "s4",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "户名",
+                "detail": "从客户档案取户名 client_name。",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_arc_client_info.client_name"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t4"
+              ]
+            },
+            {
+              "id": "s5",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "地址",
+                "detail": "从客户档案取用水地址 address。",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_arc_client_info.address"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t4"
+              ]
+            },
+            {
+              "id": "s6",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "用水类别",
+                "detail": "用水类别",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_name"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t8"
+              ]
+            },
+            {
+              "id": "s7",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "补卡时间",
+                "detail": "展示补卡业务创建时间 created_date。",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.created_date"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2"
+              ]
+            },
+            {
+              "id": "s8",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "操作员",
+                "detail": "操作员",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_user_center.tb_sys_user.real_name"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1"
+              ]
+            },
+            {
+              "id": "s9",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "备注",
+                "detail": "展示补卡业务流水备注 remark。",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.remark"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2"
+              ]
+            },
+            {
+              "id": "s10",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "手续费",
+                "detail": "手续费",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": []
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            }
+          ],
+          "pending_steps": [
+            {
+              "op": "sum",
+              "requirement_span": "合计",
+              "reason": "指定的上游运算缺少可追溯的输出。"
+            }
+          ],
+          "mode": "独立业务规则组合",
+          "grain": "每一次补卡业务流水",
+          "partial": true,
+          "applied_rule_ids": [
+            "relation-40d4d7d925b714",
+            "relation-67168f29336790",
+            "relation-3c77d9c8a3385a",
+            "relation-9c060e58467bd1",
+            "operation-1a700812c0750e",
+            "operation-aa9d9a66bf4eb1",
+            "operation-73d66798f79a6f"
+          ]
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "ddl-t2",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_card_record"
+          },
+          {
+            "id": "ddl-t4",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_arc_client_info"
+          },
+          {
+            "id": "ddl-t7",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_arc_client_price"
+          },
+          {
+            "id": "ddl-t8",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_alg_fee_price"
+          },
+          {
+            "id": "ddl-t1",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_user_center.tb_sys_user"
+          },
+          {
+            "id": "relation-40d4d7d925b714-0",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              154,
+              160
+            ]
+          },
+          {
+            "id": "relation-67168f29336790-0",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              156,
+              157
+            ]
+          },
+          {
+            "id": "relation-3c77d9c8a3385a-0",
+            "origin": "SQL原文",
+            "source": "sources/14.md",
+            "lines": [
+              157,
+              159
+            ]
+          },
+          {
+            "id": "relation-9c060e58467bd1-0",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              158,
+              159
+            ]
+          },
+          {
+            "id": "operation-1a700812c0750e-0",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              152,
+              162
+            ]
+          },
+          {
+            "id": "operation-aa9d9a66bf4eb1-0",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              156,
+              163
+            ]
+          },
+          {
+            "id": "operation-73d66798f79a6f-0",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              150,
+              156
+            ]
+          }
+        ],
+        "open_items": [
+          "手续费字段来源未在候选表中明确，需确认取自哪个费用表或卡业务表的具体列。",
+          "日期区间的具体起止边界（含/不含）和用户输入参数未提供。",
+          "用水类别取值路径：tb_arc_client_price.major_port=1 的主用限制是否适用于补卡场景，及是否需要考虑历史有效期。",
+          "操作员显示：使用 tb_card_record.created_by 关联用户表取 real_name 已选边 e3，但补卡业务可能另有经办人字段需核对。",
+          "合计仅涉及手续费金额，需确认是否还需要其他数值列合计。",
+          "“用水类别”所引规则不适用于当前运算或字段，保留需求本身。",
+          "“用水类别”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“操作员”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“手续费”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“合计”指定的上游运算缺少可追溯的输出。"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [
+            "relation-40d4d7d925b714",
+            "relation-67168f29336790",
+            "relation-3c77d9c8a3385a",
+            "relation-9c060e58467bd1",
+            "operation-1a700812c0750e",
+            "operation-aa9d9a66bf4eb1",
+            "operation-73d66798f79a6f"
+          ],
+          "selection": "rules_only",
+          "binding_state": "awaiting_graph",
+          "planning_mode": "rules_only",
+          "diagnostics": []
+        }
+      }
+    }
+  }
+}

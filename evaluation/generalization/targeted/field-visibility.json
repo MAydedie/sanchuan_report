@@ -1,0 +1,569 @@
+{
+  "endpoint": "http://127.0.0.1:8791/v1/preprocess",
+  "scope": "最后一轮局部修复后同题回查，两题各一次。",
+  "predictions": {
+    "C1": {
+      "contract_version": "0.1",
+      "request_id": "305c061a-8de5-4d57-8d0b-748e71ffd324",
+      "status": "ready_for_match",
+      "request": {
+        "text": "沿用补卡记录明细及合计，其他做法均不变，只有手续费改成每笔 47 元；列出经手人，实际去重后明细已确认是 4 笔。",
+        "tenant": "851315",
+        "default_database": "db_yzl2_tenant_851315",
+        "result_databases": [
+          "db_yzl2_tenant_851315"
+        ],
+        "evidence_refs": [
+          "input"
+        ]
+      },
+      "graph_hints": {
+        "tables": [
+          {
+            "ref": "t1",
+            "role": "智能表操作记录",
+            "use": "业务取数候选",
+            "selector": {
+              "type": "X.TableAnchor",
+              "properties": {
+                "database": "db_yzl2_tenant_851315",
+                "table": "tb_card_record"
+              }
+            },
+            "column_names": [
+              "id",
+              "busi_type",
+              "created_by",
+              "last_modified_by",
+              "trade_no",
+              "client_no",
+              "card_no",
+              "meter_no",
+              "buy_date",
+              "settle_way",
+              "fee_id",
+              "amount",
+              "buy_money"
+            ],
+            "evidence_refs": [
+              "ddl-t1"
+            ]
+          }
+        ],
+        "joins": []
+      },
+      "semantics": {
+        "steps": [
+          {
+            "id": "s0",
+            "op": "filter",
+            "inputs": [],
+            "args": {
+              "requirement_span": "补卡",
+              "detail": "按卡业务类型筛选补卡流水；已知规则要求 busi_type=3，具体取值口径待核",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [
+                "db_yzl2_tenant_851315.tb_card_record.busi_type"
+              ],
+              "rule_guard": "仅补卡；换表、售卡、充值等其他卡业务不得沿用。",
+              "historical_calculation": "补卡事件的流水类型为 busi_type=3。"
+            },
+            "evidence_refs": [
+              "input",
+              "ddl-t1",
+              "operation-aa9d9a66bf4eb1-0"
+            ]
+          },
+          {
+            "id": "s1",
+            "op": "project",
+            "inputs": [
+              "s0"
+            ],
+            "args": {
+              "requirement_span": "经手人",
+              "detail": "输出经手人（经办人），取创建人或最后修改人需核对；同时保留明细展示字段",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [
+                "db_yzl2_tenant_851315.tb_card_record.created_by",
+                "db_yzl2_tenant_851315.tb_card_record.last_modified_by",
+                "db_yzl2_tenant_851315.tb_card_record.id",
+                "db_yzl2_tenant_851315.tb_card_record.client_no",
+                "db_yzl2_tenant_851315.tb_card_record.card_no",
+                "db_yzl2_tenant_851315.tb_card_record.meter_no",
+                "db_yzl2_tenant_851315.tb_card_record.buy_date"
+              ]
+            },
+            "evidence_refs": [
+              "input",
+              "ddl-t1"
+            ]
+          },
+          {
+            "id": "s2",
+            "op": "distinct",
+            "inputs": [
+              "s1"
+            ],
+            "args": {
+              "requirement_span": "实际去重后明细已确认是 4 笔",
+              "detail": "对上述展示字段整行去重，去重后的笔数以实际展示列组合为准；历史已确认 4 笔，但列集合变化会影响笔数，待核",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [
+                "db_yzl2_tenant_851315.tb_card_record.created_by",
+                "db_yzl2_tenant_851315.tb_card_record.last_modified_by",
+                "db_yzl2_tenant_851315.tb_card_record.id",
+                "db_yzl2_tenant_851315.tb_card_record.client_no",
+                "db_yzl2_tenant_851315.tb_card_record.card_no",
+                "db_yzl2_tenant_851315.tb_card_record.meter_no",
+                "db_yzl2_tenant_851315.tb_card_record.buy_date"
+              ],
+              "rule_guard": "改变输出列可能改变去重后的笔数，不可简单 COUNT 流水行。",
+              "historical_calculation": "历史补卡按九项展示字段整行 DISTINCT。"
+            },
+            "evidence_refs": [
+              "input",
+              "ddl-t1",
+              "operation-744a514b074155-0"
+            ]
+          },
+          {
+            "id": "s3",
+            "op": "derive",
+            "inputs": [
+              "s2"
+            ],
+            "args": {
+              "requirement_span": "手续费改成每笔 47 元",
+              "detail": "每笔补卡记录的手续费按固定 47 元计算，不取原表费用字段",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [],
+              "expression": "47"
+            },
+            "evidence_refs": [
+              "input"
+            ]
+          },
+          {
+            "id": "s4",
+            "op": "count",
+            "inputs": [
+              "s2"
+            ],
+            "args": {
+              "requirement_span": "实际去重后明细已确认是 4 笔",
+              "detail": "对去重后的补卡明细计数；空集计数为 0",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [
+                "db_yzl2_tenant_851315.tb_card_record.id"
+              ],
+              "rule_guard": "需要原明细及其总计且去重范围相同；仅求毛流水、按月统计或明确空集置零时另处理。",
+              "historical_calculation": "从同一去重明细分别计算 SUM(手续费) 和 COUNT(1)，再追加总计；空集 SUM 为 NULL、计数为 0。"
+            },
+            "evidence_refs": [
+              "input",
+              "ddl-t1",
+              "operation-846b17025707ce-0"
+            ]
+          },
+          {
+            "id": "s5",
+            "op": "sum",
+            "inputs": [
+              "s2"
+            ],
+            "args": {
+              "requirement_span": "手续费改成每笔 47 元",
+              "detail": "对去重后每笔 47 元手续费求合计；空集时按运算规则为 NULL 待核",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [],
+              "rule_guard": "需要原明细及其总计且去重范围相同；仅求毛流水、按月统计或明确空集置零时另处理。",
+              "historical_calculation": "从同一去重明细分别计算 SUM(手续费) 和 COUNT(1)，再追加总计；空集 SUM 为 NULL、计数为 0。",
+              "expression": "SUM(47)"
+            },
+            "evidence_refs": [
+              "input",
+              "operation-846b17025707ce-0"
+            ]
+          },
+          {
+            "id": "s6",
+            "op": "total",
+            "inputs": [
+              "s3",
+              "s4",
+              "s5"
+            ],
+            "args": {
+              "requirement_span": "合计",
+              "detail": "按同一去重范围追加合计行，汇总笔数与手续费总额",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [],
+              "rule_guard": "需要原明细及其总计且去重范围相同；仅求毛流水、按月统计或明确空集置零时另处理。",
+              "historical_calculation": "从同一去重明细分别计算 SUM(手续费) 和 COUNT(1)，再追加总计；空集 SUM 为 NULL、计数为 0。"
+            },
+            "evidence_refs": [
+              "input",
+              "operation-846b17025707ce-0"
+            ]
+          }
+        ],
+        "mode": "独立业务规则组合",
+        "grain": "去重后的补卡记录明细，每行代表一笔经手人办理的补卡业务；另附同样去重范围下的合计行",
+        "partial": true,
+        "applied_rule_ids": [
+          "operation-aa9d9a66bf4eb1",
+          "operation-744a514b074155",
+          "operation-846b17025707ce"
+        ],
+        "calculation_preview": {
+          "actual_n": 4,
+          "amount_per_detail": 47,
+          "unit": "元",
+          "fee_expr_if_n_positive": "47 × n",
+          "value_source": "需求原文明示的实际去重明细数",
+          "fee_total": 188,
+          "evidence_refs": [
+            "input"
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "id": "input",
+          "origin": "需求原文",
+          "source": "request.text"
+        },
+        {
+          "id": "ddl-t1",
+          "origin": "报表配置",
+          "source": "schema_catalog.json",
+          "section": "db_yzl2_tenant_851315.tb_card_record"
+        },
+        {
+          "id": "operation-aa9d9a66bf4eb1-0",
+          "origin": "SQL原文",
+          "source": "sources/17.md",
+          "lines": [
+            156,
+            163
+          ]
+        },
+        {
+          "id": "operation-744a514b074155-0",
+          "origin": "SQL原文",
+          "source": "sources/17.md",
+          "lines": [
+            145,
+            155
+          ]
+        },
+        {
+          "id": "operation-846b17025707ce-0",
+          "origin": "SQL原文",
+          "source": "sources/17.md",
+          "lines": [
+            170,
+            193
+          ]
+        }
+      ],
+      "open_items": [
+        "补卡业务类型 busi_type 的具体取值需核对（规则给出 3，但当前需求未直接说明）",
+        "经手人对应创建人 created_by 还是最后修改人 last_modified_by 需核对",
+        "去重展示字段集合需核对，历史确认 4 笔对应的具体列组合未给出",
+        "手续费为固定 47 元/笔，是否需与原费用字段 fee_id 关联核销待确认",
+        "合计行中空集时手续费合计为 NULL 还是 0 待核",
+        "“补卡”的简式含未核验的标识或常量，已保留业务说明。",
+        "“经手人”所引规则不适用于当前运算或字段，保留需求本身。"
+      ],
+      "match_trace": {
+        "case_ids": [],
+        "rule_ids": [
+          "operation-aa9d9a66bf4eb1",
+          "operation-744a514b074155",
+          "operation-846b17025707ce"
+        ],
+        "selection": "rules_only",
+        "binding_state": "awaiting_graph",
+        "planning_mode": "rules_only",
+        "diagnostics": []
+      }
+    },
+    "P1": {
+      "contract_version": "0.1",
+      "request_id": "bdedacff-1533-49e0-a15d-50c6ea736ca9",
+      "status": "ready_for_match",
+      "request": {
+        "text": "这段日子柜台给谁补过卡？我要逐笔的户号、姓名、地点、旧卡、用水类别、费用、时间、经手人和备注，末尾把手续费和笔数合起来。",
+        "tenant": "851315",
+        "default_database": "db_yzl2_tenant_851315",
+        "result_databases": [
+          "db_yzl2_tenant_851315"
+        ],
+        "evidence_refs": [
+          "input"
+        ]
+      },
+      "graph_hints": {
+        "tables": [
+          {
+            "ref": "t2",
+            "role": "智能表操作记录",
+            "use": "业务取数候选",
+            "selector": {
+              "type": "X.TableAnchor",
+              "properties": {
+                "database": "db_yzl2_tenant_851315",
+                "table": "tb_card_record"
+              }
+            },
+            "column_names": [
+              "busi_type",
+              "client_no",
+              "card_no",
+              "out_no",
+              "amount",
+              "buy_money",
+              "write_date",
+              "created_date",
+              "created_by",
+              "remark"
+            ],
+            "evidence_refs": [
+              "ddl-t2"
+            ]
+          },
+          {
+            "ref": "t3",
+            "role": "用户水卡",
+            "use": "业务取数候选",
+            "selector": {
+              "type": "X.TableAnchor",
+              "properties": {
+                "database": "db_yzl2_tenant_851315",
+                "table": "tb_arc_client_info"
+              }
+            },
+            "column_names": [
+              "client_no",
+              "client_name",
+              "address",
+              "water_model",
+              "remark"
+            ],
+            "evidence_refs": [
+              "ddl-t3"
+            ]
+          },
+          {
+            "ref": "t10",
+            "role": "操作日志。请开发评估部分字段是否要冗余进来，如姓名，地址等信息。",
+            "use": "业务取数候选",
+            "selector": {
+              "type": "X.TableAnchor",
+              "properties": {
+                "database": "db_yzl2_tenant_851315",
+                "table": "tb_log_operation"
+              }
+            },
+            "column_names": [
+              "client_no",
+              "client_name",
+              "address",
+              "card_no",
+              "operator",
+              "operate_remark",
+              "created_date",
+              "business_type_no"
+            ],
+            "evidence_refs": [
+              "ddl-t10"
+            ]
+          }
+        ],
+        "joins": [
+          {
+            "ref": "j0",
+            "left_table_ref": "t2",
+            "right_table_ref": "t3",
+            "purpose": "补卡流水按户号关联客户档案取姓名与用水地址",
+            "evidence_refs": [
+              "input",
+              "ddl-t2",
+              "ddl-t3"
+            ],
+            "binding_state": "awaiting_graph",
+            "expression_hint": {
+              "binding": "awaiting_graph",
+              "requirement_span": "逐笔的户号、姓名、地点",
+              "basis": "字段与业务角色推断，须核验连接方向、粒度及键",
+              "candidate_keys": [
+                [
+                  "client_no",
+                  "client_no"
+                ]
+              ],
+              "structural_basis": "unique_target_with_matching_columns",
+              "scope_candidates": [
+                "ltdno"
+              ]
+            },
+            "selector": {
+              "type": "X.JoinSpecification",
+              "properties": {
+                "left_type": "D.tb_card_record",
+                "right_type": "D.tb_arc_client_info",
+                "keys": [
+                  [
+                    "client_no",
+                    "client_no"
+                  ]
+                ],
+                "scope_keys": [],
+                "review_status": "awaiting_graph"
+              }
+            }
+          }
+        ]
+      },
+      "semantics": {
+        "steps": [
+          {
+            "id": "s0",
+            "op": "filter",
+            "inputs": [],
+            "args": {
+              "requirement_span": "这段日子柜台给谁补过卡",
+              "detail": "这段日子柜台给谁补过卡",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [
+                "db_yzl2_tenant_851315.tb_card_record.busi_type",
+                "db_yzl2_tenant_851315.tb_card_record.created_by"
+              ]
+            },
+            "evidence_refs": [
+              "input",
+              "ddl-t2"
+            ]
+          },
+          {
+            "id": "s1",
+            "op": "time_window",
+            "inputs": [],
+            "args": {
+              "requirement_span": "这段日子",
+              "detail": "这段日子",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [
+                "db_yzl2_tenant_851315.tb_card_record.write_date",
+                "db_yzl2_tenant_851315.tb_card_record.created_date"
+              ]
+            },
+            "evidence_refs": [
+              "input",
+              "ddl-t2"
+            ]
+          },
+          {
+            "id": "s2",
+            "op": "project",
+            "inputs": [],
+            "args": {
+              "requirement_span": "我要逐笔的户号、姓名、地点、旧卡、用水类别、费用、时间、经手人和备注",
+              "detail": "我要逐笔的户号、姓名、地点、旧卡、用水类别、费用、时间、经手人和备注",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [
+                "db_yzl2_tenant_851315.tb_card_record.client_no",
+                "db_yzl2_tenant_851315.tb_arc_client_info.client_name",
+                "db_yzl2_tenant_851315.tb_arc_client_info.address",
+                "db_yzl2_tenant_851315.tb_card_record.card_no",
+                "db_yzl2_tenant_851315.tb_card_record.out_no",
+                "db_yzl2_tenant_851315.tb_arc_client_info.water_model",
+                "db_yzl2_tenant_851315.tb_card_record.amount",
+                "db_yzl2_tenant_851315.tb_card_record.buy_money",
+                "db_yzl2_tenant_851315.tb_card_record.write_date",
+                "db_yzl2_tenant_851315.tb_card_record.created_by",
+                "db_yzl2_tenant_851315.tb_card_record.remark"
+              ]
+            },
+            "evidence_refs": [
+              "input",
+              "ddl-t2",
+              "ddl-t3"
+            ]
+          },
+          {
+            "id": "s3",
+            "op": "total",
+            "inputs": [],
+            "args": {
+              "requirement_span": "末尾把手续费和笔数合起来",
+              "detail": "在逐笔明细末尾追加合计行：手续费合计与业务笔数合计；手续费对应字段待核（可能为 amount 或独立工本费组成），笔数为计数",
+              "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+              "fields": [
+                "db_yzl2_tenant_851315.tb_card_record.amount",
+                "db_yzl2_tenant_851315.tb_card_record.client_no"
+              ]
+            },
+            "evidence_refs": [
+              "input",
+              "ddl-t2"
+            ]
+          }
+        ],
+        "mode": "独立业务规则组合",
+        "grain": "补卡业务流水的每一笔业务记录",
+        "partial": true,
+        "applied_rule_ids": []
+      },
+      "evidence": [
+        {
+          "id": "input",
+          "origin": "需求原文",
+          "source": "request.text"
+        },
+        {
+          "id": "ddl-t2",
+          "origin": "报表配置",
+          "source": "schema_catalog.json",
+          "section": "db_yzl2_tenant_851315.tb_card_record"
+        },
+        {
+          "id": "ddl-t3",
+          "origin": "报表配置",
+          "source": "schema_catalog.json",
+          "section": "db_yzl2_tenant_851315.tb_arc_client_info"
+        },
+        {
+          "id": "ddl-t10",
+          "origin": "报表配置",
+          "source": "schema_catalog.json",
+          "section": "db_yzl2_tenant_851315.tb_log_operation"
+        }
+      ],
+      "open_items": [
+        "补卡业务在 tb_card_record.busi_type（字典 IcBusinessType）中的具体取值待核",
+        "补卡业务发生时间应取 write_date 还是 created_date 待核",
+        "柜台办理渠道的判定字段与取值待核（tb_card_record 无渠道字段）",
+        "旧卡号取 card_no 还是 out_no 待核",
+        "费用/手续费对应 amount、buy_money 还是费用组成明细中的工本费待核",
+        "经办人取 tb_card_record.created_by 还是操作日志/操作员表的姓名字段待核",
+        "时间区间“这段日子”的起止边界未给出",
+        "补卡备注取 card_record.remark 还是操作日志备注待核",
+        "tb_card_record 与操作日志/客户档案之间的连接键未经图谱证实，e24 仅为按户号待核关联",
+        "“这段日子柜台给谁补过卡”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+        "“这段日子”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+        "“我要逐笔的户号、姓名、地点、旧卡、用水类别、费用、时间、经手人和备注”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。"
+      ],
+      "match_trace": {
+        "case_ids": [],
+        "rule_ids": [],
+        "selection": "rules_only",
+        "binding_state": "awaiting_graph",
+        "planning_mode": "rules_only",
+        "diagnostics": []
+      }
+    }
+  }
+}

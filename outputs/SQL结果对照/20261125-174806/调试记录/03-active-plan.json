@@ -1,0 +1,470 @@
+{
+  "contract_version": "0.1",
+  "request_id": "415691ca-70cb-4c33-a8d3-c563a9932f82",
+  "status": "ready_for_match",
+  "request": {
+    "text": "按户展示客户基础信息、可用余额、水表编号与水表状态，可用于按户号/户名/地址/表身号/余额/水表状态/厂家等条件筛选出需要关注的用户。",
+    "tenant": "851315",
+    "default_database": "db_yzl2_tenant_851315",
+    "result_databases": [
+      "db_yzl2_tenant_851315"
+    ],
+    "evidence_refs": [
+      "input"
+    ]
+  },
+  "graph_hints": {
+    "tables": [
+      {
+        "ref": "table_1",
+        "role": "客户主档",
+        "use": "主结果",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_arc_client_info"
+          }
+        },
+        "column_names": [
+          "customer_no",
+          "meter_no"
+        ],
+        "evidence_refs": [
+          "case-03-123-151"
+        ]
+      },
+      {
+        "ref": "table_2",
+        "role": "账户余额",
+        "use": "主结果",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_arc_customer_info"
+          }
+        },
+        "column_names": [
+          "customer_no"
+        ],
+        "evidence_refs": [
+          "case-03-123-151"
+        ]
+      },
+      {
+        "ref": "table_3",
+        "role": "主结果关联表",
+        "use": "主结果",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_base_meter"
+          }
+        },
+        "column_names": [
+          "meter_no"
+        ],
+        "evidence_refs": [
+          "case-03-123-151"
+        ]
+      },
+      {
+        "ref": "table_4",
+        "role": "主结果关联表",
+        "use": "主结果",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_base_meter_type"
+          }
+        },
+        "column_names": [],
+        "evidence_refs": [
+          "case-03-123-151"
+        ]
+      },
+      {
+        "ref": "table_5",
+        "role": "主结果关联表",
+        "use": "主结果",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_sys_dict_value"
+          }
+        },
+        "column_names": [],
+        "evidence_refs": [
+          "case-03-123-151"
+        ]
+      }
+    ],
+    "joins": [
+      {
+        "ref": "03_join_0",
+        "left_table_ref": "table_1",
+        "right_table_ref": "table_2",
+        "join_kind": "left",
+        "purpose": "以账户号取得可用余额",
+        "evidence_refs": [
+          "case-03-133-134"
+        ],
+        "selector": {
+          "type": "X.JoinSpecification",
+          "properties": {
+            "left_type": "D.tb_arc_client_info",
+            "right_type": "D.tb_arc_customer_info",
+            "keys": [
+              [
+                "customer_no",
+                "customer_no"
+              ]
+            ],
+            "scope_keys": []
+          }
+        }
+      },
+      {
+        "ref": "03_join_1",
+        "left_table_ref": "table_1",
+        "right_table_ref": "table_3",
+        "join_kind": "left",
+        "purpose": "补表具状态",
+        "evidence_refs": [
+          "case-03-135-141"
+        ],
+        "selector": {
+          "type": "X.JoinSpecification",
+          "properties": {
+            "left_type": "D.tb_arc_client_info",
+            "right_type": "D.tb_base_meter",
+            "keys": [
+              [
+                "meter_no",
+                "meter_no"
+              ]
+            ],
+            "scope_keys": []
+          }
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "steps": [
+      {
+        "id": "s0",
+        "op": "lookup",
+        "inputs": [],
+        "args": {
+          "detail": "取账户 balance，将 valve_position 按 wm_valve_position 字典翻译。"
+        },
+        "evidence_refs": [
+          "case-03-128-141"
+        ]
+      },
+      {
+        "id": "s1",
+        "op": "optional_threshold",
+        "inputs": [],
+        "args": {
+          "detail": "只有传 balance 参数时才加 balance < 阈值，原查询允许不传。"
+        },
+        "evidence_refs": [
+          "case-03-143-151"
+        ]
+      }
+    ],
+    "grain": "客户档案明细",
+    "mode": "复现当前报表口径",
+    "auxiliary_lookups": [
+      {
+        "purpose": "文档所示下拉",
+        "table": "db_yzl2_tenant_851315.tb_base_factory"
+      },
+      {
+        "purpose": "文档所示下拉",
+        "table": "db_yzl2_tenant_851315.tb_sys_dict_value"
+      }
+    ],
+    "parsed_sql_blocks": [
+      {
+        "tables": [
+          "db_yzl2_tenant_851315.tb_arc_client_info",
+          "db_yzl2_tenant_851315.tb_arc_customer_info",
+          "db_yzl2_tenant_851315.tb_base_meter",
+          "db_yzl2_tenant_851315.tb_base_meter_type",
+          "db_yzl2_tenant_851315.tb_sys_dict_value"
+        ],
+        "operations": [
+          "distinct",
+          "window"
+        ],
+        "projections": [
+          {
+            "name": "KEY_NAME",
+            "expression": "'sbzt'"
+          }
+        ],
+        "joins": [
+          {
+            "scope": 1,
+            "target": "t2",
+            "target_source": "db_yzl2_tenant_851315.tb_arc_customer_info",
+            "kind": "left",
+            "on": "t2.customer_no = t1.customer_no"
+          },
+          {
+            "scope": 1,
+            "target": "t4",
+            "target_source": "db_yzl2_tenant_851315.tb_base_meter",
+            "kind": "left",
+            "on": "t4.meter_no = t1.meter_no"
+          },
+          {
+            "scope": 1,
+            "target": "t5",
+            "target_source": null,
+            "kind": "left",
+            "on": "t5.dict_value_actual = t4.valve_position AND t5.dict_no = 'wm_valve_position'"
+          },
+          {
+            "scope": 1,
+            "target": "t6",
+            "target_source": "db_yzl2_tenant_851315.tb_base_meter_type",
+            "kind": "left",
+            "on": "t6.type_no = t4.type_no AND t6.deleted = 0"
+          }
+        ],
+        "scopes": [
+          {
+            "id": 0,
+            "physical_sources": {
+              "tb_sys_dict_value": "db_yzl2_tenant_851315.tb_sys_dict_value"
+            },
+            "derived_sources": {},
+            "where": null,
+            "group_by": [],
+            "distinct_keys": [
+              "dict_value_actual",
+              "dict_value_display",
+              "dict_no"
+            ]
+          },
+          {
+            "id": 1,
+            "physical_sources": {
+              "t1": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "t2": "db_yzl2_tenant_851315.tb_arc_customer_info",
+              "t4": "db_yzl2_tenant_851315.tb_base_meter",
+              "t6": "db_yzl2_tenant_851315.tb_base_meter_type"
+            },
+            "derived_sources": {
+              "t5": 0
+            },
+            "where": "1 = 1 AND /* limit 1 */ t1.client_no = :hh AND t1.client_name = :hm AND t1.address = :address AND t1.meter_no = :bsh AND t2.balance < :balance AND t4.valve_position = :sbzt AND t6.factory_code = :sbcj",
+            "group_by": []
+          }
+        ],
+        "optional_conditions": [
+          {
+            "guard": "hh != null && hh != ''",
+            "fragment": "and t1.client_no = :hh"
+          },
+          {
+            "guard": "hm != null && hm != ''",
+            "fragment": "and t1.client_name = :hm"
+          },
+          {
+            "guard": "address != null && address != ''",
+            "fragment": "and t1.address = :address"
+          },
+          {
+            "guard": "bsh != null && bsh != ''",
+            "fragment": "and t1.meter_no = :bsh"
+          },
+          {
+            "guard": "balance != null && balance != ''",
+            "fragment": "and t2.balance < :balance"
+          },
+          {
+            "guard": "sbzt != null && sbzt != ''",
+            "fragment": "and t4.valve_position = :sbzt"
+          },
+          {
+            "guard": "sbcj != null && sbcj != ''",
+            "fragment": "and t6.factory_code = :sbcj"
+          }
+        ],
+        "bound_parameters": [
+          "address",
+          "balance",
+          "bsh",
+          "hh",
+          "hm",
+          "sbcj",
+          "sbzt"
+        ],
+        "role": "result",
+        "evidence_refs": [
+          "case-03-123-151"
+        ]
+      }
+    ],
+    "reasoning_steps": [
+      {
+        "order": 1,
+        "title": "以客户档案为主表",
+        "text": "1. **以客户档案为主表**，一户一行；",
+        "section": "2.2",
+        "start_char": 1506,
+        "end_char": 1527,
+        "line": 67,
+        "evidence_refs": [
+          "case-03-67-67"
+        ]
+      },
+      {
+        "order": 2,
+        "title": "补齐三类附属信息",
+        "text": "2. **补齐三类附属信息**：账户余额（`tb_arc_customer_info`）、水表信息（`tb_base_meter`）、\n   水表状态的中文名（通过子查询把 `valve_position` 翻译成 `dict_value_display`）；",
+        "section": "2.2",
+        "start_char": 1528,
+        "end_char": 1658,
+        "line": 68,
+        "evidence_refs": [
+          "case-03-68-69"
+        ]
+      },
+      {
+        "order": 3,
+        "title": "7 个可选筛选",
+        "text": "3. **7 个可选筛选**：户号、户名、地址、表身号、余额上限、水表状态、水表厂家。",
+        "section": "2.2",
+        "start_char": 1659,
+        "end_char": 1702,
+        "line": 70,
+        "evidence_refs": [
+          "case-03-70-70"
+        ]
+      }
+    ],
+    "reasoning_notes": [
+      {
+        "text": "> 注意：水表厂家筛选 `t6.factory_code = #{sbcj}` 用的是 **`tb_base_meter_type`（水表类型表）** 的 `factory_code`，\n> 不是 `tb_base_factory`（厂家表）——两张表都叫\"厂家\"，需确认取哪张。",
+        "section": "2.2",
+        "start_char": 1704,
+        "end_char": 1844,
+        "line": 72,
+        "evidence_refs": [
+          "case-03-72-73"
+        ]
+      }
+    ],
+    "applied_rules": []
+  },
+  "evidence": [
+    {
+      "id": "input",
+      "origin": "需求原文",
+      "source": "request.text"
+    },
+    {
+      "id": "case-03-123-151",
+      "origin": "SQL原文",
+      "source": "sources/03.md",
+      "lines": [
+        123,
+        151
+      ]
+    },
+    {
+      "id": "case-03-133-134",
+      "origin": "SQL原文",
+      "source": "sources/03.md",
+      "lines": [
+        133,
+        134
+      ]
+    },
+    {
+      "id": "case-03-135-141",
+      "origin": "SQL原文",
+      "source": "sources/03.md",
+      "lines": [
+        135,
+        141
+      ]
+    },
+    {
+      "id": "case-03-128-141",
+      "origin": "SQL原文",
+      "source": "sources/03.md",
+      "lines": [
+        128,
+        141
+      ]
+    },
+    {
+      "id": "case-03-143-151",
+      "origin": "SQL原文",
+      "source": "sources/03.md",
+      "lines": [
+        143,
+        151
+      ]
+    },
+    {
+      "id": "case-03-67-67",
+      "origin": "报表配置",
+      "source": "sources/03.md",
+      "lines": [
+        67,
+        67
+      ]
+    },
+    {
+      "id": "case-03-68-69",
+      "origin": "报表配置",
+      "source": "sources/03.md",
+      "lines": [
+        68,
+        69
+      ]
+    },
+    {
+      "id": "case-03-70-70",
+      "origin": "报表配置",
+      "source": "sources/03.md",
+      "lines": [
+        70,
+        70
+      ]
+    },
+    {
+      "id": "case-03-72-73",
+      "origin": "报表配置",
+      "source": "sources/03.md",
+      "lines": [
+        72,
+        73
+      ]
+    }
+  ],
+  "open_items": [
+    "标题与取数有差异。经澄清若需未销账单、欠费金额或账龄，这张历史报表仅可作为近似案例。"
+  ],
+  "match_trace": {
+    "case_ids": [
+      "03"
+    ],
+    "rule_ids": [],
+    "binding_state": "awaiting_graph",
+    "selection": "reviewed_full_request",
+    "planning_mode": "templates"
+  }
+}

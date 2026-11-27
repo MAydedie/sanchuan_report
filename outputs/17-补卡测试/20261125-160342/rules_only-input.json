@@ -1,0 +1,10 @@
+{
+  "initial_request": "按日期区间列出每一次补卡业务：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+  "clarification_result": {
+    "answer_type": "rewritten_question",
+    "content": "按日期区间列出每一次补卡业务，展示项包括：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。"
+  },
+  "tenant": "851315",
+  "confirmed_answers": [],
+  "planning_mode": "rules_only"
+}

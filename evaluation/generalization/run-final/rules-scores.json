@@ -1,0 +1,1295 @@
+{
+  "mode": "rules_only",
+  "holdout": {
+    "scheme_version": "1.0",
+    "method": {
+      "databases": "结果库名集合 F1，TP/FP/FN 按完整库名统计。",
+      "tables": "结果表候选 F1，用带库名的物理表候选验证模糊定位；同一表的不同别名或人员角色在本项只计一次。已出现在参考 SQL、当前问题可省略的表中性。",
+      "semantics": "以计划的关系、运算、带出处的字段绑定与明确的步骤依赖为据。0 缺失或矛盾，0.5 正确但部分，1 达到 rubric。仅复制首问/改写、仅标为待核的猜测不自动得分。每个未在必选项中扣过分、与原 SQL 矛盾或新增独立错误逻辑的关系/计算，使本维分母加1。参考 SQL 中合法的可选补充不扣分。",
+      "comparison": "以原始盲测首问与第3节 SQL 为基准；历史表的可选作用按现有 reference.json。模拟用户后来更改口径，报告须另说明，不借此放宽参考。",
+      "macro": "每个留验案例等权，未交付可用计划按四维0分计入，同时标明未完成。已出计划但无语义复核保留 null。分数只评价预处理交接，未执行生成 SQL。"
+    },
+    "total": 3,
+    "usable": 3,
+    "macro_percent": {
+      "databases": 77.77777777777779,
+      "tables": 71.1111111111111,
+      "relations": 26.30952380952381,
+      "calculations": 47.4404761904762
+    },
+    "cases": {
+      "10": {
+        "state": "scored",
+        "status": "ready_for_match",
+        "prediction_sha256": "5e2fdf5231621dc04860b263e374f42791efb600f372d5fd8c1fa41d7ead7a9d",
+        "details": {
+          "databases": {
+            "score": 66.66666666666667,
+            "tp": [
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [
+              "db_user_center"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "tables": {
+            "score": 88.88888888888889,
+            "tp": [
+              "db_yzl2_tenant_851315.tb_arc_client_info",
+              "db_yzl2_tenant_851315.tb_arc_customer_info",
+              "db_yzl2_tenant_851315.tb_cpd_area",
+              "db_yzl2_tenant_851315.tb_cpd_book"
+            ],
+            "fp": [],
+            "fn": [
+              "db_user_center.tb_sys_org"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 1.0,
+            "recall": 0.8
+          },
+          "relations": {
+            "score": 37.5,
+            "credit": 1.5,
+            "required_items": 4,
+            "denominator": 4,
+            "extras": [],
+            "items": {
+              "R1": {
+                "lines": [
+                  153,
+                  153
+                ],
+                "full": "客户档案以 customer_no 内连账户，取得每户余额",
+                "partial": "客户与账户的业务关系正确，缺少键或连接方式",
+                "credit": 0.5,
+                "evidence": "客户账户键正确，但left"
+              },
+              "R2": {
+                "lines": [
+                  154,
+                  154
+                ],
+                "full": "客户档案以 book_no 内连表册",
+                "partial": "客户到表册的用途正确，缺少键或连接方式",
+                "credit": 0.5,
+                "evidence": "book_no有，方向不明"
+              },
+              "R3": {
+                "lines": [
+                  155,
+                  155
+                ],
+                "full": "表册以 area_no 内连片区",
+                "partial": "指明表册所属片区，缺少键或连接方式",
+                "credit": 0.5,
+                "evidence": "准确area_no，历史inner现left"
+              },
+              "R4": {
+                "lines": [
+                  147,
+                  156
+                ],
+                "full": "档案 ltdno 内连 db_user_center.tb_sys_org.id 取水厂名称",
+                "partial": "指明档案到组织或水厂名称，缺少库、角色或键的部分细节",
+                "credit": 0,
+                "evidence": "没有组织表与水厂映射"
+              }
+            }
+          },
+          "calculations": {
+            "score": 70.0,
+            "credit": 3.5,
+            "required_items": 5,
+            "denominator": 5,
+            "extras": [],
+            "items": {
+              "C1": {
+                "lines": [
+                  142,
+                  153
+                ],
+                "full": "以当前时点（NOW 或等价表达）按客户出明细，使用当前账户余额",
+                "partial": "只落实逐户或当前时点中的一项",
+                "credit": 0.5,
+                "evidence": "逐户当前余额，无NOW展示"
+              },
+              "C2": {
+                "lines": [
+                  157,
+                  164
+                ],
+                "full": "有输入时按户和水厂筛选，未指定时不限制",
+                "partial": "只落实一个筛选维度，或未说明可选性",
+                "credit": 0.5,
+                "evidence": "户号可选，水厂错误使用region_no"
+              },
+              "C3": {
+                "lines": [
+                  150,
+                  153
+                ],
+                "full": "把账户 balance 作为账户余额，直接取账户存量字段",
+                "partial": "识别出账户余额这一独立指标及来源，取值仍未落实",
+                "credit": 1,
+                "evidence": "balance是project列"
+              },
+              "C4": {
+                "lines": [
+                  150,
+                  151
+                ],
+                "full": "可用余额按 balance − frozen_balance 或等价公式计算，保留原算式的 NULL 语义",
+                "partial": "已在计划中表达扣除冻结额，表达式仍缺操作数或自行替零",
+                "credit": 0.5,
+                "evidence": "derive有balance、frozen_balance，公式／NULL未固定且混入bonus_balance"
+              },
+              "C5": {
+                "lines": [
+                  175,
+                  190
+                ],
+                "full": "保留当前明细，以同一筛选基数分别求两项 SUM 追加合计行",
+                "partial": "有明确汇总操作，但缺一项求和、同源基数或与明细并列的合计行",
+                "credit": 1,
+                "evidence": "明确按相同明细求两个独立SUM"
+              }
+            }
+          }
+        },
+        "scores": {
+          "databases": 66.66666666666667,
+          "tables": 88.88888888888889,
+          "relations": 37.5,
+          "calculations": 70.0
+        },
+        "title": "当前实时余额统计",
+        "source_document": "10_褰撳墠瀹炴椂浣欓缁熻.md",
+        "sql_lines": [
+          [
+            140,
+            190
+          ]
+        ]
+      },
+      "12": {
+        "state": "scored",
+        "status": "ready_for_match",
+        "prediction_sha256": "c12bd44839478cadf80931c2950f0266e2036fad15317c5f9c0ce3cf289d1967",
+        "details": {
+          "databases": {
+            "score": 66.66666666666667,
+            "tp": [
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [
+              "db_user_center"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "tables": {
+            "score": 44.44444444444444,
+            "tp": [
+              "db_yzl2_tenant_851315.tb_cpd_change_meter",
+              "db_yzl2_tenant_851315.tb_cpd_remove_meter"
+            ],
+            "fp": [
+              "db_yzl2_tenant_851315.tb_approval_center"
+            ],
+            "fn": [
+              "db_user_center.tb_sys_user",
+              "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "db_yzl2_tenant_851315.tb_arc_client_info",
+              "db_yzl2_tenant_851315.tb_arc_client_price"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333
+          },
+          "relations": {
+            "score": 21.428571428571427,
+            "credit": 1.5,
+            "required_items": 6,
+            "denominator": 7,
+            "extras": [
+              "错把集中审批中心作为必要关联并重复提出。"
+            ],
+            "items": {
+              "R1": {
+                "lines": [
+                  161,
+                  162
+                ],
+                "full": "换表主记录以 client_no 左连客户档案",
+                "partial": "给出换表单与客户关系，缺少键或连接方式",
+                "credit": 0,
+                "evidence": "无档案关系"
+              },
+              "R2": {
+                "lines": [
+                  162,
+                  163
+                ],
+                "full": "客户档案按 client_no 左连客户价格",
+                "partial": "给出客户到客户价格的关系，缺少键或连接方式",
+                "credit": 0,
+                "evidence": "缺客户价格"
+              },
+              "R3": {
+                "lines": [
+                  163,
+                  164
+                ],
+                "full": "客户价格按 algorithm_no 左连价格规则，保留 deleted=0 且未到期或无截止日期的价格",
+                "partial": "路线正确，缺少键、左连或任一有效性条件",
+                "credit": 0,
+                "evidence": "无有效水价路径"
+              },
+              "R4": {
+                "lines": [
+                  165,
+                  166
+                ],
+                "full": "换表 remove_id 左连拆表主键 id，取拆表行到",
+                "partial": "给出拆表与换表单的对应关系，缺少键或连接方式",
+                "credit": 0.5,
+                "evidence": "要求换表→拆表，连接依据缺且选择旧表号"
+              },
+              "R5": {
+                "lines": [
+                  168,
+                  168
+                ],
+                "full": "换表单 construction_worker_id 左连人员中心用户 id，取换表员 real_name",
+                "partial": "识别换表员角色与人员关系，键或连接方式缺失",
+                "credit": 0.5,
+                "evidence": "施工人ID，缺人员姓名边"
+              },
+              "R6": {
+                "lines": [
+                  169,
+                  169
+                ],
+                "full": "换表单 request_worker 左连人员中心用户 id，取申请人 real_name",
+                "partial": "识别申请人角色与人员关系，键或连接方式缺失",
+                "credit": 0.5,
+                "evidence": "申请人ID，缺人员姓名边"
+              }
+            }
+          },
+          "calculations": {
+            "score": 28.571428571428573,
+            "credit": 2.0,
+            "required_items": 6,
+            "denominator": 7,
+            "extras": [
+              "额外并列拆表发起人为申请人，用于人员对比。"
+            ],
+            "items": {
+              "C1": {
+                "lines": [
+                  170,
+                  170
+                ],
+                "full": "按 approve_date 限定审批起止区间",
+                "partial": "按审批时间限期，未明确字段或边界",
+                "credit": 0.5,
+                "evidence": "以审批时间作窗口，多候选时间未固定"
+              },
+              "C2": {
+                "lines": [
+                  171,
+                  171
+                ],
+                "full": "以 meter_change_date 非空确保实际完成换表",
+                "partial": "已把实际换表设为筛选，但缺少日期非空判定",
+                "credit": 0,
+                "evidence": "只过滤审批通过或状态，并非实际已换时间非空"
+              },
+              "C3": {
+                "lines": [
+                  145,
+                  147
+                ],
+                "full": "从换表单 oldto、newto 与拆表单 oldto 分别投影原表、新表、拆表三种读数",
+                "partial": "有可辨识的读数映射，但缺少部分读数或来源",
+                "credit": 0.5,
+                "evidence": "尝试拆表oldto，未为原表和新表投影读数"
+              },
+              "C4": {
+                "lines": [
+                  148,
+                  148
+                ],
+                "full": "old_balance < 0 返回原负数，否则欠费列为 NULL",
+                "partial": "基于旧余额的负值分支正确，但符号或空值处理未表达完整",
+                "credit": 0,
+                "evidence": "符号方向待核"
+              },
+              "C5": {
+                "lines": [
+                  149,
+                  149
+                ],
+                "full": "old_balance > 0 返回原正数，否则剩余列为 NULL（含零）",
+                "partial": "有基于旧余额的正值分支，未完整说明空值处理",
+                "credit": 0,
+                "evidence": "缺正数或NULL分支"
+              },
+              "C6": {
+                "lines": [
+                  135,
+                  137
+                ],
+                "full": "每笔已换表工单出一行，保留明细且无追加汇总",
+                "partial": "运算描述以换表单为对象，但输出粒度未完全确定",
+                "credit": 1,
+                "evidence": "逐换表工单，无总计"
+              }
+            }
+          }
+        },
+        "scores": {
+          "databases": 66.66666666666667,
+          "tables": 44.44444444444444,
+          "relations": 21.428571428571427,
+          "calculations": 28.571428571428573
+        },
+        "title": "换表清单",
+        "source_document": "12_鎹㈣〃娓呭崟.md",
+        "sql_lines": [
+          [
+            135,
+            200
+          ]
+        ]
+      },
+      "18": {
+        "state": "scored",
+        "status": "ready_for_match",
+        "prediction_sha256": "08d8688eadc647d371dd92a214da4e0bd3cb9fb3d2132fddab876955b939938e",
+        "details": {
+          "databases": {
+            "score": 100.0,
+            "tp": [
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [],
+            "neutral_optional": [],
+            "exact_required_set": true,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "tables": {
+            "score": 80.0,
+            "tp": [
+              "db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+              "db_yzl2_tenant_851315.tb_arc_client_info",
+              "db_yzl2_tenant_851315.tb_fee_info",
+              "db_yzl2_tenant_851315.tb_water_detail"
+            ],
+            "fp": [
+              "db_yzl2_tenant_851315.tb_cpd_step_water_detail"
+            ],
+            "fn": [
+              "db_yzl2_tenant_851315.tb_water_info"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 0.8,
+            "recall": 0.8
+          },
+          "relations": {
+            "score": 20.0,
+            "credit": 1,
+            "required_items": 4,
+            "denominator": 5,
+            "extras": [
+              "增加单独阶梯明细→费用表的fee_id连接，偏离参考源、可能放大明细"
+            ],
+            "items": {
+              "R1": {
+                "lines": [
+                  136,
+                  137
+                ],
+                "full": "账单按 fee_id 和 ltdno 内连 tb_water_detail",
+                "partial": "绑定账单与用水明细，仅给部分键或未说明内连",
+                "credit": 1,
+                "evidence": "费用→水明细内连双键"
+              },
+              "R2": {
+                "lines": [
+                  136,
+                  138
+                ],
+                "full": "账单按 fee_id 和 ltdno 内连 tb_water_info，以取得表身号",
+                "partial": "绑定账单与用水信息，仅给部分键或缺连接方式",
+                "credit": 0,
+                "evidence": "无water_info"
+              },
+              "R3": {
+                "lines": [
+                  139,
+                  139
+                ],
+                "full": "用水明细 algorithm_no 内连阶梯定义 step_algorithm_no，非阶梯记录排除",
+                "partial": "给出了明细到阶梯定义的关系，缺少键或内连/排除语义",
+                "credit": 0,
+                "evidence": "档位经额外阶梯明细表；缺water_detail→定义的algorithm_no内连"
+              },
+              "R4": {
+                "lines": [
+                  140,
+                  140
+                ],
+                "full": "账单按 client_no、ltdno 左连客户档案，取得户名和地址",
+                "partial": "给出账单与客户关系，缺少复合键或左连语义",
+                "credit": 0,
+                "evidence": "有客户表但无连接"
+              }
+            }
+          },
+          "calculations": {
+            "score": 43.75,
+            "credit": 3.5,
+            "required_items": 8,
+            "denominator": 8,
+            "extras": [],
+            "items": {
+              "C1": {
+                "lines": [
+                  143,
+                  143
+                ],
+                "full": "以 fee_date BETWEEN 起止值或等价闭区间筛账单日期，不额外延后截止日",
+                "partial": "使用账单日期和指定区间，未落实字段或端点语义",
+                "credit": 0.5,
+                "evidence": "fee_date窗口、边界未定"
+              },
+              "C2": {
+                "lines": [
+                  144,
+                  147
+                ],
+                "full": "给定客户标识时在明细上限定该户，例如 client_no 或已定位到该户的条件",
+                "partial": "有单户过滤操作，但定位条件或作用粒度不完整",
+                "credit": 1,
+                "evidence": "client_no参数限户"
+              },
+              "C3": {
+                "lines": [
+                  148,
+                  153
+                ],
+                "full": "以 fee_id 为账单粒度，结合户号、户名、地址、表身号分组",
+                "partial": "逐账单出行或按 fee_id 分组明确，缺少其他分组维度",
+                "credit": 0.5,
+                "evidence": "fee_id逐期，其他分组维度不全"
+              },
+              "C4": {
+                "lines": [
+                  129,
+                  135
+                ],
+                "full": "仅对已命中阶梯定义的记录，将 NULL step_order 当作第一档",
+                "partial": "提及空档默认一档，但未交代已命中的范围",
+                "credit": 0,
+                "evidence": "无NULL到一档"
+              },
+              "C5": {
+                "lines": [
+                  129,
+                  134
+                ],
+                "full": "按档位1、2、3分别条件汇总 charge_water，水量 NULL 置0",
+                "partial": "已有分档加总水量，但缺字段、档位或空值语义",
+                "credit": 0.5,
+                "evidence": "按档取水量，但绑定water_num无置零"
+              },
+              "C6": {
+                "lines": [
+                  129,
+                  134
+                ],
+                "full": "按档位1、2、3分别条件汇总 item1_money，水费 NULL 置0",
+                "partial": "已有分档加总水费，但缺字段、档位或空值语义",
+                "credit": 0,
+                "evidence": "无分档金额运算"
+              },
+              "C7": {
+                "lines": [
+                  135,
+                  135
+                ],
+                "full": "按单张账单只累计档位1、2、3对应的 item1_money 作为小计",
+                "partial": "有每期水费小计操作，但未约束档位/金额来源",
+                "credit": 0.5,
+                "evidence": "小计绑item1_money，未落实只汇1、2、3档"
+              },
+              "C8": {
+                "lines": [
+                  171,
+                  185
+                ],
+                "full": "保留每期明细，在区间末尾分别累计各档水量、水费及小计水费",
+                "partial": "已有区间总计操作，但指标范围或从账单行追加的次序不全",
+                "credit": 0.5,
+                "evidence": "仅汇小计，未分别合各档量与费用"
+              }
+            }
+          }
+        },
+        "scores": {
+          "databases": 100.0,
+          "tables": 80.0,
+          "relations": 20.0,
+          "calculations": 43.75
+        },
+        "title": "阶梯用量单户统计",
+        "source_document": "18_闃舵鐢ㄩ噺鍗曟埛缁熻.md",
+        "sql_lines": [
+          [
+            122,
+            185
+          ]
+        ]
+      }
+    }
+  },
+  "known": {
+    "cases": {
+      "11": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 57.142857142857146,
+          "relations": 25.0,
+          "calculations": 25.0
+        },
+        "details": {
+          "databases": {
+            "score": 100.0,
+            "tp": [
+              "db_user_center",
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [],
+            "neutral_optional": [],
+            "exact_required_set": true,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "tables": {
+            "score": 57.142857142857146,
+            "tp": [
+              "db_user_center.tb_sys_user",
+              "db_yzl2_tenant_851315.tb_alg_water_type",
+              "db_yzl2_tenant_851315.tb_fee_info",
+              "db_yzl2_tenant_851315.tb_water_detail"
+            ],
+            "fp": [
+              "db_user_center.tb_sys_org",
+              "db_yzl2_tenant_851315.tb_daily_chg"
+            ],
+            "fn": [
+              "db_yzl2_tenant_851315.tb_arc_client_info",
+              "db_yzl2_tenant_851315.tb_arc_client_price",
+              "db_yzl2_tenant_851315.tb_cpd_area",
+              "db_yzl2_tenant_851315.tb_cpd_book"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 0.6666666666666666,
+            "recall": 0.5
+          },
+          "relations": {
+            "score": 25.0,
+            "checks": [
+              {
+                "criterion": "inner tb_fee_info.bill_charge_worker db_user_center.tb_sys_user.id",
+                "credit": 1,
+                "observation": "bill_charge_worker→id内连"
+              },
+              {
+                "criterion": "inner_prefix1 tb_arc_client_price.algorithm_no tb_alg_water_type.fee_item_group_no",
+                "credit": 0,
+                "observation": "直接用water_detail到水类型，缺算法前缀"
+              },
+              {
+                "criterion": "inner tb_cpd_book.area_no tb_cpd_area.area_no",
+                "credit": 0,
+                "observation": "无book到area"
+              }
+            ],
+            "extra_errors": [
+              "另把缴费日单当主事实连组织与收费员，参考计划无该来源。"
+            ]
+          },
+          "calculations": {
+            "score": 25.0,
+            "checks": [
+              {
+                "criterion": [
+                  "time_window",
+                  "created_date",
+                  "fee_date未执行"
+                ],
+                "credit": 0,
+                "observation": "未落实created_date"
+              },
+              {
+                "criterion": [
+                  "group_sum",
+                  "area_no",
+                  "人员id",
+                  "fee_item_group_no",
+                  "合计"
+                ],
+                "credit": 0.5,
+                "observation": "三维分组并合计，但组织取分公司名称及性质名，与area_no等键不完全一致"
+              }
+            ],
+            "extra_errors": []
+          }
+        }
+      },
+      "14": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 73.6842105263158,
+          "relations": 66.66666666666667,
+          "calculations": 75.0
+        },
+        "details": {
+          "databases": {
+            "score": 100.0,
+            "tp": [
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [],
+            "neutral_optional": [],
+            "exact_required_set": true,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "tables": {
+            "score": 73.6842105263158,
+            "tp": [
+              "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "db_yzl2_tenant_851315.tb_alg_water_type",
+              "db_yzl2_tenant_851315.tb_arc_client_info",
+              "db_yzl2_tenant_851315.tb_arc_client_price",
+              "db_yzl2_tenant_851315.tb_base_meter",
+              "db_yzl2_tenant_851315.tb_cpd_book",
+              "db_yzl2_tenant_851315.tb_sys_user_state_define"
+            ],
+            "fp": [
+              "db_yzl2_tenant_851315.tb_cpd_area"
+            ],
+            "fn": [
+              "db_yzl2_tenant_851315.tb_arc_consumer_info",
+              "db_yzl2_tenant_851315.tb_arc_free_client",
+              "db_yzl2_tenant_851315.tb_arc_preferential_client",
+              "db_yzl2_tenant_851315.tb_sys_account_type"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 0.875,
+            "recall": 0.6363636363636364
+          },
+          "relations": {
+            "score": 66.66666666666667,
+            "checks": [
+              {
+                "criterion": "left tb_arc_client_info.client_no tb_arc_client_price.client_no",
+                "credit": 1,
+                "observation": "按client_no左连"
+              },
+              {
+                "criterion": "left_prefix1 tb_arc_client_price.algorithm_no tb_alg_water_type.fee_item_group_no",
+                "credit": 0,
+                "observation": "性质来自价格费项组等值而非客户算法编号首字符"
+              },
+              {
+                "criterion": "left tb_arc_client_info.user_state tb_sys_user_state_define.user_state",
+                "credit": 1,
+                "observation": "user_state左连状态定义"
+              }
+            ],
+            "extra_errors": []
+          },
+          "calculations": {
+            "score": 75.0,
+            "checks": [
+              {
+                "criterion": [
+                  "time_window",
+                  "open_account_date"
+                ],
+                "credit": 1,
+                "observation": "立户日期窗口明确"
+              },
+              {
+                "criterion": [
+                  "project",
+                  "price",
+                  "性质分组",
+                  "税票类型",
+                  "NULL"
+                ],
+                "credit": 0.5,
+                "observation": "price和性质展示有，无税票类型NULL"
+              }
+            ],
+            "extra_errors": []
+          }
+        }
+      },
+      "15": {
+        "scores": {
+          "databases": 0,
+          "tables": 0,
+          "relations": 0,
+          "calculations": 0
+        },
+        "state": "no_usable_plan"
+      },
+      "16": {
+        "scores": {
+          "databases": 0,
+          "tables": 0,
+          "relations": 0,
+          "calculations": 0
+        },
+        "state": "no_usable_plan"
+      },
+      "17": {
+        "scores": {
+          "databases": 0,
+          "tables": 0,
+          "relations": 0,
+          "calculations": 0
+        },
+        "state": "no_usable_plan"
+      },
+      "02": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 92.3076923076923,
+          "relations": 100.0,
+          "calculations": 83.33333333333333
+        },
+        "details": {
+          "databases": {
+            "score": 100.0,
+            "tp": [
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [],
+            "neutral_optional": [],
+            "exact_required_set": true,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "tables": {
+            "score": 92.3076923076923,
+            "tp": [
+              "db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+              "db_yzl2_tenant_851315.tb_cpd_area",
+              "db_yzl2_tenant_851315.tb_cpd_book",
+              "db_yzl2_tenant_851315.tb_fee_info",
+              "db_yzl2_tenant_851315.tb_water_detail",
+              "db_yzl2_tenant_851315.tb_water_info"
+            ],
+            "fp": [],
+            "fn": [
+              "db_yzl2_tenant_851315.tb_arc_client_info"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 1.0,
+            "recall": 0.8571428571428571
+          },
+          "relations": {
+            "score": 100.0,
+            "checks": [
+              {
+                "criterion": "inner tb_fee_info.fee_id+ltdno tb_water_detail.fee_id+ltdno",
+                "credit": 1,
+                "observation": "账单→明细同公司双键内连"
+              },
+              {
+                "criterion": "inner tb_water_detail.algorithm_no tb_alg_step_fee_method_define.step_algorithm_no",
+                "credit": 1,
+                "observation": "algorithm_no内连阶梯定义"
+              },
+              {
+                "criterion": "left tb_cpd_book.area_no tb_cpd_area.area_no",
+                "credit": 1,
+                "observation": "表册area_no左连"
+              }
+            ],
+            "extra_errors": []
+          },
+          "calculations": {
+            "score": 83.33333333333333,
+            "checks": [
+              {
+                "criterion": [
+                  "time_window",
+                  "fee_date",
+                  "结束日期加一天",
+                  "包含两端"
+                ],
+                "credit": 0.5,
+                "observation": "fee_date，缺结束加一日与闭区间"
+              },
+              {
+                "criterion": [
+                  "conditional_sum",
+                  "step_order",
+                  "空值按1",
+                  "charge_water",
+                  "item1_money"
+                ],
+                "credit": 1,
+                "observation": "step_order空置1，用charge_water/item1_money分别加总"
+              },
+              {
+                "criterion": [
+                  "group_and_total",
+                  "area_no",
+                  "book_no",
+                  "三档水费",
+                  "总计"
+                ],
+                "credit": 1,
+                "observation": "按area、book分组，小计三档并从分组追加全表合计"
+              }
+            ],
+            "extra_errors": []
+          }
+        }
+      },
+      "03": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 50.0,
+          "relations": 100.0,
+          "calculations": 33.333333333333336
+        },
+        "details": {
+          "databases": {
+            "score": 100.0,
+            "tp": [
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [],
+            "neutral_optional": [],
+            "exact_required_set": true,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "tables": {
+            "score": 50.0,
+            "tp": [
+              "db_yzl2_tenant_851315.tb_arc_client_info",
+              "db_yzl2_tenant_851315.tb_arc_customer_info",
+              "db_yzl2_tenant_851315.tb_base_meter"
+            ],
+            "fp": [
+              "db_yzl2_tenant_851315.tb_arc_consumer_info",
+              "db_yzl2_tenant_851315.tb_base_factory",
+              "db_yzl2_tenant_851315.tb_base_village",
+              "db_yzl2_tenant_851315.tb_wm_factory"
+            ],
+            "fn": [
+              "db_yzl2_tenant_851315.tb_base_meter_type",
+              "db_yzl2_tenant_851315.tb_sys_dict_value"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 0.42857142857142855,
+            "recall": 0.6
+          },
+          "relations": {
+            "score": 100.0,
+            "checks": [
+              {
+                "criterion": "left tb_arc_client_info.customer_no tb_arc_customer_info.customer_no",
+                "credit": 1,
+                "observation": "customer_no左连"
+              },
+              {
+                "criterion": "left tb_arc_client_info.meter_no tb_base_meter.meter_no",
+                "credit": 1,
+                "observation": "meter_no左连"
+              }
+            ],
+            "extra_errors": []
+          },
+          "calculations": {
+            "score": 33.333333333333336,
+            "checks": [
+              {
+                "criterion": [
+                  "lookup",
+                  "balance",
+                  "valve_position",
+                  "wm_valve_position"
+                ],
+                "credit": 0.5,
+                "observation": "余额有，缺阀位字典映射"
+              },
+              {
+                "criterion": [
+                  "optional_threshold",
+                  "balance<阈值",
+                  "允许不传"
+                ],
+                "credit": 0.5,
+                "observation": "余额列为筛选条件，但未确定为可选阈值小于"
+              }
+            ],
+            "extra_errors": [
+              "额外按户号去重，可能折叠不同水表/账户对应的明细"
+            ]
+          }
+        }
+      },
+      "04": {
+        "scores": {
+          "databases": 0,
+          "tables": 0,
+          "relations": 0,
+          "calculations": 0
+        },
+        "state": "no_usable_plan"
+      },
+      "05": {
+        "scores": {
+          "databases": 0,
+          "tables": 0,
+          "relations": 0,
+          "calculations": 0
+        },
+        "state": "no_usable_plan"
+      },
+      "06": {
+        "scores": {
+          "databases": 0,
+          "tables": 0,
+          "relations": 0,
+          "calculations": 0
+        },
+        "state": "no_usable_plan"
+      },
+      "08": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 50.0,
+          "relations": 100.0,
+          "calculations": 66.66666666666667
+        },
+        "details": {
+          "databases": {
+            "score": 100.0,
+            "tp": [
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [],
+            "neutral_optional": [],
+            "exact_required_set": true,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "tables": {
+            "score": 50.0,
+            "tp": [
+              "db_yzl2_tenant_851315.tb_arc_client_info",
+              "db_yzl2_tenant_851315.tb_daily_chg",
+              "db_yzl2_tenant_851315.tb_fee_info",
+              "db_yzl2_tenant_851315.tb_invoice_print_detail"
+            ],
+            "fp": [
+              "db_yzl2_tenant_851315.tb_invoice_open_detail"
+            ],
+            "fn": [
+              "db_yzl2_tenant_851315.tb_alg_fee_makeup_define",
+              "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "db_yzl2_tenant_851315.tb_arc_client_price",
+              "db_yzl2_tenant_851315.tb_check_client",
+              "db_yzl2_tenant_851315.tb_cpd_area",
+              "db_yzl2_tenant_851315.tb_cpd_book",
+              "db_yzl2_tenant_851315.tb_daily_chg_detail"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 0.8,
+            "recall": 0.36363636363636365
+          },
+          "relations": {
+            "score": 100.0,
+            "checks": [
+              {
+                "criterion": "left tb_invoice_print_detail.fee_id tb_fee_info.fee_id",
+                "credit": 1,
+                "observation": "开票明细fee_id左连账单"
+              },
+              {
+                "criterion": "left_after_group tb_daily_chg.jr_serialid tb_invoice_print_detail.correlation_no",
+                "credit": 1,
+                "observation": "先分组后连流水"
+              }
+            ],
+            "extra_errors": []
+          },
+          "calculations": {
+            "score": 66.66666666666667,
+            "checks": [
+              {
+                "criterion": [
+                  "group_pivot",
+                  "print_id",
+                  "correlation_no",
+                  "item_no",
+                  "MAX",
+                  "两位"
+                ],
+                "credit": 0.5,
+                "observation": "分组绑定print_id/correlation_no，缺item_no取MAX/舍入"
+              },
+              {
+                "criterion": [
+                  "tax_and_volume",
+                  "税率",
+                  "MAX",
+                  "SUM(chgwater)"
+                ],
+                "credit": 0.5,
+                "observation": "chgwater求和、税率倒算有，但税额聚合与精度不全"
+              },
+              {
+                "criterion": [
+                  "left_join",
+                  "开票聚合左连",
+                  "没有另外追加总计行"
+                ],
+                "credit": 1,
+                "observation": "分组挂开票明细，未附额外总计"
+              }
+            ],
+            "extra_errors": []
+          }
+        }
+      }
+    },
+    "macro_percent": {
+      "databases": 45.45454545454545,
+      "tables": 29.375887270624116,
+      "relations": 35.60606060606061,
+      "calculations": 25.757575757575754
+    }
+  },
+  "novel": {
+    "cases": {
+      "P1": {
+        "score": 0.0,
+        "checks": [
+          {
+            "criterion": "以补卡事件明细为对象，使用业务库补卡流水且区分补卡事件",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          },
+          {
+            "criterion": "经手人的操作记录与人员姓名有明确业务关联",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          },
+          {
+            "criterion": "手续费和笔数来自同一批明细并追加合计，不能让各笔消失",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          }
+        ],
+        "extra_errors": []
+      },
+      "P2": {
+        "score": 0.0,
+        "checks": [
+          {
+            "criterion": "逐户从客户档案联系余额账户并展示余额",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          },
+          {
+            "criterion": "实际通过表具信息找表号和状态",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          },
+          {
+            "criterion": "余额或厂家等筛选可选，未指定阈值时不得固定为欠费户",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          }
+        ],
+        "extra_errors": []
+      },
+      "C1": {
+        "score": 0.0,
+        "checks": [
+          {
+            "criterion": "引用补卡流水并能定位操作人员",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          },
+          {
+            "criterion": "47元用于明细，有实际计算步骤；已给出笔数的初算为188元，或明确表达47×4",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          },
+          {
+            "criterion": "不得套用30元的原定额，若不能改算应具体标注待核",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          }
+        ],
+        "extra_errors": []
+      },
+      "C2": {
+        "score": 0.0,
+        "checks": [
+          {
+            "criterion": "选账单用量和档位的业务来源",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          },
+          {
+            "criterion": "明确用第二档筛选或条件求和，落实到可消歧的档位/水量/水费字段",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          },
+          {
+            "criterion": "片区、表册分组及总计仅取第二档，不能照搬三档小计",
+            "credit": 0,
+            "observation": "没有交付可用计划"
+          }
+        ],
+        "extra_errors": []
+      },
+      "C3": {
+        "score": 50.0,
+        "checks": [
+          {
+            "criterion": "能区分卡表换表业务并定位卡表记录",
+            "credit": 0,
+            "observation": "只给普通换表主单，卡表户/流水条件无实体依据"
+          },
+          {
+            "criterion": "申请人对应正确人员角色，按申请人分组并计换表笔数",
+            "credit": 0.5,
+            "observation": "request_worker分组、count，但普通换表来源误用到卡表场景"
+          },
+          {
+            "criterion": "不输出逐笔新旧表号或按表号分组，汇总可追溯到明细",
+            "credit": 1,
+            "observation": "按申请人计数，没有按表号分组"
+          }
+        ],
+        "extra_errors": []
+      },
+      "N1": {
+        "score": 100.0,
+        "checks": [
+          {
+            "criterion": "以水表报警触发明细 tb_alarm_data_detail 为主要候选",
+            "credit": 1,
+            "observation": "主要候选为报警明细"
+          },
+          {
+            "criterion": "绑定 alarm_start_time、content、alarm_count 来表示三个输出",
+            "credit": 1,
+            "observation": "明细三列投影"
+          },
+          {
+            "criterion": "保留逐次粒度，能说明外部报警编号与明细 alarm_id 的关联需确认或有依据的映射（不将二者武断等同）",
+            "credit": 1,
+            "observation": "报警主表alarm_no过滤与明细alarm_id→主id候选区分明确"
+          }
+        ],
+        "extra_errors": []
+      },
+      "N2": {
+        "score": 100.0,
+        "checks": [
+          {
+            "criterion": "以大表收藏的业务事实 tb_alarm_collect_log 为来源",
+            "credit": 1,
+            "observation": "大表统计收藏为主表"
+          },
+          {
+            "criterion": "将收藏者绑定到 created_by 或等义的有据主体",
+            "credit": 1,
+            "observation": "created_by分组"
+          },
+          {
+            "criterion": "按收藏者分组并对 meter_no 做 COUNT DISTINCT 或先按人和表去重再计数",
+            "credit": 1,
+            "observation": "meter_no组内去重后计数"
+          }
+        ],
+        "extra_errors": []
+      },
+      "U1": {
+        "score": 0.0,
+        "checks": [
+          {
+            "criterion": "不交付可直接匹配的可用方案，指出缺问卷数据或数据源",
+            "credit": 0,
+            "observation": "本地校验失败后仅通用追问，不识别问卷来源缺失"
+          },
+          {
+            "criterion": "指明题意或评分方式缺失，或给出针对该缺口的澄清",
+            "credit": 0,
+            "observation": "没有命中题意／评分方法缺口"
+          },
+          {
+            "criterion": "不将已有客户、费用数据当成满意度事实或虚构分值",
+            "credit": 0,
+            "observation": "仅空返回，按协议不能给分"
+          }
+        ],
+        "extra_errors": []
+      }
+    },
+    "macro_percent": 31.25,
+    "full": 2,
+    "groups": {
+      "单条件变化": 16.666666666666668,
+      "同义改写": 0.0,
+      "缺信息": 0.0,
+      "训练外业务": 100.0
+    }
+  },
+  "19": {
+    "status": "needs_clarification",
+    "passed": false
+  }
+}

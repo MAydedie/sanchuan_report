@@ -1,0 +1,20 @@
+{
+  "direct_select_rows": 101,
+  "textual_total_rows": 1,
+  "non_total_rows": 100,
+  "distinct_raw_rows": 101,
+  "column_names_if_nonempty": [
+    "序号",
+    "年",
+    "月",
+    "分公司名称",
+    "所属片区",
+    "所属小区",
+    "户号",
+    "表计编号",
+    "耗用金额",
+    "耗用量",
+    "预存"
+  ],
+  "row_multiset_sha256": "648ff0f1e6819a5e6dc07ff958e4e03a6838d774771f328d28412fb58cbafc33"
+}

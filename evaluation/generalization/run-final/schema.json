@@ -1,0 +1,1203 @@
+{
+  "fingerprints": {
+    "challenge.json": "097fe402a7f9e9fb6bb17417ac48da60c14f887c18fbe5b89a731404befe1523",
+    "protocol.md": "e87846098400864d30c81e361d33c224bcb2f9d862b296efbfa0568d9baa45ef"
+  },
+  "mode": "schema_only",
+  "endpoint": "http://127.0.0.1:8792",
+  "rows": {
+    "10": {
+      "origin": "live",
+      "http": 200,
+      "packet": {
+        "contract_version": "0.1",
+        "request_id": "05f2cf97-f03a-4d60-9a42-9ea50586642e",
+        "status": "ready_for_match",
+        "request": {
+          "text": "我想看每户现在账上的钱，以及扣掉冻结部分后能用的钱。列出水厂、片区和表册，可以按户或水厂筛，最后把两项余额分别加总。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [
+            "db_yzl2_tenant_851315"
+          ],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [
+            {
+              "ref": "t1",
+              "role": "预收款账户表",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_arc_customer_info"
+                }
+              },
+              "column_names": [
+                "customer_no",
+                "balance",
+                "frozen_balance",
+                "region_no",
+                "ltdno"
+              ],
+              "evidence_refs": [
+                "ddl-t1"
+              ]
+            },
+            {
+              "ref": "t41",
+              "role": "用户水卡",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_arc_client_info"
+                }
+              },
+              "column_names": [
+                "client_no",
+                "customer_no",
+                "book_no",
+                "region_no"
+              ],
+              "evidence_refs": [
+                "ddl-t41"
+              ]
+            },
+            {
+              "ref": "t6",
+              "role": "表册信息",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_cpd_book"
+                }
+              },
+              "column_names": [
+                "book_no",
+                "book_name",
+                "area_no",
+                "ltdno"
+              ],
+              "evidence_refs": [
+                "ddl-t6"
+              ]
+            },
+            {
+              "ref": "t5",
+              "role": "区域信息",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_cpd_area"
+                }
+              },
+              "column_names": [
+                "area_no",
+                "area_name",
+                "ltdno"
+              ],
+              "evidence_refs": [
+                "ddl-t5"
+              ]
+            },
+            {
+              "ref": "t7",
+              "role": "用水区域",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_arc_water_region_info"
+                }
+              },
+              "column_names": [
+                "region_no",
+                "region_name",
+                "ltdno"
+              ],
+              "evidence_refs": [
+                "ddl-t7"
+              ]
+            }
+          ],
+          "joins": [
+            {
+              "ref": "j0",
+              "left_table_ref": "t41",
+              "right_table_ref": "t1",
+              "purpose": "预收款账户与用户水卡按预收款账户编号关联，取得每户的表册与营业所",
+              "evidence_refs": [
+                "input",
+                "ddl-t41",
+                "ddl-t1"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "每户现在账上的钱",
+                "basis": "字段与业务角色推断，须核验连接方向、粒度及键",
+                "candidate_keys": [
+                  [
+                    "customer_no",
+                    "customer_no"
+                  ]
+                ],
+                "structural_basis": "unique_target_with_matching_columns",
+                "scope_candidates": [
+                  "ltdno"
+                ]
+              },
+              "selector": {
+                "type": "X.JoinSpecification",
+                "properties": {
+                  "left_type": "D.tb_arc_client_info",
+                  "right_type": "D.tb_arc_customer_info",
+                  "keys": [
+                    [
+                      "customer_no",
+                      "customer_no"
+                    ]
+                  ],
+                  "scope_keys": [],
+                  "review_status": "awaiting_graph"
+                }
+              }
+            },
+            {
+              "ref": "j1",
+              "left_table_ref": "t41",
+              "right_table_ref": "t6",
+              "purpose": "用户水卡按表册号关联表册信息，取得表册及其所属片区",
+              "evidence_refs": [
+                "input",
+                "ddl-t41",
+                "ddl-t6"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "表册",
+                "basis": "字段与业务角色推断，须核验连接方向、粒度及键",
+                "candidate_keys": [
+                  [
+                    "book_no",
+                    "book_no"
+                  ]
+                ],
+                "structural_basis": "unique_target_with_matching_columns",
+                "scope_candidates": [
+                  "ltdno"
+                ]
+              },
+              "selector": {
+                "type": "X.JoinSpecification",
+                "properties": {
+                  "left_type": "D.tb_arc_client_info",
+                  "right_type": "D.tb_cpd_book",
+                  "keys": [
+                    [
+                      "book_no",
+                      "book_no"
+                    ]
+                  ],
+                  "scope_keys": [],
+                  "review_status": "awaiting_graph"
+                }
+              }
+            },
+            {
+              "ref": "j2",
+              "left_table_ref": "t6",
+              "right_table_ref": "t5",
+              "purpose": "表册按所属片区关联区域信息，取得片区名称",
+              "evidence_refs": [
+                "input",
+                "ddl-t6",
+                "ddl-t5"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "片区",
+                "basis": "字段与业务角色推断，须核验连接方向、粒度及键",
+                "candidate_keys": [
+                  [
+                    "area_no",
+                    "area_no"
+                  ]
+                ],
+                "structural_basis": "unique_target_with_matching_columns",
+                "scope_candidates": [
+                  "ltdno"
+                ]
+              },
+              "selector": {
+                "type": "X.JoinSpecification",
+                "properties": {
+                  "left_type": "D.tb_cpd_book",
+                  "right_type": "D.tb_cpd_area",
+                  "keys": [
+                    [
+                      "area_no",
+                      "area_no"
+                    ]
+                  ],
+                  "scope_keys": [],
+                  "review_status": "awaiting_graph"
+                }
+              }
+            }
+          ]
+        },
+        "semantics": {
+          "steps": [
+            {
+              "id": "s0",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "每户现在账上的钱",
+                "detail": "每户现在账上的钱",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_arc_customer_info.customer_no",
+                  "db_yzl2_tenant_851315.tb_arc_customer_info.balance"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1"
+              ]
+            },
+            {
+              "id": "s1",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "扣掉冻结部分后能用的钱",
+                "detail": "扣掉冻结部分后能用的钱",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_arc_customer_info.balance",
+                  "db_yzl2_tenant_851315.tb_arc_customer_info.frozen_balance"
+                ],
+                "expression": "t1.balance - t1.frozen_balance"
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1"
+              ]
+            },
+            {
+              "id": "s2",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "列出水厂、片区和表册",
+                "detail": "列出水厂、片区和表册",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_arc_water_region_info.region_name",
+                  "db_yzl2_tenant_851315.tb_cpd_area.area_name",
+                  "db_yzl2_tenant_851315.tb_cpd_book.book_no",
+                  "db_yzl2_tenant_851315.tb_cpd_book.book_name"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t7",
+                "ddl-t5",
+                "ddl-t6"
+              ]
+            },
+            {
+              "id": "s3",
+              "op": "filter",
+              "inputs": [],
+              "args": {
+                "requirement_span": "可以按户或水厂筛",
+                "detail": "可选参数：按户号/预收款账户编号筛选、按水厂筛选；参数未给出时不过滤，筛选值待核",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_arc_customer_info.customer_no",
+                  "db_yzl2_tenant_851315.tb_arc_water_region_info.region_name"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1",
+                "ddl-t7"
+              ]
+            }
+          ],
+          "mode": "独立业务规则组合",
+          "grain": "每户一行（预收款账户粒度），展示水厂、片区、表册、账户余额、可用余额，并附两项余额合计",
+          "partial": true,
+          "applied_rule_ids": []
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "ddl-t1",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_arc_customer_info"
+          },
+          {
+            "id": "ddl-t41",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_arc_client_info"
+          },
+          {
+            "id": "ddl-t6",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_cpd_book"
+          },
+          {
+            "id": "ddl-t5",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_cpd_area"
+          },
+          {
+            "id": "ddl-t7",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_arc_water_region_info"
+          }
+        ],
+        "open_items": [
+          "“水厂”在 DDL 中无明确字段：tb_arc_customer_info.region_no 为营业所编码，用水区域表 tb_arc_water_region_info 的 region_no 语义是否为水厂需核实，且缺少从用户水卡/预收款账户到用水区域的可靠键",
+          "“冻结余额”是否即为需求中的“冻结部分”，以及冻结余额为空的处理（按0或排除）未确认",
+          "当前余额取 tb_arc_customer_info.balance 是否为实时账上金额（是否存在明细表回算口径）未确认",
+          "按户维度是否以 customer_no（预收款账户编号）为唯一户标识，还是需按 client_no（户号）区分未确认",
+          "合计是否为全表总计还是随水厂筛选后的总计，以及是否需要按水厂/片区小计未确认",
+          "按户与按水厂筛选参数的具体取值来源未提供",
+          "“每户现在账上的钱”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“扣掉冻结部分后能用的钱”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“列出水厂、片区和表册”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“最后把两项余额分别加总”的运算字段尚未通过目录校验。"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [],
+          "selection": "schema_only",
+          "binding_state": "awaiting_graph",
+          "planning_mode": "schema_only"
+        }
+      }
+    },
+    "18": {
+      "origin": "live",
+      "http": 200,
+      "packet": {
+        "contract_version": "0.1",
+        "request_id": "02464a7e-36e8-40e8-aa4a-4eab04dcafec",
+        "status": "ready_for_match",
+        "request": {
+          "text": "查一个客户这段时间每一期账单。每张账单分开给出一到三档各用了多少水、各多少钱，要每期的小计水费和整个区间的总计。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [
+            "db_yzl2_tenant_851315"
+          ],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [
+            {
+              "ref": "t1",
+              "role": "用户信息表(用户开户信息管理)",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_arc_consumer_info"
+                }
+              },
+              "column_names": [
+                "consumer_no",
+                "cert_name",
+                "consumer_state"
+              ],
+              "evidence_refs": [
+                "ddl-t1"
+              ]
+            },
+            {
+              "ref": "t5",
+              "role": "费用信息",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_fee_info"
+                }
+              },
+              "column_names": [
+                "fee_id",
+                "consumer_no",
+                "client_no",
+                "fee_date",
+                "copy_date",
+                "feemon",
+                "fee_type",
+                "bill_status",
+                "bill_money",
+                "chgwater",
+                "meter_no"
+              ],
+              "evidence_refs": [
+                "ddl-t5"
+              ]
+            },
+            {
+              "ref": "t6",
+              "role": "阶梯明细",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_cpd_step_water_detail"
+                }
+              },
+              "column_names": [
+                "fee_id",
+                "client_no",
+                "algorithm_no",
+                "step_algorithm_no",
+                "water_num",
+                "begin_date",
+                "end_date",
+                "copy_date"
+              ],
+              "evidence_refs": [
+                "ddl-t6"
+              ]
+            }
+          ],
+          "joins": [
+            {
+              "ref": "j0",
+              "left_table_ref": "t5",
+              "right_table_ref": "t1",
+              "purpose": "费用信息按用户编号关联用户档案，定位客户",
+              "evidence_refs": [
+                "input",
+                "ddl-t5",
+                "ddl-t1"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "客户",
+                "basis": "字段与业务角色推断，须核验连接方向、粒度及键",
+                "candidate_keys": [
+                  [
+                    "consumer_no",
+                    "consumer_no"
+                  ]
+                ],
+                "structural_basis": "unique_target_with_matching_columns",
+                "scope_candidates": []
+              },
+              "selector": {
+                "type": "X.JoinSpecification",
+                "properties": {
+                  "left_type": "D.tb_fee_info",
+                  "right_type": "D.tb_arc_consumer_info",
+                  "keys": [
+                    [
+                      "consumer_no",
+                      "consumer_no"
+                    ]
+                  ],
+                  "scope_keys": [],
+                  "review_status": "awaiting_graph"
+                }
+              }
+            },
+            {
+              "ref": "j1",
+              "left_table_ref": "t6",
+              "right_table_ref": "t5",
+              "purpose": "阶梯明细按费用id关联费用信息，把分档用水量归到每一期账单",
+              "evidence_refs": [
+                "input",
+                "ddl-t6",
+                "ddl-t5"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "每一期账单",
+                "basis": "字段与业务角色推断，须核验连接方向、粒度及键",
+                "candidate_keys": [
+                  [
+                    "fee_id",
+                    "fee_id"
+                  ]
+                ],
+                "structural_basis": "unique_target_with_matching_columns",
+                "scope_candidates": []
+              },
+              "selector": {
+                "type": "X.JoinSpecification",
+                "properties": {
+                  "left_type": "D.tb_cpd_step_water_detail",
+                  "right_type": "D.tb_fee_info",
+                  "keys": [
+                    [
+                      "fee_id",
+                      "fee_id"
+                    ]
+                  ],
+                  "scope_keys": [],
+                  "review_status": "awaiting_graph"
+                }
+              }
+            }
+          ]
+        },
+        "semantics": {
+          "steps": [
+            {
+              "id": "s0",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "客户",
+                "detail": "输出客户标识：用户编号（t1.consumer_no）及户名（t1.cert_name），用于限定并展示当前客户",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_arc_consumer_info.consumer_no",
+                  "db_yzl2_tenant_851315.tb_arc_consumer_info.cert_name",
+                  "db_yzl2_tenant_851315.tb_arc_consumer_info.consumer_state"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1"
+              ]
+            },
+            {
+              "id": "s1",
+              "op": "time_window",
+              "inputs": [],
+              "args": {
+                "requirement_span": "这段时间",
+                "detail": "账单所属区间的日期字段与起止边界待核：候选为费用信息费用日期 t5.fee_date 或抄表日期 t5.copy_date，起止日期取 PARAM('开始日期')、PARAM('结束日期')，闭开区间待确认",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_fee_info.fee_date",
+                  "db_yzl2_tenant_851315.tb_fee_info.copy_date"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t5"
+              ]
+            },
+            {
+              "id": "s2",
+              "op": "filter",
+              "inputs": [],
+              "args": {
+                "requirement_span": "每一期账单",
+                "detail": "限定账单类型为水费账单并排除非水费/冲红记录；t5.fee_type 的具体取值、bill_status 有效状态口径待核",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_fee_info.fee_type",
+                  "db_yzl2_tenant_851315.tb_fee_info.bill_status",
+                  "db_yzl2_tenant_851315.tb_fee_info.client_no"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t5"
+              ]
+            },
+            {
+              "id": "s3",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "每张账单分开给出",
+                "detail": "账单展示粒度键：费用id（t5.fee_id）、户号（t5.client_no）、费用日期（t5.fee_date）、费用月份（t5.feemon）；按账单分期刊出",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_fee_info.fee_id",
+                  "db_yzl2_tenant_851315.tb_fee_info.client_no",
+                  "db_yzl2_tenant_851315.tb_fee_info.fee_date",
+                  "db_yzl2_tenant_851315.tb_fee_info.feemon"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t5"
+              ]
+            },
+            {
+              "id": "s4",
+              "op": "filter",
+              "inputs": [],
+              "args": {
+                "requirement_span": "一到三档",
+                "detail": "一到三档",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_step_water_detail.step_algorithm_no",
+                  "db_yzl2_tenant_851315.tb_cpd_step_water_detail.algorithm_no"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t6"
+              ]
+            },
+            {
+              "id": "s5",
+              "op": "derive",
+              "inputs": [],
+              "args": {
+                "requirement_span": "各用了多少水",
+                "detail": "各用了多少水",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_step_water_detail.water_num",
+                  "db_yzl2_tenant_851315.tb_cpd_step_water_detail.fee_id"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t6"
+              ]
+            },
+            {
+              "id": "s6",
+              "op": "group",
+              "inputs": [],
+              "args": {
+                "requirement_span": "每张账单分开给出",
+                "detail": "分组键：t5.fee_id、t5.client_no、t5.fee_date、t5.feemon、t6.step_algorithm_no（档位），形成每期每档一行后再转置为一期一行三档列",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_fee_info.fee_id",
+                  "db_yzl2_tenant_851315.tb_fee_info.client_no",
+                  "db_yzl2_tenant_851315.tb_fee_info.fee_date",
+                  "db_yzl2_tenant_851315.tb_fee_info.feemon",
+                  "db_yzl2_tenant_851315.tb_cpd_step_water_detail.step_algorithm_no"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t5",
+                "ddl-t6"
+              ]
+            },
+            {
+              "id": "s7",
+              "op": "conditional_sum",
+              "inputs": [],
+              "args": {
+                "requirement_span": "一到三档各用了多少水",
+                "detail": "一到三档各用了多少水",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_step_water_detail.water_num",
+                  "db_yzl2_tenant_851315.tb_cpd_step_water_detail.step_algorithm_no"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t6"
+              ]
+            }
+          ],
+          "mode": "独立业务规则组合",
+          "grain": "每个客户在查询区间内的每一期账单（按费用id/fee_id 或账单期）各自一行；行内按一到三档分别列出分档水量和分档水费，并给出该期水费小计；另在区间层面给出总水费合计。",
+          "partial": true,
+          "applied_rule_ids": []
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "ddl-t1",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_arc_consumer_info"
+          },
+          {
+            "id": "ddl-t5",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_fee_info"
+          },
+          {
+            "id": "ddl-t6",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_cpd_step_water_detail"
+          }
+        ],
+        "open_items": [
+          "“这段时间”对应的费用日期字段（t5.fee_date 还是 t5.copy_date）及起止边界（含/不含）未确认",
+          "客户定位方式未给定：是精确用户编号、户号还是户名模糊查询，需明确参数",
+          "账单类型/状态的有效口径未给定：t5.fee_type 哪些值属于水费账单、t5.bill_status 哪些状态纳入统计",
+          "阶梯明细档位与“一到三档”的映射关系未确认：t6.step_algorithm_no 或 t8.step_order 如何对应1/2/3档",
+          "分档水费的计算路径未确认：是用 t4费用组成明细拆分，还是用 t8阶梯定义×t12单价计算；单价生效日期匹配逻辑也未知",
+          "阶梯明细存在历史表/备份表（t18等），是否需并入历史区间数据未确认",
+          "区间总计的呈现方式（单独行/列、是否与其他行并列输出）未确认",
+          "当期无某档用水时该档水量与水费补0还是留空未约定",
+          "“一到三档”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“各用了多少水”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“各用了多少水”的简式含未核验的标识或常量，已保留业务说明。",
+          "“一到三档各用了多少水”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“各多少钱”的运算字段尚未通过目录校验。",
+          "无法定位某项运算的原文或上游步骤，已保留待核项。",
+          "“整个区间的总计”的运算字段尚未通过目录校验。"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [],
+          "selection": "schema_only",
+          "binding_state": "awaiting_graph",
+          "planning_mode": "schema_only"
+        }
+      }
+    },
+    "12": {
+      "origin": "live",
+      "http": 200,
+      "packet": {
+        "contract_version": "0.1",
+        "request_id": "a090b62b-765a-4cfb-af6f-716d73aee0e1",
+        "status": "ready_for_match",
+        "request": {
+          "text": "把这个审批期间实际换过表的工单列出来。要有原表、新表和拆表的读数，旧余额欠了多少或剩了多少，谁申请、谁换的，以及用的水价。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [
+            "db_yzl2_tenant_851315"
+          ],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [
+            {
+              "ref": "t1",
+              "role": "换表",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_cpd_change_meter"
+                }
+              },
+              "column_names": [
+                "id",
+                "change_no",
+                "client_no",
+                "old_meter_no",
+                "new_meter_no",
+                "newto",
+                "remove_id",
+                "request_worker",
+                "construction_worker_id",
+                "approve_date",
+                "change_status",
+                "change_type",
+                "change_method",
+                "change_reason",
+                "meter_change_date"
+              ],
+              "evidence_refs": [
+                "ddl-t1"
+              ]
+            },
+            {
+              "ref": "t2",
+              "role": "拆表",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_cpd_remove_meter"
+                }
+              },
+              "column_names": [
+                "id",
+                "remove_no",
+                "client_no",
+                "old_meter_no",
+                "oldto",
+                "old_balance",
+                "old_remaining_amount",
+                "bus_type",
+                "apply_owner",
+                "remove_date",
+                "remove_status",
+                "remove_type"
+              ],
+              "evidence_refs": [
+                "ddl-t2"
+              ]
+            },
+            {
+              "ref": "t36",
+              "role": "水表自动抄表记录表",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_data_copy"
+                }
+              },
+              "column_names": [
+                "id",
+                "client_no",
+                "meter_no",
+                "freeze_value",
+                "freeze_date",
+                "copy_state",
+                "m_id"
+              ],
+              "evidence_refs": [
+                "ddl-t36"
+              ]
+            },
+            {
+              "ref": "t4",
+              "role": "水费单价",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_alg_fee_price"
+                }
+              },
+              "column_names": [
+                "id",
+                "price",
+                "algorithm_no",
+                "fee_item_group_no",
+                "begin_date",
+                "end_date",
+                "deleted",
+                "ltdno"
+              ],
+              "evidence_refs": [
+                "ddl-t4"
+              ]
+            }
+          ],
+          "joins": [
+            {
+              "ref": "j0",
+              "left_table_ref": "t1",
+              "right_table_ref": "t2",
+              "purpose": "换表记录指向其对应的拆表任务，从而取得拆表底度与旧余额",
+              "evidence_refs": [
+                "input",
+                "ddl-t1",
+                "ddl-t2"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "原表、新表和拆表的读数，旧余额欠了多少或剩了多少",
+                "basis": "需求中的业务联系，字段配对缺少结构或历史依据",
+                "structural_basis": "unbound_business_intent",
+                "scope_candidates": []
+              }
+            }
+          ]
+        },
+        "semantics": {
+          "steps": [
+            {
+              "id": "s0",
+              "op": "filter",
+              "inputs": [],
+              "args": {
+                "requirement_span": "审批期间实际换过表",
+                "detail": "审批期间实际换过表",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.approve_date",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.change_status",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.meter_change_date",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.new_meter_no"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1"
+              ]
+            },
+            {
+              "id": "s1",
+              "op": "filter",
+              "inputs": [],
+              "args": {
+                "requirement_span": "实际换过表",
+                "detail": "实际换过表",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_remove_meter.id",
+                  "db_yzl2_tenant_851315.tb_cpd_remove_meter.bus_type"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2"
+              ]
+            },
+            {
+              "id": "s2",
+              "op": "derive",
+              "inputs": [],
+              "args": {
+                "requirement_span": "拆表的读数",
+                "detail": "拆表的读数",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_remove_meter.oldto",
+                  "db_yzl2_tenant_851315.tb_data_copy.freeze_value",
+                  "db_yzl2_tenant_851315.tb_data_copy.freeze_date",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.meter_change_date"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "ddl-t36",
+                "ddl-t1"
+              ]
+            },
+            {
+              "id": "s3",
+              "op": "derive",
+              "inputs": [],
+              "args": {
+                "requirement_span": "旧余额欠了多少或剩了多少",
+                "detail": "旧余额欠了多少或剩了多少",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_remove_meter.old_balance",
+                  "db_yzl2_tenant_851315.tb_cpd_remove_meter.old_remaining_amount"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2"
+              ]
+            },
+            {
+              "id": "s4",
+              "op": "derive",
+              "inputs": [],
+              "args": {
+                "requirement_span": "谁申请",
+                "detail": "谁申请",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.request_worker",
+                  "db_yzl2_tenant_851315.tb_cpd_remove_meter.apply_owner"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1",
+                "ddl-t2"
+              ]
+            },
+            {
+              "id": "s5",
+              "op": "derive",
+              "inputs": [],
+              "args": {
+                "requirement_span": "用的水价",
+                "detail": "用的水价",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_alg_fee_price.price",
+                  "db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_no",
+                  "db_yzl2_tenant_851315.tb_alg_fee_price.fee_item_group_no",
+                  "db_yzl2_tenant_851315.tb_alg_fee_price.begin_date",
+                  "db_yzl2_tenant_851315.tb_alg_fee_price.end_date",
+                  "db_yzl2_tenant_851315.tb_alg_fee_price.deleted"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t4"
+              ]
+            },
+            {
+              "id": "s6",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "原表、新表和拆表的读数",
+                "detail": "输出列：工单编号 t1.change_no、户号 t1.client_no、原表号 t1.old_meter_no、新表号 t1.new_meter_no、新表起度 t1.newto、拆表读数（上述 derive 结果）、旧余额（上述 derive 结果）、申请人（derive 结果）、换表人（derive 结果）、水价 t4.price、审批时间 t1.approve_date、换表日期 t1.meter_change_date",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.change_no",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.client_no",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.old_meter_no",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.new_meter_no",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.newto",
+                  "db_yzl2_tenant_851315.tb_cpd_remove_meter.oldto",
+                  "db_yzl2_tenant_851315.tb_cpd_remove_meter.old_balance",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.request_worker",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.construction_worker_id",
+                  "db_yzl2_tenant_851315.tb_alg_fee_price.price",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.approve_date",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.meter_change_date"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1",
+                "ddl-t2",
+                "ddl-t4"
+              ]
+            },
+            {
+              "id": "s7",
+              "op": "distinct",
+              "inputs": [],
+              "args": {
+                "requirement_span": "把这个审批期间实际换过表的工单列出来",
+                "detail": "以 t1.id 为工单唯一键去重，避免因拆表/抄表/水价多行匹配导致工单重复；同一工单多条拆表记录时的取哪一条待核",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.id"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1"
+              ]
+            },
+            {
+              "id": "s8",
+              "op": "order",
+              "inputs": [],
+              "args": {
+                "requirement_span": "把这个审批期间实际换过表的工单列出来",
+                "detail": "按审批时间升序、工单编号升序输出；排序依据与升降序需求未明确，待核",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.approve_date",
+                  "db_yzl2_tenant_851315.tb_cpd_change_meter.change_no"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1"
+              ]
+            }
+          ],
+          "mode": "独立业务规则组合",
+          "grain": "每条审批期间实际发生换表的换表工单（一条换表记录一行），带出对应拆表记录的拆表读数与旧余额、申请人、换表施工人和所用水价",
+          "partial": true,
+          "applied_rule_ids": []
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "ddl-t1",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_cpd_change_meter"
+          },
+          {
+            "id": "ddl-t2",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_cpd_remove_meter"
+          },
+          {
+            "id": "ddl-t36",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_data_copy"
+          },
+          {
+            "id": "ddl-t4",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_alg_fee_price"
+          }
+        ],
+        "open_items": [
+          "审批期间的具体起止日期与是否含边界未在需求中给出，需补 PARAM 值或明确口径（使用 t1.approve_date 还是 t2.approve_date）。",
+          "换表记录已完成/实际换表的状态码取值未在需求与规则中给出，不能擅自设定常数，需业务确认 t1.change_status 的完成态。",
+          "拆表记录 bus_type 中代表表换表的码值（文档示例为 HB:表换表）需确认，以及无拆表记录的换表工单是否仍计入。",
+          "拆表读数的取值口径：t2.oldto 与换表前最近一次抄表 t36.freeze_value 的优先级及抄表状态有效取值待核。",
+          "旧余额正负号语义（欠费/剩余的方向）与单位待核；t2.old_balance 与 t2.old_remaining_amount 是否可互为回退需业务确认。",
+          "申请人 t1.request_worker 与 t2.apply_owner 的取值优先级、以及是否以姓名或工号展示待核。",
+          "换表人 t1.construction_worker_id 与 db_user_center.tb_sys_user 的连接键（id 还是 job_no）与租户限定待核；审批人不得代替换表人。",
+          "水价的取值路径：t1/t2 均无 fee_item_group_no/algorithm_no，需经档案或费用侧提供用水性质并匹配 tb_alg_fee_price 生效区间；生效区间是否含边界与多档价目的取值规则待核。",
+          "同一换表工单对应多条拆表记录或一条拆表记录对应多档水价时的行粒度收敛规则待核。",
+          "db_yzl2_tenant_851315.tb_cpd_change_meter 有列名未通过目录校验，已保留有依据的列。",
+          "部分关系缺少当前需求引文，待核。",
+          "部分关系未能与所选物理表对齐，待图谱查找。",
+          "“换表记录指向其对应的拆表任务，从而取得拆表底度与旧余额”的连接键需要图谱核定。",
+          "“审批期间实际换过表”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“实际换过表”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“拆表的读数”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“旧余额欠了多少或剩了多少”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“谁申请”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“谁换的”的运算字段尚未通过目录校验。",
+          "“用的水价”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [],
+          "selection": "schema_only",
+          "binding_state": "awaiting_graph",
+          "planning_mode": "schema_only"
+        }
+      }
+    }
+  }
+}

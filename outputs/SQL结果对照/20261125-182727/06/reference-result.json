@@ -1,0 +1,19 @@
+{
+  "case": "06",
+  "title": "卡表换表记录",
+  "reference": "D:\\三川\\许哥需求澄清\\sanchuan_demo_re\\sanchuan_demo_re\\赤峰-19报表_V1.0\\06_卡表换表记录.md",
+  "source_sha256": "2247dc71b7a8dd76a0f7d7c2d841acf15cd49e650b97bc21551d5bea71a292a8",
+  "scope": "完整取数 SQL（全部页）",
+  "parameters": {
+    "st_date": "2000-01-01",
+    "end_date": "2026-11-25 23:59:59"
+  },
+  "modes": {
+    "default": {
+      "rows": 0
+    }
+  },
+  "status": "ok",
+  "rows": 0,
+  "mode": "default"
+}

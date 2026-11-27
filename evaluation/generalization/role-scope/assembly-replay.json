@@ -1,0 +1,47 @@
+{
+  "scope": "仅重放两个确定性修复，未重新采样模型或更改既有评分。",
+  "B": {
+    "old_ops": [
+      "time_window",
+      "group",
+      "average"
+    ],
+    "new_ops": [
+      "time_window",
+      "group",
+      "average"
+    ],
+    "null_policy": {
+      "axis": "all_null_group",
+      "measure": "db_yzl2_tenant_851315.tb_fee_info.bill_money_received",
+      "aggregate_input": "skip_null",
+      "keep_group": true,
+      "all_null_result": null,
+      "group_step": "s2",
+      "requirement_spans": [
+        "没有填已收金额的账单跳过",
+        "全部没填就显示空"
+      ]
+    }
+  },
+  "D": {
+    "old_keys": {
+      "distinct": [
+        "db_user_center.tb_sys_org.name",
+        "db_yzl2_tenant_851315.tb_cpd_copy_data.client_no"
+      ],
+      "group": [
+        "db_yzl2_tenant_851315.tb_cpd_copy_data.ltdno"
+      ]
+    },
+    "new_keys": {
+      "distinct": [
+        "db_yzl2_tenant_851315.tb_cpd_copy_data.ltdno",
+        "db_yzl2_tenant_851315.tb_cpd_copy_data.client_no"
+      ],
+      "group": [
+        "db_yzl2_tenant_851315.tb_cpd_copy_data.ltdno"
+      ]
+    }
+  }
+}

@@ -1,0 +1,580 @@
+{
+  "as_of": "2026-11-25T18:12:58+08:00",
+  "connection": "local MySQL named pipe, REPEATABLE READ, READ ONLY",
+  "method": "Compare all ordered columns in actual rows as a multiset including duplicates and NULL; decimals by numeric value. Every pair shares one consistent snapshot. No outer ORDER BY in these reports. Hashes are supplemental to exact tuple comparison.",
+  "server": "8.0.43",
+  "candidates": {
+    "03": {
+      "generated_sha256": "f83d726528d3d5d637537637b37d28ffb96ec741a83a0df3ed48184409471453",
+      "source_sql_sha256": "84435c7f394fec4e62832430c87159b2b78016828581c7d4c9d09aa9327453ed",
+      "text_identical": false
+    },
+    "17": {
+      "generated_sha256": "02e2e65f95c813c4aebdeb5494362b1a4e44bbcac9d1a1c854291cb5770e6a5f",
+      "source_sql_sha256": "73aade54e21120497c1c78e2c60655245f2786327354569607fa0fe97448e825",
+      "text_identical": false
+    }
+  },
+  "scenarios": [
+    {
+      "case": "03",
+      "scenario": "全量无筛选",
+      "data": "local_chifeng_backup",
+      "reference_rows": 152476,
+      "generated_rows": 152476,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 152476,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "47c367104a135170135d3ec0251562bd2ee770b83426dfba9ed7715a3ce779bc",
+      "generated_digest": "47c367104a135170135d3ec0251562bd2ee770b83426dfba9ed7715a3ce779bc",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "余额小于0",
+      "data": "local_chifeng_backup",
+      "reference_rows": 0,
+      "generated_rows": 0,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 0,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generated_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "余额小于0.01",
+      "data": "local_chifeng_backup",
+      "reference_rows": 74,
+      "generated_rows": 74,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 74,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "e471297f13075496712a12ecff14d2c76c19a2a7508a7227041292cb6af9c5d9",
+      "generated_digest": "e471297f13075496712a12ecff14d2c76c19a2a7508a7227041292cb6af9c5d9",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "空字符串不启用余额筛选",
+      "data": "local_chifeng_backup",
+      "reference_rows": 152476,
+      "generated_rows": 152476,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 152476,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "47c367104a135170135d3ec0251562bd2ee770b83426dfba9ed7715a3ce779bc",
+      "generated_digest": "47c367104a135170135d3ec0251562bd2ee770b83426dfba9ed7715a3ce779bc",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "指定真实户号",
+      "data": "local_chifeng_backup",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 1,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "140ba2f30f61a99217938643941a336040f6595dfbcdc2b58cb8790312a8e6c8",
+      "generated_digest": "140ba2f30f61a99217938643941a336040f6595dfbcdc2b58cb8790312a8e6c8",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "户名精确匹配",
+      "data": "local_chifeng_backup",
+      "reference_rows": 13,
+      "generated_rows": 13,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 13,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "6c3edb608b071fb181c912e093c370200bdc905c41c8264703708b051664fad8",
+      "generated_digest": "6c3edb608b071fb181c912e093c370200bdc905c41c8264703708b051664fad8",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "地址精确匹配",
+      "data": "local_chifeng_backup",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 1,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "140ba2f30f61a99217938643941a336040f6595dfbcdc2b58cb8790312a8e6c8",
+      "generated_digest": "140ba2f30f61a99217938643941a336040f6595dfbcdc2b58cb8790312a8e6c8",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "按表身号",
+      "data": "local_chifeng_backup",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 1,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "140ba2f30f61a99217938643941a336040f6595dfbcdc2b58cb8790312a8e6c8",
+      "generated_digest": "140ba2f30f61a99217938643941a336040f6595dfbcdc2b58cb8790312a8e6c8",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "不存在的户号",
+      "data": "local_chifeng_backup",
+      "reference_rows": 0,
+      "generated_rows": 0,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 0,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generated_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "水表状态",
+      "data": "local_chifeng_backup",
+      "reference_rows": 0,
+      "generated_rows": 0,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 0,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generated_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "水表厂家",
+      "data": "local_chifeng_backup",
+      "reference_rows": 0,
+      "generated_rows": 0,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 0,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generated_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "字典重复去重、无表具客户保留",
+      "data": "constructed_fixture",
+      "reference_rows": 3,
+      "generated_rows": 3,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 3,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "3424c26b0fa3cdf017e2e9fe2e8f1d59803341c9194d552ea2ad28739ef64784",
+      "generated_digest": "3424c26b0fa3cdf017e2e9fe2e8f1d59803341c9194d552ea2ad28739ef64784",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "状态与厂家正向匹配",
+      "data": "constructed_fixture",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 1,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "2593eee7d19d029c3d403a426479fadb23f23fe4b53467ed5d446a823133a2aa",
+      "generated_digest": "2593eee7d19d029c3d403a426479fadb23f23fe4b53467ed5d446a823133a2aa",
+      "totals": null
+    },
+    {
+      "case": "03",
+      "scenario": "过滤地址与展示完整地址区分",
+      "data": "constructed_fixture",
+      "reference_rows": 0,
+      "generated_rows": 0,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 0,
+      "equal": true,
+      "column_names_and_order": [
+        "序号",
+        "户号",
+        "户名",
+        "地址",
+        "可用余额",
+        "表身号",
+        "水表状态",
+        "是否启用应急用水",
+        "应急用水时间"
+      ],
+      "reference_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generated_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "totals": null
+    },
+    {
+      "case": "17",
+      "scenario": "真实备份全日期",
+      "data": "local_chifeng_backup",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 1,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "generated_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "totals": [
+        {
+          "fee": null,
+          "detail_count": "0"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "两端纳入、价格去重、低保排除",
+      "data": "constructed_fixture",
+      "reference_rows": 3,
+      "generated_rows": 3,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 3,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "generated_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "totals": [
+        {
+          "fee": "60",
+          "detail_count": "2"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "指定户号地址经办人用水性质",
+      "data": "constructed_fixture",
+      "reference_rows": 3,
+      "generated_rows": 3,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 3,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "generated_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "totals": [
+        {
+          "fee": "60",
+          "detail_count": "2"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "仅排除的低保户",
+      "data": "constructed_fixture",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 1,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "generated_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "totals": [
+        {
+          "fee": null,
+          "detail_count": "0"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "单一时间点包含起止",
+      "data": "constructed_fixture",
+      "reference_rows": 2,
+      "generated_rows": 2,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 2,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "d1d82bdcd5e4cbfe3b5335d63e359351dda93402b55e9ebc2018bade86020ed7",
+      "generated_digest": "d1d82bdcd5e4cbfe3b5335d63e359351dda93402b55e9ebc2018bade86020ed7",
+      "totals": [
+        {
+          "fee": "30",
+          "detail_count": "1"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "空可选筛选",
+      "data": "constructed_fixture",
+      "reference_rows": 3,
+      "generated_rows": 3,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 3,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "generated_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "totals": [
+        {
+          "fee": "60",
+          "detail_count": "2"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "无匹配经办人",
+      "data": "constructed_fixture",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 1,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "generated_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "totals": [
+        {
+          "fee": null,
+          "detail_count": "0"
+        }
+      ]
+    }
+  ]
+}

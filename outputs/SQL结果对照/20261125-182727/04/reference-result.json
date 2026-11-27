@@ -1,0 +1,19 @@
+{
+  "case": "04",
+  "title": "【赤峰】水费通知",
+  "reference": "D:\\三川\\许哥需求澄清\\sanchuan_demo_re\\sanchuan_demo_re\\赤峰-19报表_V1.0\\04_【赤峰】水费通知.md",
+  "source_sha256": "86dc4b54c8a6f7ebb81ac1b6415d379801860b26d6697fe5fb4f001c7f805920",
+  "scope": "主查询，另依赖余额、编号服务及脚本组装通知单",
+  "parameters": {
+    "clientNo": "本机所选抄表户号",
+    "availableBalance": 0
+  },
+  "modes": {
+    "default": {
+      "rows": 0
+    }
+  },
+  "status": "ok",
+  "rows": 0,
+  "mode": "default"
+}

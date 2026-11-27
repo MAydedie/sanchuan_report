@@ -1,0 +1,14 @@
+{
+  "status": "insufficient_evidence",
+  "questions": [],
+  "message": "本版本 dataSets 数量为 0，无取数接口或 SQL；请补充报表实际使用的数据集或取数接口。",
+  "reportprepStatus": "needs_source",
+  "requestId": "cadf89a8-bd5a-45ed-aec5-8e3859e8fa21",
+  "executed": false,
+  "question": "请按原版复现 CF赤峰普票",
+  "versions": {
+    "catalog": "sql-catalog-1.3.0",
+    "prompt": "sql-grounding-1.3.11",
+    "node": "v22.20.0"
+  }
+}

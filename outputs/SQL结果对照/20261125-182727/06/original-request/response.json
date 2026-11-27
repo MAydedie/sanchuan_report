@@ -1,0 +1,1458 @@
+{
+  "id": "a80c4453-7df5-4e63-906e-7502ae7ddf55",
+  "status": "needs_clarification",
+  "message": "换表类型过滤的来源列：需求指定 tb_card_record.change_type，但当前字段目录中 tb_card_record 无 change_type 列，原报表 SQL 使用 a.change_type，需确认实际来源列或改用 tb_cpd_change_meter.change_type。；字段绑定缺少有效来源：r4 / D.db_yzl2_tenant_851315.tb_card_record.change_type；字段绑定尚有歧义：D.db_yzl2_tenant_851315.tb_card_record.change_type；取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_card_record.busi_type；关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0263；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0263；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_client_info.client_no\",\"D.db_yzl2_tenant_851315.tb_arc_client_price.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。；需求未完整覆盖：可按换表类型筛选，换表类型有值时按 tb_card_record.change_type 过滤；需求未完整覆盖：输出换表员；需求未完整覆盖：结果粒度为卡表换表业务明细，按换表记录逐条列出，不做去重或合并",
+  "questions": [
+    "换表类型筛选应基于哪张业务表的换表类型？当前换表记录流水表（tb_card_record）未提供换表类型列，而换表任务表（tb_cpd_change_meter）有换表类型。请确认按换表记录流水的换表类型筛选，还是按换表任务表的换表类型筛选。"
+  ],
+  "evidence": {
+    "version": "sql-grounding-1.3.11",
+    "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+    "question": "按换表日期区间列出卡表用户的换表记录：户号、户名、用水地址、原表与新表的表身号、原表行至、水价名称、换表日期、申请人、换表员，并可按换表类型筛选。",
+    "requirements": [
+      {
+        "id": "r1",
+        "text": "按换表日期区间筛选换表记录，换表日期取 tb_card_record.created_date，区间为 st_date 至 end_date",
+        "role": "time"
+      },
+      {
+        "id": "r2",
+        "text": "仅取换表业务记录，即 tb_card_record.busi_type=4",
+        "role": "filter"
+      },
+      {
+        "id": "r3",
+        "text": "仅保留卡表客户，需与 tb_card_client 按 client_no 存在匹配记录",
+        "role": "filter"
+      },
+      {
+        "id": "r4",
+        "text": "可按换表类型筛选，换表类型有值时按 tb_card_record.change_type 过滤",
+        "role": "filter"
+      },
+      {
+        "id": "r5",
+        "text": "输出户号",
+        "role": "output"
+      },
+      {
+        "id": "r6",
+        "text": "输出户名",
+        "role": "output"
+      },
+      {
+        "id": "r7",
+        "text": "输出用水地址",
+        "role": "output"
+      },
+      {
+        "id": "r8",
+        "text": "输出原表表身号",
+        "role": "output"
+      },
+      {
+        "id": "r9",
+        "text": "输出新表表身号",
+        "role": "output"
+      },
+      {
+        "id": "r10",
+        "text": "输出原表行至",
+        "role": "output"
+      },
+      {
+        "id": "r11",
+        "text": "输出水价名称",
+        "role": "output"
+      },
+      {
+        "id": "r12",
+        "text": "输出换表日期",
+        "role": "output"
+      },
+      {
+        "id": "r13",
+        "text": "输出申请人",
+        "role": "output"
+      },
+      {
+        "id": "r14",
+        "text": "输出换表员",
+        "role": "output"
+      },
+      {
+        "id": "r15",
+        "text": "结果粒度为卡表换表业务明细，按换表记录逐条列出，不做去重或合并",
+        "role": "grain"
+      },
+      {
+        "id": "r16",
+        "text": "换表员按原报表口径固定输出 NULL，拆表行到、换表费用、新表行至固定输出 0，不取自物理字段",
+        "role": "scope"
+      }
+    ],
+    "bindings": [
+      {
+        "requirement": "r1",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.created_date",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.created_date"
+        ],
+        "reason": "需求明确换表日期取 tb_card_record.created_date；该列定义为创建时间，与报表口径一致（原报表 a.created_date）。tb_card_client.meter_change_date 与 tb_cpd_change_meter.meter_change_date 虽同名“换表日期”，但属于卡档案/换表任务表，非本报表主流水，不采用。"
+      },
+      {
+        "requirement": "r2",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.busi_type",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.busi_type"
+        ],
+        "reason": "业务类型列，字典 ddCode=IcBusinessType，需求指定取值 4 表示换表业务。"
+      },
+      {
+        "requirement": "r3",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.client_no",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.client_no"
+        ],
+        "reason": "与 tb_card_client.client_no 内连接以限定卡表客户；同时作为输出户号来源（原报表 a.client_no）。"
+      },
+      {
+        "requirement": "r3",
+        "field": "D.db_yzl2_tenant_851315.tb_card_client.client_no",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_client.client_no"
+        ],
+        "reason": "卡表客户档案户号，用于存在性内连接，不输出该表列。"
+      },
+      {
+        "requirement": "r4",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.change_type",
+        "status": "candidate",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.change_type"
+        ],
+        "reason": "需求要求换表类型有值时按 tb_card_record.change_type 过滤，但当前字段目录中 tb_card_record 未提供 change_type 列（availableFields 无此列），仅 tb_cpd_change_meter.change_type 与 tb_sys_change_type.change_type 存在。原报表 SQL 使用 a.change_type（a=tb_card_record），存在来源列缺失冲突，需澄清。"
+      },
+      {
+        "requirement": "r5",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.client_no",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.client_no"
+        ],
+        "reason": "户号输出，原报表 a.client_no。"
+      },
+      {
+        "requirement": "r6",
+        "field": "D.db_yzl2_tenant_851315.tb_arc_client_info.client_name",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_arc_client_info.client_name"
+        ],
+        "reason": "户名，原报表 b.client_name，经 client_no 左连接客户档案。"
+      },
+      {
+        "requirement": "r7",
+        "field": "D.db_yzl2_tenant_851315.tb_arc_client_info.address",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_arc_client_info.address"
+        ],
+        "reason": "用水地址，原报表 b.address。"
+      },
+      {
+        "requirement": "r8",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.meter_no",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.meter_no"
+        ],
+        "reason": "原表表身号，原报表 a.meter_no。tb_cpd_change_meter.old_meter_no 属换表任务表，非本流水来源。"
+      },
+      {
+        "requirement": "r9",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.new_meter_no",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.new_meter_no"
+        ],
+        "reason": "新表表身号，原报表 a.new_meter_no。"
+      },
+      {
+        "requirement": "r10",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.surplus_money",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.surplus_money"
+        ],
+        "reason": "原报表“原表行至”取 a.surplus_money（原表剩余金额），字段定义与“行至”字面不一致，但报表口径明确如此，按原报表口径绑定；该口径差异在 open_items 中提示。"
+      },
+      {
+        "requirement": "r11",
+        "field": "D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_name",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_name"
+        ],
+        "reason": "水价名称，原报表 g.algorithm_name，经 tb_arc_client_price.algorithm_no = tb_alg_fee_price.algorithm_no 关联。"
+      },
+      {
+        "requirement": "r12",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.created_date",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.created_date"
+        ],
+        "reason": "换表日期输出，原报表 a.created_date 原样输出。"
+      },
+      {
+        "requirement": "r13",
+        "field": "D.db_user_center.tb_sys_user.real_name",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_user_center.tb_sys_user.real_name"
+        ],
+        "reason": "申请人姓名，原报表 u2.real_name，经 tb_card_record.created_by = tb_sys_user.id 左连接。"
+      },
+      {
+        "requirement": "r13",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.created_by",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.created_by"
+        ],
+        "reason": "申请人关联键，原报表 a.created_by。"
+      },
+      {
+        "requirement": "r13",
+        "field": "D.db_user_center.tb_sys_user.id",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_user_center.tb_sys_user.id"
+        ],
+        "reason": "用户表主键，用于关联申请人姓名。"
+      }
+    ],
+    "values": [
+      {
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.busi_type",
+        "value": "4",
+        "origin": "question",
+        "quote": "仅取换表业务记录，即 tb_card_record.busi_type=4",
+        "reason": "换表业务类型编码"
+      }
+    ],
+    "relations": [
+      "R.source.db_yzl2_tenant_851315.R0263"
+    ],
+    "operations": {
+      "grain": "卡表换表业务明细，按 tb_card_record 换表记录逐条列出，不去重不合并",
+      "aggregation": "无聚合；换表员固定 NULL，拆表行到、换表费用、新表行至固定 0",
+      "time": "换表日期取 tb_card_record.created_date，区间 st_date 至 end_date（参数由执行人员填写）",
+      "exclusions": "busi_type=4；与 tb_card_client 按 client_no 内连接限定卡表客户；换表类型有值时按换表类型过滤（来源列待澄清）",
+      "notes": "tb_card_record.change_type 在当前字段目录中不存在，原报表 SQL 使用 a.change_type，需确认换表类型过滤的实际来源列（tb_card_record 是否含该列，或改用 tb_cpd_change_meter.change_type）。原表行至取 surplus_money（原表剩余金额），与字面“行至”含义不同，按原报表口径保留。"
+    },
+    "coverage": [
+      {
+        "requirement": "r1",
+        "covered": true,
+        "reason": "绑定 tb_card_record.created_date 作为时间筛选与输出"
+      },
+      {
+        "requirement": "r2",
+        "covered": true,
+        "reason": "绑定 busi_type 并给出取值 4"
+      },
+      {
+        "requirement": "r3",
+        "covered": true,
+        "reason": "绑定 tb_card_record.client_no 与 tb_card_client.client_no 内连接"
+      },
+      {
+        "requirement": "r4",
+        "covered": false,
+        "reason": "tb_card_record.change_type 在字段目录中缺失，无法定位来源列"
+      },
+      {
+        "requirement": "r5",
+        "covered": true,
+        "reason": "绑定 tb_card_record.client_no"
+      },
+      {
+        "requirement": "r6",
+        "covered": true,
+        "reason": "绑定 tb_arc_client_info.client_name"
+      },
+      {
+        "requirement": "r7",
+        "covered": true,
+        "reason": "绑定 tb_arc_client_info.address"
+      },
+      {
+        "requirement": "r8",
+        "covered": true,
+        "reason": "绑定 tb_card_record.meter_no"
+      },
+      {
+        "requirement": "r9",
+        "covered": true,
+        "reason": "绑定 tb_card_record.new_meter_no"
+      },
+      {
+        "requirement": "r10",
+        "covered": true,
+        "reason": "绑定 tb_card_record.surplus_money（原报表口径）"
+      },
+      {
+        "requirement": "r11",
+        "covered": true,
+        "reason": "绑定 tb_alg_fee_price.algorithm_name 及关联路径"
+      },
+      {
+        "requirement": "r12",
+        "covered": true,
+        "reason": "绑定 tb_card_record.created_date"
+      },
+      {
+        "requirement": "r13",
+        "covered": true,
+        "reason": "绑定 tb_sys_user.real_name 及 created_by=id 关联"
+      },
+      {
+        "requirement": "r14",
+        "covered": true,
+        "reason": "按原报表口径固定输出 NULL，不绑定物理字段"
+      },
+      {
+        "requirement": "r15",
+        "covered": true,
+        "reason": "主表为 tb_card_record 明细，无去重合并"
+      },
+      {
+        "requirement": "r16",
+        "covered": true,
+        "reason": "占位输出按原报表口径固定值，不取物理字段"
+      }
+    ],
+    "unresolved": [
+      "换表类型过滤的来源列：需求指定 tb_card_record.change_type，但当前字段目录中 tb_card_record 无 change_type 列，原报表 SQL 使用 a.change_type，需确认实际来源列或改用 tb_cpd_change_meter.change_type。",
+      "字段绑定缺少有效来源：r4 / D.db_yzl2_tenant_851315.tb_card_record.change_type",
+      "字段绑定尚有歧义：D.db_yzl2_tenant_851315.tb_card_record.change_type",
+      "取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_card_record.busi_type",
+      "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0263；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0263；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_client_info.client_no\",\"D.db_yzl2_tenant_851315.tb_arc_client_price.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+      "需求未完整覆盖：可按换表类型筛选，换表类型有值时按 tb_card_record.change_type 过滤",
+      "需求未完整覆盖：输出换表员",
+      "需求未完整覆盖：结果粒度为卡表换表业务明细，按换表记录逐条列出，不做去重或合并"
+    ],
+    "clarifications": [
+      "换表类型筛选应基于哪张业务表的换表类型？当前换表记录流水表（tb_card_record）未提供换表类型列，而换表任务表（tb_cpd_change_meter）有换表类型。请确认按换表记录流水的换表类型筛选，还是按换表任务表的换表类型筛选。"
+    ],
+    "trace": {
+      "promptVersion": "sql-grounding-1.3.11",
+      "parsedRequirements": [
+        {
+          "id": "r1",
+          "text": "按换表日期区间筛选换表记录，换表日期取 tb_card_record.created_date，区间为 st_date 至 end_date",
+          "role": "time"
+        },
+        {
+          "id": "r2",
+          "text": "仅取换表业务记录，即 tb_card_record.busi_type=4",
+          "role": "filter"
+        },
+        {
+          "id": "r3",
+          "text": "仅保留卡表客户，需与 tb_card_client 按 client_no 存在匹配记录",
+          "role": "filter"
+        },
+        {
+          "id": "r4",
+          "text": "可按换表类型筛选，换表类型有值时按 tb_card_record.change_type 过滤",
+          "role": "filter"
+        },
+        {
+          "id": "r5",
+          "text": "输出户号",
+          "role": "output"
+        },
+        {
+          "id": "r6",
+          "text": "输出户名",
+          "role": "output"
+        },
+        {
+          "id": "r7",
+          "text": "输出用水地址",
+          "role": "output"
+        },
+        {
+          "id": "r8",
+          "text": "输出原表表身号",
+          "role": "output"
+        },
+        {
+          "id": "r9",
+          "text": "输出新表表身号",
+          "role": "output"
+        },
+        {
+          "id": "r10",
+          "text": "输出原表行至",
+          "role": "output"
+        },
+        {
+          "id": "r11",
+          "text": "输出水价名称",
+          "role": "output"
+        },
+        {
+          "id": "r12",
+          "text": "输出换表日期",
+          "role": "output"
+        },
+        {
+          "id": "r13",
+          "text": "输出申请人",
+          "role": "output"
+        },
+        {
+          "id": "r14",
+          "text": "输出换表员",
+          "role": "output"
+        },
+        {
+          "id": "r15",
+          "text": "结果粒度为卡表换表业务明细，按换表记录逐条列出，不做去重或合并",
+          "role": "grain"
+        },
+        {
+          "id": "r16",
+          "text": "换表员按原报表口径固定输出 NULL，拆表行到、换表费用、新表行至固定输出 0，不取自物理字段",
+          "role": "scope"
+        }
+      ],
+      "requirementRoleAudit": {
+        "roles": [
+          {
+            "id": "r1",
+            "role": "time",
+            "reason": "明确以 tb_card_record.created_date 作为换表日期，并限定 st_date 至 end_date 区间，构成实际时间范围比较条件。"
+          },
+          {
+            "id": "r2",
+            "role": "filter",
+            "reason": "要求仅取换表业务记录，即 tb_card_record.busi_type=4，确实排除其他业务类型记录。"
+          },
+          {
+            "id": "r3",
+            "role": "filter",
+            "reason": "要求仅保留卡表客户，需与 tb_card_client 按 client_no 存在匹配记录，属于相关来源有无匹配的过滤。"
+          },
+          {
+            "id": "r4",
+            "role": "filter",
+            "reason": "换表类型有值时按 tb_card_record.change_type 过滤，确实排除不符合所选类型的记录。"
+          },
+          {
+            "id": "r5",
+            "role": "output",
+            "reason": "输出户号。"
+          },
+          {
+            "id": "r6",
+            "role": "output",
+            "reason": "输出户名。"
+          },
+          {
+            "id": "r7",
+            "role": "output",
+            "reason": "输出用水地址。"
+          },
+          {
+            "id": "r8",
+            "role": "output",
+            "reason": "输出原表表身号。"
+          },
+          {
+            "id": "r9",
+            "role": "output",
+            "reason": "输出新表表身号。"
+          },
+          {
+            "id": "r10",
+            "role": "output",
+            "reason": "输出原表行至。"
+          },
+          {
+            "id": "r11",
+            "role": "output",
+            "reason": "输出水价名称。"
+          },
+          {
+            "id": "r12",
+            "role": "output",
+            "reason": "输出换表日期。"
+          },
+          {
+            "id": "r13",
+            "role": "output",
+            "reason": "输出申请人。"
+          },
+          {
+            "id": "r14",
+            "role": "output",
+            "reason": "输出换表员。"
+          },
+          {
+            "id": "r15",
+            "role": "grain",
+            "reason": "明确结果粒度为卡表换表业务明细，按换表记录逐条列出，不做去重或合并。"
+          },
+          {
+            "id": "r16",
+            "role": "scope",
+            "reason": "规定换表员固定输出 NULL、拆表行到/换表费用/新表行至固定输出 0 且不取自物理字段，属于输出口径与来源选择约束，不排除记录。"
+          }
+        ]
+      },
+      "vector": {
+        "fields": [
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.curr_water_usage",
+            "kind": "field",
+            "score": 0.5886788480653019
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_client.meter_change_date",
+            "kind": "field",
+            "score": 0.5996642944614804
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_record.busi_type",
+            "kind": "field",
+            "score": 0.6679019499557136
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_client.client_no",
+            "kind": "field",
+            "score": 0.6769857045174379
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.change_type",
+            "kind": "field",
+            "score": 0.6501505607813982
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_client.out_no",
+            "kind": "field",
+            "score": 0.5089437345861909
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.client_name",
+            "kind": "field",
+            "score": 0.4786759233626613
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.address",
+            "kind": "field",
+            "score": 0.5310613550383666
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.oldto",
+            "kind": "field",
+            "score": 0.5205642285604004
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_alg_water_type.fee_item_group_name",
+            "kind": "field",
+            "score": 0.48875816501761965
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.enter_date",
+            "kind": "field",
+            "score": 0.5213903693790239
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_remove_meter.apply_owner",
+            "kind": "field",
+            "score": 0.4568993910435386
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.enter_worker",
+            "kind": "field",
+            "score": 0.5244069255229061
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_record.give_change",
+            "kind": "field",
+            "score": 0.5274246036336445
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_sys_change_type.create_fee_flag",
+            "kind": "field",
+            "score": 0.5714156276939475
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_client.enable_date",
+            "kind": "field",
+            "score": 0.5740739599639134
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_record.created_date",
+            "kind": "field",
+            "score": 0.5877963454429252
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_client.card_no",
+            "kind": "field",
+            "score": 0.6720762226523284
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_sys_change_type.portion_flag",
+            "kind": "field",
+            "score": 0.6452122549057796
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_record.out_no",
+            "kind": "field",
+            "score": 0.49900621867002964
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_consumer_info.invoice_tax_name",
+            "kind": "field",
+            "score": 0.4767985815166851
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_water_info.water_supply_area",
+            "kind": "field",
+            "score": 0.5138781433031097
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data_eday.prevto",
+            "kind": "field",
+            "score": 0.5077329501627101
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_water_info.charge_water",
+            "kind": "field",
+            "score": 0.4822966805450248
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.meter_change_date",
+            "kind": "field",
+            "score": 0.5167090596252678
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.request_worker",
+            "kind": "field",
+            "score": 0.452684935579089
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.check_task_worker",
+            "kind": "field",
+            "score": 0.5131688497704802
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_bill_money",
+            "kind": "field",
+            "score": 0.5181087007324122
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.beforecopy",
+            "kind": "field",
+            "score": 0.5309730665389036
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_check_client.change_water",
+            "kind": "field",
+            "score": 0.5657639343811224
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_record.client_no",
+            "kind": "field",
+            "score": 0.6648788095813498
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+            "kind": "field",
+            "score": 0.4873058842940907
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_water_info.water_state",
+            "kind": "field",
+            "score": 0.5116293148774802
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.meter_no",
+            "kind": "field",
+            "score": 0.5187570558210594
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_record.new_meter_no",
+            "kind": "field",
+            "score": 0.5332971091430103
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.newto",
+            "kind": "field",
+            "score": 0.5072684126633615
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.mixed_water_price",
+            "kind": "field",
+            "score": 0.48185428277011955
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_free_client.apply_no",
+            "kind": "field",
+            "score": 0.4492016973628988
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_trans_money_out",
+            "kind": "field",
+            "score": 0.5173113673766337
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_water_info.change_water",
+            "kind": "field",
+            "score": 0.5636332393523044
+          }
+        ],
+        "facts": [],
+        "scanned": 1102,
+        "manifest": {
+          "identity": {
+            "provider": "zhipu",
+            "endpoint": "https://open.bigmodel.cn/api/paas/v4/embeddings",
+            "requestedModel": "embedding-3",
+            "returnedModel": "embedding-3",
+            "dimensions": 2048,
+            "normalization": "l2-float32-v1",
+            "textVersion": "source-context-byte-bound-v1",
+            "catalogVersion": "sql-catalog-1.3.0"
+          },
+          "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+          "catalogHash": "edc8a9e663b6e1ba5397b29e8bfefd600df7823e9386ed8383059d70d27da27b",
+          "rows": 1102,
+          "createdAt": "2026-11-25T08:38:52.434Z",
+          "usage": [
+            {
+              "prompt_tokens": 2180,
+              "total_tokens": 2180
+            },
+            {
+              "prompt_tokens": 2101,
+              "total_tokens": 2101
+            },
+            {
+              "prompt_tokens": 2280,
+              "total_tokens": 2280
+            },
+            {
+              "prompt_tokens": 2266,
+              "total_tokens": 2266
+            },
+            {
+              "prompt_tokens": 2132,
+              "total_tokens": 2132
+            },
+            {
+              "prompt_tokens": 2260,
+              "total_tokens": 2260
+            },
+            {
+              "prompt_tokens": 2235,
+              "total_tokens": 2235
+            },
+            {
+              "prompt_tokens": 2420,
+              "total_tokens": 2420
+            },
+            {
+              "prompt_tokens": 2181,
+              "total_tokens": 2181
+            },
+            {
+              "prompt_tokens": 2125,
+              "total_tokens": 2125
+            },
+            {
+              "prompt_tokens": 2244,
+              "total_tokens": 2244
+            },
+            {
+              "prompt_tokens": 2312,
+              "total_tokens": 2312
+            },
+            {
+              "prompt_tokens": 2241,
+              "total_tokens": 2241
+            },
+            {
+              "prompt_tokens": 2154,
+              "total_tokens": 2154
+            },
+            {
+              "prompt_tokens": 2205,
+              "total_tokens": 2205
+            },
+            {
+              "prompt_tokens": 2328,
+              "total_tokens": 2328
+            },
+            {
+              "prompt_tokens": 2158,
+              "total_tokens": 2158
+            },
+            {
+              "prompt_tokens": 2141,
+              "total_tokens": 2141
+            },
+            {
+              "prompt_tokens": 2160,
+              "total_tokens": 2160
+            },
+            {
+              "prompt_tokens": 2340,
+              "total_tokens": 2340
+            },
+            {
+              "prompt_tokens": 2315,
+              "total_tokens": 2315
+            },
+            {
+              "prompt_tokens": 2366,
+              "total_tokens": 2366
+            },
+            {
+              "prompt_tokens": 2155,
+              "total_tokens": 2155
+            },
+            {
+              "prompt_tokens": 2217,
+              "total_tokens": 2217
+            },
+            {
+              "prompt_tokens": 2319,
+              "total_tokens": 2319
+            },
+            {
+              "prompt_tokens": 2252,
+              "total_tokens": 2252
+            },
+            {
+              "prompt_tokens": 2100,
+              "total_tokens": 2100
+            },
+            {
+              "prompt_tokens": 2189,
+              "total_tokens": 2189
+            },
+            {
+              "prompt_tokens": 2221,
+              "total_tokens": 2221
+            },
+            {
+              "prompt_tokens": 2259,
+              "total_tokens": 2259
+            },
+            {
+              "prompt_tokens": 2089,
+              "total_tokens": 2089
+            },
+            {
+              "prompt_tokens": 2163,
+              "total_tokens": 2163
+            },
+            {
+              "prompt_tokens": 2262,
+              "total_tokens": 2262
+            },
+            {
+              "prompt_tokens": 884,
+              "total_tokens": 884
+            },
+            {
+              "prompt_tokens": 2120,
+              "total_tokens": 2120
+            }
+          ]
+        }
+      },
+      "tableReviews": [
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_book",
+          "relevant": false,
+          "fields": [],
+          "reason": "表册信息，与换表记录明细无直接对象、时间或粒度关联。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_cpd_change_meter.client_no",
+            "D.db_yzl2_tenant_851315.tb_cpd_change_meter.old_meter_no",
+            "D.db_yzl2_tenant_851315.tb_cpd_change_meter.new_meter_no",
+            "D.db_yzl2_tenant_851315.tb_cpd_change_meter.request_worker",
+            "D.db_yzl2_tenant_851315.tb_cpd_change_meter.meter_change_date",
+            "D.db_yzl2_tenant_851315.tb_cpd_change_meter.change_type",
+            "D.db_yzl2_tenant_851315.tb_cpd_change_meter.oldto",
+            "D.db_yzl2_tenant_851315.tb_cpd_change_meter.created_date"
+          ],
+          "reason": "换表业务主表，含户号、新旧表身号、申请人、换表日期、换表类型、旧表底度等；但需求指定换表日期取 tb_card_record.created_date、业务类型取 tb_card_record.busi_type，本表为候选补充来源，需核对与 tb_card_record 的关联及口径。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data",
+          "relevant": false,
+          "fields": [],
+          "reason": "应抄记录，非换表业务明细，与本题对象和粒度不符。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data_eday",
+          "relevant": false,
+          "fields": [],
+          "reason": "日结应抄记录，非换表业务明细。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_remove_meter",
+          "relevant": false,
+          "fields": [],
+          "reason": "拆表业务表，虽含换表相关字段但对象为拆表，非换表记录主来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_step_water_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "阶梯明细，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_daily_chg",
+          "relevant": false,
+          "fields": [],
+          "reason": "缴费流水账，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "缴费流水明细账，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_fee_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "费用组成明细，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_fee_info",
+          "relevant": false,
+          "fields": [],
+          "reason": "费用信息，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_fee_info_eday",
+          "relevant": false,
+          "fields": [],
+          "reason": "日结费用信息，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_invoice_print_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "票据打印详情，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_invoice_print_record",
+          "relevant": false,
+          "fields": [],
+          "reason": "票据打印记录，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "预收款明细，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_account_type",
+          "relevant": false,
+          "fields": [],
+          "reason": "帐户类型字典，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_change_type",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_sys_change_type.change_type",
+            "D.db_yzl2_tenant_851315.tb_sys_change_type.describes"
+          ],
+          "reason": "换表类型字典表，可用于换表类型筛选与名称展示；需与 tb_card_record.change_type 关联核对。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_dict_value",
+          "relevant": false,
+          "fields": [],
+          "reason": "通用数据字典赋值表，本题未指定使用该表翻译换表类型。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_user_state_define",
+          "relevant": false,
+          "fields": [],
+          "reason": "用户状态定义，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_water_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "用水信息组成，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_water_info",
+          "relevant": false,
+          "fields": [],
+          "reason": "用水信息，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tmp_donation_info",
+          "relevant": false,
+          "fields": [],
+          "reason": "该表为预收款收支流水（预收款账户、收支金额、收费员等），对象是预收款资金流水，与卡表换表记录（户号、表身号、换表日期、申请人等）在业务对象、时间和粒度上均不匹配；虽含 client_no 户号字段，但无换表相关字段，不能作为换表记录来源。"
+        },
+        {
+          "id": "D.db_user_center.tb_sys_org",
+          "relevant": false,
+          "fields": [],
+          "reason": "组织表，与换表记录明细的对象、时间、粒度均无直接关联。"
+        },
+        {
+          "id": "D.db_user_center.tb_sys_user",
+          "relevant": true,
+          "fields": [
+            "D.db_user_center.tb_sys_user.id",
+            "D.db_user_center.tb_sys_user.real_name"
+          ],
+          "reason": "申请人/换表员为人员角色，需经用户表取真实姓名；但 tb_card_record 中无申请人字段，关联键与来源字段存在缺口，换表员按口径固定输出 NULL。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_fee_makeup_define",
+          "relevant": false,
+          "fields": [],
+          "reason": "费用组成定义，与换表记录输出字段无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_no",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_name",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.water_price_describes"
+          ],
+          "reason": "水价名称需按用水类别关联水价表获取，属输出字段的补充来源；与换表记录的关联口径待核。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+          "relevant": false,
+          "fields": [],
+          "reason": "阶梯水价定义，与换表记录明细无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_water_type",
+          "relevant": false,
+          "fields": [],
+          "reason": "用水属性定义，非本需求直接输出或筛选依据。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.client_name",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.address",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.oldto",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.fee_algorithm_id"
+          ],
+          "reason": "户名、用水地址、原表行至等输出字段的物理来源，按户号关联；原表行至取 oldto 还是 tb_card_record.surplus_money 存在口径待核。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+          "relevant": false,
+          "fields": [],
+          "reason": "销户用户水卡，非卡表换表记录来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_client_price",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_arc_client_price.client_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_price.algorithm_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_price.fee_item_group_no"
+          ],
+          "reason": "用户子表记录用水类别，可作为水价名称关联的补充路径，需确认与换表记录的关联口径。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_consumer_info",
+          "relevant": false,
+          "fields": [],
+          "reason": "用户开户信息，非换表记录输出字段来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_customer_info",
+          "relevant": false,
+          "fields": [],
+          "reason": "预收款账户，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_free_client",
+          "relevant": false,
+          "fields": [],
+          "reason": "免收信息，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_preferential_client",
+          "relevant": false,
+          "fields": [],
+          "reason": "优惠用户，与换表记录无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_base_factory",
+          "relevant": false,
+          "fields": [],
+          "reason": "厂家信息，非本需求输出或筛选依据。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_base_meter",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_base_meter.meter_no"
+          ],
+          "reason": "水表档案，表身号可作为原表/新表表身号的补充来源；换表记录本身已有 meter_no 与 new_meter_no。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_base_meter_type",
+          "relevant": false,
+          "fields": [],
+          "reason": "水表型号定义，与换表记录明细无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_card_client",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_card_client.client_no",
+            "D.db_yzl2_tenant_851315.tb_card_client.meter_change_date"
+          ],
+          "reason": "卡表客户档案，按 client_no 与换表记录匹配以限定卡表用户；换表日期口径以 tb_card_record.created_date 为准，本表换表日期仅作补充参考。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_card_record",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_card_record.client_no",
+            "D.db_yzl2_tenant_851315.tb_card_record.busi_type",
+            "D.db_yzl2_tenant_851315.tb_card_record.meter_no",
+            "D.db_yzl2_tenant_851315.tb_card_record.new_meter_no",
+            "D.db_yzl2_tenant_851315.tb_card_record.created_date",
+            "D.db_yzl2_tenant_851315.tb_card_record.created_by",
+            "D.db_yzl2_tenant_851315.tb_card_record.surplus_money"
+          ],
+          "reason": "换表记录主表：busi_type=4 过滤换表业务，created_date 为换表日期区间，meter_no/new_meter_no 为原表/新表表身号，client_no 关联卡表客户；申请人来源字段未明确，换表类型 change_type 在本表物理字段中不存在，存在字段缺口。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_check_client",
+          "relevant": false,
+          "fields": [],
+          "reason": "用户数据检查表，非换表记录来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_area",
+          "relevant": false,
+          "fields": [],
+          "reason": "区域信息，与换表记录明细无关。"
+        }
+      ],
+      "tableReviewRepairs": [
+        {
+          "tables": [
+            "D.db_user_center.tb_sys_org",
+            "D.db_user_center.tb_sys_user",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_makeup_define",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+            "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+            "D.db_yzl2_tenant_851315.tb_alg_water_type",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+            "D.db_yzl2_tenant_851315.tb_arc_client_price",
+            "D.db_yzl2_tenant_851315.tb_arc_consumer_info",
+            "D.db_yzl2_tenant_851315.tb_arc_customer_info",
+            "D.db_yzl2_tenant_851315.tb_arc_free_client",
+            "D.db_yzl2_tenant_851315.tb_arc_preferential_client",
+            "D.db_yzl2_tenant_851315.tb_base_factory",
+            "D.db_yzl2_tenant_851315.tb_base_meter",
+            "D.db_yzl2_tenant_851315.tb_base_meter_type",
+            "D.db_yzl2_tenant_851315.tb_card_client",
+            "D.db_yzl2_tenant_851315.tb_card_record",
+            "D.db_yzl2_tenant_851315.tb_check_client",
+            "D.db_yzl2_tenant_851315.tb_cpd_area"
+          ],
+          "error": "全表摘要审阅未完整覆盖或字段引用无效：{\"expected\":20,\"received\":20,\"missing\":[],\"duplicates\":[],\"invalid\":[{\"table\":\"D.db_yzl2_tenant_851315.tb_card_record\",\"errors\":[\"非本表来源字段：D.db_yzl2_tenant_851315.tb_card_record.change_type\"]}]}"
+        }
+      ],
+      "reads": [
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0116"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0116",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_card_client",
+              "target": "D.db_yzl2_tenant_851315.tb_card_record",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_card_client.card_no",
+                  "D.db_yzl2_tenant_851315.tb_card_record.card_no"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0116",
+                "name": "R0116",
+                "definition": "智能表卡档案关联操作记录",
+                "source_type": "D.db_yzl2_tenant_851315.tb_card_client",
+                "target_type": "D.db_yzl2_tenant_851315.tb_card_record",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "card_no"
+                  ],
+                  "target_properties": [
+                    "card_no"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0116",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_card_client",
+                "target_uid": "db_yzl2_tenant_851315::tb_card_record",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0116"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0116#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0116"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0267"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0267",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+              "target": "D.db_yzl2_tenant_851315.tb_card_client",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+                  "D.db_yzl2_tenant_851315.tb_card_client.client_no"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno、region_no 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0267",
+                "name": "R0267",
+                "definition": "一个户号对应其智能表用户档案",
+                "source_type": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_card_client",
+                "cardinality": "1:1",
+                "join": {
+                  "source_properties": [
+                    "client_no"
+                  ],
+                  "target_properties": [
+                    "client_no"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno、region_no 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。",
+                "uid": "db_yzl2_tenant_851315::R0267",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_arc_client_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_card_client",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0267"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0267#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno、region_no 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0267"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0268"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0268",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+              "target": "D.db_yzl2_tenant_851315.tb_card_record",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+                  "D.db_yzl2_tenant_851315.tb_card_record.client_no"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0268",
+                "name": "R0268",
+                "definition": "一个户号对应其智能表操作记录",
+                "source_type": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_card_record",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "client_no"
+                  ],
+                  "target_properties": [
+                    "client_no"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0268",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_arc_client_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_card_record",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0268"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0268#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0268"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0263"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0263",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+              "target": "D.db_yzl2_tenant_851315.tb_arc_client_price",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+                  "D.db_yzl2_tenant_851315.tb_arc_client_price.client_no"
+                ]
+              ],
+              "usable": true,
+              "issues": [],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0263",
+                "name": "R0263",
+                "definition": "用户水卡包含用户价格子表记录",
+                "source_type": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_arc_client_price",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "client_no"
+                  ],
+                  "target_properties": [
+                    "client_no"
+                  ],
+                  "scope_note": null
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围未确定，需确认是否应增加租户、区域等连接条件。原样本观察基数与原业务基数不同，需核验。",
+                "uid": "db_yzl2_tenant_851315::R0263",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_arc_client_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_arc_client_price",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0263"
+              }
+            },
+            "requiredConditions": []
+          }
+        }
+      ],
+      "reviewedTables": 41,
+      "bindingValidation": {
+        "passed": false,
+        "errors": [
+          "字段绑定缺少有效来源：r4 / D.db_yzl2_tenant_851315.tb_card_record.change_type",
+          "字段绑定尚有歧义：D.db_yzl2_tenant_851315.tb_card_record.change_type",
+          "取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_card_record.busi_type",
+          "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0263；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0263；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_client_info.client_no\",\"D.db_yzl2_tenant_851315.tb_arc_client_price.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+          "需求未完整覆盖：可按换表类型筛选，换表类型有值时按 tb_card_record.change_type 过滤",
+          "需求未完整覆盖：输出换表员",
+          "需求未完整覆盖：结果粒度为卡表换表业务明细，按换表记录逐条列出，不做去重或合并"
+        ],
+        "checkedFields": 16
+      },
+      "reportPrep": {
+        "requestId": "78450dfb-c4f5-4154-bd6f-a2eafbcb97fb",
+        "contextHash": "ac8cd62181396707dba565a93aca329f4ce047edc3d640270b2140e046125b4d",
+        "openItems": [
+          "申请人与换表员是不同角色。原表行至取 surplus_money，字段含义待核。占位输出仅存作本表行为。"
+        ]
+      }
+    },
+    "status": "needs_clarification",
+    "relationBindings": []
+  },
+  "createdAt": "2026-11-25T10:44:18.391Z",
+  "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+  "session": "06daa36a-a33f-4b3c-b8f3-05cc756d397b",
+  "question": "按换表日期区间列出卡表用户的换表记录：户号、户名、用水地址、原表与新表的表身号、原表行至、水价名称、换表日期、申请人、换表员，并可按换表类型筛选。",
+  "versions": {
+    "catalog": "sql-catalog-1.3.0",
+    "prompt": "sql-grounding-1.3.11",
+    "node": "v22.20.0"
+  },
+  "executed": false,
+  "requestId": "78450dfb-c4f5-4154-bd6f-a2eafbcb97fb"
+}

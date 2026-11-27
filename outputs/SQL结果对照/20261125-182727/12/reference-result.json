@@ -1,0 +1,19 @@
+{
+  "case": "12",
+  "title": "换表清单",
+  "reference": "D:\\三川\\许哥需求澄清\\sanchuan_demo_re\\sanchuan_demo_re\\赤峰-19报表_V1.0\\12_换表清单.md",
+  "source_sha256": "33f0cb57e48779c353d5771b0e94de8d6c30f295770b468852c15cefb2757892",
+  "scope": "完整取数 SQL（全部页）",
+  "parameters": {
+    "st_date": "2000-01-01",
+    "end_date": "2026-11-25 23:59:59"
+  },
+  "modes": {
+    "default": {
+      "rows": 100
+    }
+  },
+  "status": "ok",
+  "rows": 100,
+  "mode": "default"
+}

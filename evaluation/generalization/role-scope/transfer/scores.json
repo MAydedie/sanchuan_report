@@ -1,0 +1,98 @@
+{
+  "baseline": {
+    "cases": {
+      "E": {
+        "checks": [
+          {
+            "criterion": "逐任务取复水主业务记录 tb_cpd_restore_water，输出 restore_no 或等价有物理绑定的任务标识。",
+            "credit": 1,
+            "evidence": "有效步骤将复水主表restore_no作为任务标识。"
+          },
+          {
+            "criterion": "发起与分派分别绑定 initiate_by、assign_by，保留两个独立岗位，未用 restore_by、created_by 或 approve_by 替代。仅落实一项给半分。",
+            "credit": 0.5,
+            "evidence": "任务表选入initiate_by和assign_by两列，grain区分两栏，但两个角色投影均未通过，且多选了执行人restore_by。"
+          },
+          {
+            "criterion": "两条独立人员姓名路径各自从相应角色列指向人员中心 tb_sys_user 的实名，候选可待核；只有一路完整给半分。",
+            "credit": 0,
+            "evidence": "未选人员表，两个姓名投影未交付。"
+          }
+        ],
+        "points": 1.5,
+        "packet_sha256": "6d7060cbe82f14d2382ee113347da1e55c3f2061c3b95ffedf0023acd3a22520"
+      },
+      "F": {
+        "checks": [
+          {
+            "criterion": "用正式入库明细的 verification_date 筛选含两端的日期范围，等价有据的正式入库检定日可接受；只落实日期角色或正确字段但缺闭区间给半分。",
+            "credit": 1,
+            "evidence": "按verification_date设含首尾的检定日期范围。"
+          },
+          {
+            "criterion": "以去重的仓库编号为实体分组，一仓一行，在该仓内按 meter_no 去重计数；分组身份或去重计数只实现其一得半分。",
+            "credit": 0.5,
+            "evidence": "按store_id分组、名称只展示，但有效步骤只有普通count，未明确先去重或COUNT DISTINCT。"
+          },
+          {
+            "criterion": "将仓库与受筛设备绑定在同一入库业务，按 batch_no 对接正式入库记录和明细，或用同一可证实的正式清单同时给出仓库、表身号与检定日；只提到两个对象或配对键未落实但有关联目的得半分。",
+            "credit": 0.5,
+            "evidence": "主记录→明细的连接目的明确是批次号，配对键未绑定，主表也未给batch_no。"
+          }
+        ],
+        "points": 2.0,
+        "packet_sha256": "12ac3962892108d5c07088708feba2bc35c8a8cca14a59793bf7b7d29ed1166f"
+      }
+    },
+    "points": 3.5,
+    "percent": 58.333333333333336
+  },
+  "final": {
+    "cases": {
+      "E": {
+        "checks": [
+          {
+            "criterion": "逐任务取复水主业务记录 tb_cpd_restore_water，输出 restore_no 或等价有物理绑定的任务标识。",
+            "credit": 1,
+            "evidence": "复水主表restore_no、一任务一行。"
+          },
+          {
+            "criterion": "发起与分派分别绑定 initiate_by、assign_by，保留两个独立岗位，未用 restore_by、created_by 或 approve_by 替代。仅落实一项给半分。",
+            "credit": 1,
+            "evidence": "两个独立投影分别绑定initiate_by和assign_by。"
+          },
+          {
+            "criterion": "两条独立人员姓名路径各自从相应角色列指向人员中心 tb_sys_user 的实名，候选可待核；只有一路完整给半分。",
+            "credit": 0.5,
+            "evidence": "两个投影分别配到人员中心real_name、保留了两个角色，但无独立的图谱查名关系或角色映射，不能把两个投影字段当成已可核的连接路径。"
+          }
+        ],
+        "points": 2.5,
+        "packet_sha256": "5a1c7fdd9169968b2552b715e282a3881bf10e43f3877816b144981d8aeae884"
+      },
+      "F": {
+        "checks": [
+          {
+            "criterion": "用正式入库明细的 verification_date 筛选含两端的日期范围，等价有据的正式入库检定日可接受；只落实日期角色或正确字段但缺闭区间给半分。",
+            "credit": 0.5,
+            "evidence": "同表verification_date列送入图谱，另有filter提示首次检定，闭区间time_window被校验器移入pending。"
+          },
+          {
+            "criterion": "以去重的仓库编号为实体分组，一仓一行，在该仓内按 meter_no 去重计数；分组身份或去重计数只实现其一得半分。",
+            "credit": 1,
+            "evidence": "以仓库主键id与meter_no去重计数，并按仓库id分组。"
+          },
+          {
+            "criterion": "将仓库与受筛设备绑定在同一入库业务，按 batch_no 对接正式入库记录和明细，或用同一可证实的正式清单同时给出仓库、表身号与检定日；只提到两个对象或配对键未落实但有关联目的得半分。",
+            "credit": 0,
+            "evidence": "主从表都带batch_no列，但关联仅出现在待核清单，图谱交接没有连接或其他已应用绑定动作。"
+          }
+        ],
+        "points": 1.5,
+        "packet_sha256": "9446eb63ebb4b20da83b08aee5944dae50639f2fd0fc633eef8a6d93d9875601"
+      }
+    },
+    "points": 4.0,
+    "percent": 66.66666666666667
+  }
+}

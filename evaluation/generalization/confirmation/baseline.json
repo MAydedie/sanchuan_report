@@ -1,0 +1,678 @@
+{
+  "frozen_input_sha256": "16cc3d6dccbe8514f345e6309eeb7fbc55c4cd6999e2fca523973c0683fe8175",
+  "arm": "baseline",
+  "endpoint": "http://127.0.0.1:8791/v1/preprocess",
+  "predictions": {
+    "T1": {
+      "started_at": "2026-11-25T14:51:49.394221+08:00",
+      "http_status": 200,
+      "packet": {
+        "contract_version": "0.1",
+        "request_id": "d3cc17fe-8f49-417d-9f93-39033dda1e75",
+        "status": "ready_for_match",
+        "request": {
+          "text": "会计复核人工调账。请从本次给定的起止日期里找出发生过账户余额调整的流水，一笔一行，带调整之前和之后的余额，以及柜台经办者的姓名。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [
+            "db_yzl2_tenant_851315"
+          ],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [
+            {
+              "ref": "table_1",
+              "role": "缴费流水账",
+              "use": "图谱待核的结果表候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_daily_chg"
+                }
+              },
+              "column_names": [
+                "jr_serialid",
+                "jr_trans_date",
+                "deal_type",
+                "charge_worker"
+              ],
+              "evidence_refs": [
+                "catalog-table_1"
+              ]
+            },
+            {
+              "ref": "table_2",
+              "role": "缴费流水明细账",
+              "use": "图谱待核的结果表候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_daily_chg_detail"
+                }
+              },
+              "column_names": [
+                "jr_serialid",
+                "jr_last_balance",
+                "jr_curr_balance"
+              ],
+              "evidence_refs": [
+                "catalog-table_2"
+              ]
+            }
+          ],
+          "joins": [
+            {
+              "ref": "request_join_1",
+              "left_table_ref": "table_1",
+              "right_table_ref": "table_2",
+              "purpose": "找出发生过账户余额调整的流水，一笔一行，带调整之前和之后的余额，以及柜台经办者的姓名",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "origin": "request",
+                "requirement_span": "找出发生过账户余额调整的流水，一笔一行，带调整之前和之后的余额，以及柜台经办者的姓名",
+                "start_char": 21,
+                "end_char": 63
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            }
+          ]
+        },
+        "semantics": {
+          "steps": [
+            {
+              "id": "s0",
+              "op": "filter",
+              "inputs": [],
+              "args": {
+                "requirement_span": "请从本次给定的起止日期里找出发生过账户余额调整的流水"
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            },
+            {
+              "id": "s1",
+              "op": "project",
+              "inputs": [
+                "s0"
+              ],
+              "args": {
+                "requirement_span": "一笔一行，带调整之前和之后的余额，以及柜台经办者的姓名"
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            }
+          ],
+          "mode": "按已澄清需求组合",
+          "grain": "一笔一行",
+          "applied_rules": []
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "catalog-table_1",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_daily_chg",
+            "source_kind": "physical_table_catalog"
+          },
+          {
+            "id": "catalog-table_2",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_daily_chg_detail",
+            "source_kind": "physical_table_catalog"
+          }
+        ],
+        "open_items": [
+          "“账户余额调整”在缴费流水账中应依据 deal_type=3（费用冲正/调整）还是其他操作类型判定，待图谱核定",
+          "调整前后余额取缴费流水明细账的 jr_last_balance/jr_curr_balance，待图谱核定",
+          "“柜台经办者”取 tb_daily_chg.charge_worker 是否即为柜台经办者，待核",
+          "起止日期按 tb_daily_chg.jr_trans_date 还是其他日期字段过滤，待核",
+          "tb_daily_chg 与 tb_daily_chg_detail 的关联键与连接方向待图谱核定"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [],
+          "binding_state": "awaiting_graph"
+        }
+      }
+    },
+    "T2": {
+      "started_at": "2026-11-25T14:51:55.554807+08:00",
+      "http_status": 200,
+      "packet": {
+        "contract_version": "0.1",
+        "request_id": "daca8db7-bd14-4e16-80ec-da037b8d8285",
+        "status": "ready_for_match",
+        "request": {
+          "text": "帮收银做票款核对。先把同一个打印批次、同一个关联收款号的票据合在一起，算出这组的税额和总吨数，再挂回收款流水；已经收了钱、还没出票的流水也要留着。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [
+            "db_yzl2_tenant_851315"
+          ],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [
+            {
+              "ref": "table_1",
+              "role": "票据打印记录",
+              "use": "图谱待核的结果表候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_invoice_print_record"
+                }
+              },
+              "column_names": [
+                "id",
+                "invoice_type",
+                "invoice_code",
+                "invoice_no",
+                "invoice_serial_num",
+                "invoice_amount",
+                "invoice_tax_amount",
+                "invoice_state"
+              ],
+              "evidence_refs": [
+                "catalog-table_1"
+              ]
+            },
+            {
+              "ref": "table_2",
+              "role": "票据打印详情",
+              "use": "图谱待核的结果表候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_invoice_print_detail"
+                }
+              },
+              "column_names": [
+                "id",
+                "print_id",
+                "invoice_type",
+                "correlation_no",
+                "money",
+                "created_date"
+              ],
+              "evidence_refs": [
+                "catalog-table_2"
+              ]
+            },
+            {
+              "ref": "table_3",
+              "role": "开票数据信息表",
+              "use": "图谱待核的结果表候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_invoice_open_data"
+                }
+              },
+              "column_names": [
+                "id",
+                "correlation_no",
+                "invoice_type",
+                "invoice_classify",
+                "invoice_Line",
+                "open_batch_no",
+                "payee_by",
+                "customer_no"
+              ],
+              "evidence_refs": [
+                "catalog-table_3"
+              ]
+            }
+          ],
+          "joins": [
+            {
+              "ref": "request_join_1",
+              "left_table_ref": "table_2",
+              "right_table_ref": "table_1",
+              "purpose": "同一个打印批次、同一个关联收款号的票据合在一起",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "origin": "request",
+                "requirement_span": "同一个打印批次、同一个关联收款号的票据合在一起",
+                "start_char": 11,
+                "end_char": 34
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            },
+            {
+              "ref": "request_join_2",
+              "left_table_ref": "table_2",
+              "right_table_ref": "table_3",
+              "purpose": "再挂回收款流水；已经收了钱、还没出票的流水也要留着",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "origin": "request",
+                "requirement_span": "再挂回收款流水；已经收了钱、还没出票的流水也要留着",
+                "start_char": 47,
+                "end_char": 72
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            }
+          ]
+        },
+        "semantics": {
+          "steps": [
+            {
+              "id": "s0",
+              "op": "group",
+              "inputs": [],
+              "args": {
+                "requirement_span": "同一个打印批次、同一个关联收款号的票据合在一起"
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            },
+            {
+              "id": "s1",
+              "op": "sum",
+              "inputs": [
+                "s0"
+              ],
+              "args": {
+                "requirement_span": "算出这组的税额和总吨数"
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            },
+            {
+              "id": "s2",
+              "op": "derive",
+              "inputs": [
+                "s1"
+              ],
+              "args": {
+                "requirement_span": "挂回收款流水"
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            },
+            {
+              "id": "s3",
+              "op": "filter",
+              "inputs": [
+                "s2"
+              ],
+              "args": {
+                "requirement_span": "已经收了钱、还没出票的流水也要留着"
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            }
+          ],
+          "mode": "按已澄清需求组合",
+          "grain": "同一个打印批次、同一个关联收款号",
+          "applied_rules": []
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "catalog-table_1",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_invoice_print_record",
+            "source_kind": "physical_table_catalog"
+          },
+          {
+            "id": "catalog-table_2",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_invoice_print_detail",
+            "source_kind": "physical_table_catalog"
+          },
+          {
+            "id": "catalog-table_3",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_invoice_open_data",
+            "source_kind": "physical_table_catalog"
+          }
+        ],
+        "open_items": [
+          "“打印批次”对应 tb_invoice_print_detail.print_id 还是 tb_invoice_open_data.open_batch_no 需图谱核定",
+          "“总吨数”的吨数指标来自哪张表、哪个列需图谱核定（现有目录未给出吨数列）",
+          "票据打印记录与票据打印详情按 print_id/id 的关联键与方向需图谱核定",
+          "票据详情与收款流水按 correlation_no 关联的键与连接类型（含保留未出票流水的左连接方向）需图谱核定"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [],
+          "binding_state": "awaiting_graph"
+        }
+      }
+    },
+    "T3": {
+      "started_at": "2026-11-25T14:52:00.794191+08:00",
+      "http_status": 200,
+      "packet": {
+        "contract_version": "0.1",
+        "request_id": "c55bbf95-64a6-435a-86d4-5c38999fd54a",
+        "status": "ready_for_match",
+        "request": {
+          "text": "档案部门现在要的是录入工作量。即使用户是很早以前正式立户，只要档案是在所选起止日期之间创建的就算。按表册分别列出建档户数，同一个户号在同一本册子里只计一次；表上一册一行。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [
+            "db_yzl2_tenant_851315"
+          ],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [
+            {
+              "ref": "table_1",
+              "role": "预立户转正式空白导入表",
+              "use": "图谱待核的结果表候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_data_import_pre_to_post_blank"
+                }
+              },
+              "column_names": [
+                "book_no",
+                "client_no",
+                "created_date"
+              ],
+              "evidence_refs": [
+                "catalog-table_1"
+              ]
+            },
+            {
+              "ref": "table_2",
+              "role": "综合建档临时导入表",
+              "use": "图谱待核的结果表候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_comprehensive_import_temp"
+                }
+              },
+              "column_names": [
+                "book_no",
+                "client_no",
+                "created_date"
+              ],
+              "evidence_refs": [
+                "catalog-table_2"
+              ]
+            }
+          ],
+          "joins": []
+        },
+        "semantics": {
+          "steps": [
+            {
+              "id": "s0",
+              "op": "filter",
+              "inputs": [],
+              "args": {
+                "requirement_span": "档案是在所选起止日期之间创建的"
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            },
+            {
+              "id": "s1",
+              "op": "distinct",
+              "inputs": [
+                "s0"
+              ],
+              "args": {
+                "requirement_span": "同一个户号在同一本册子里只计一次"
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            },
+            {
+              "id": "s2",
+              "op": "count",
+              "inputs": [
+                "s1"
+              ],
+              "args": {
+                "requirement_span": "按表册分别列出建档户数"
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            },
+            {
+              "id": "s3",
+              "op": "group",
+              "inputs": [
+                "s2"
+              ],
+              "args": {
+                "requirement_span": "按表册分别列出建档户数"
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            }
+          ],
+          "mode": "按已澄清需求组合",
+          "grain": "按表册分别列出建档户数，同一个户号在同一本册子里只计一次；表上一册一行",
+          "applied_rules": []
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "catalog-table_1",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_data_import_pre_to_post_blank",
+            "source_kind": "physical_table_catalog"
+          },
+          {
+            "id": "catalog-table_2",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_comprehensive_import_temp",
+            "source_kind": "physical_table_catalog"
+          }
+        ],
+        "open_items": [
+          "需确认建档数据来源表：tb_data_import_pre_to_post_blank（预立户转正式空白导入表）与 tb_comprehensive_import_temp（综合建档临时导入表）二者是否均纳入统计，还是仅取其中之一",
+          "需确认“档案创建时间”对应 created_date 字段",
+          "需确认筛选默认不依赖 open_account_date（立户日期）等更早日期条件"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [],
+          "binding_state": "awaiting_graph"
+        }
+      }
+    },
+    "T4": {
+      "started_at": "2026-11-25T14:52:10.372637+08:00",
+      "http_status": 200,
+      "packet": {
+        "contract_version": "0.1",
+        "request_id": "54f39d60-330c-4775-b518-2851e162baea",
+        "status": "needs_clarification",
+        "request": {
+          "text": "月底财务只给了我一个项目名叫“手续费”，没有说是补办水卡的费用还是第三方提现的费用，也没给笔数或交易金额。我想先知道还缺哪几项才能算。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [],
+          "joins": []
+        },
+        "semantics": {
+          "steps": [],
+          "applied_rules": [
+            {
+              "id": "event-source",
+              "when": "需求已明确粒度是卡业务、收费流水、客户档案或账单用量。",
+              "action": "先选能解释一行的事实入口。卡业务区分补卡和换表。缴费跨水表/卡表时保留并列事实来源。账户余额展示与收费事件分开。",
+              "guard": "表名或报表名相似只产生候选。新需求缺少决定粒度的信息时返回要澄清的那一项。",
+              "evidence_refs": [
+                "case-03-128-149",
+                "case-06-131-140",
+                "case-15-145-185",
+                "case-17-145-163"
+              ]
+            },
+            {
+              "id": "scope-of-fees",
+              "when": "需求中有“手续费”，且已区分补卡手续费与第三方提现手续费。",
+              "action": "补卡 17 号复现固定 30 元/去重明细。16 号提现费按现金条件和分支金额计算。金额、单位、条件与报表范围一起交付。",
+              "guard": "费率、名单和固定排除项均保留本表适用范围。新报表只给了“手续费”时不能据此选定费率。",
+              "evidence_refs": [
+                "case-17-152-163",
+                "case-16-269-271",
+                "case-16-331-333",
+                "case-16-473-475"
+              ]
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "case-03-128-149",
+            "origin": "SQL原文",
+            "source": "sources/03.md",
+            "lines": [
+              128,
+              149
+            ]
+          },
+          {
+            "id": "case-06-131-140",
+            "origin": "SQL原文",
+            "source": "sources/06.md",
+            "lines": [
+              131,
+              140
+            ]
+          },
+          {
+            "id": "case-15-145-185",
+            "origin": "SQL原文",
+            "source": "sources/15.md",
+            "lines": [
+              145,
+              185
+            ]
+          },
+          {
+            "id": "case-17-145-163",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              145,
+              163
+            ]
+          },
+          {
+            "id": "case-17-152-163",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              152,
+              163
+            ]
+          },
+          {
+            "id": "case-16-269-271",
+            "origin": "SQL原文",
+            "source": "sources/16.md",
+            "lines": [
+              269,
+              271
+            ]
+          },
+          {
+            "id": "case-16-331-333",
+            "origin": "SQL原文",
+            "source": "sources/16.md",
+            "lines": [
+              331,
+              333
+            ]
+          },
+          {
+            "id": "case-16-473-475",
+            "origin": "SQL原文",
+            "source": "sources/16.md",
+            "lines": [
+              473,
+              475
+            ]
+          }
+        ],
+        "open_items": [
+          "请确认“手续费”指哪类业务：是补办水卡的手续费，还是第三方提现手续费？",
+          "该“手续费”的统计粒度是什么：按每笔明细逐笔统计，还是只取月底合计？",
+          "需要的日期区间（或月份）是哪一段？",
+          "是否需要展示笔数和交易金额（或手续费金额合计）？"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [
+            "scope-of-fees",
+            "event-source"
+          ],
+          "binding_state": "needs_clarification"
+        }
+      }
+    }
+  }
+}

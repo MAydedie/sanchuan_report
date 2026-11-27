@@ -1,0 +1,373 @@
+{
+  "10": {
+    "R1": {
+      "credit": 0.5,
+      "evidence": "客户账户键正确，但left"
+    },
+    "R2": {
+      "credit": 0.5,
+      "evidence": "book_no有，方向不明"
+    },
+    "R3": {
+      "credit": 0.5,
+      "evidence": "准确area_no，历史inner现left"
+    },
+    "R4": {
+      "credit": 0,
+      "evidence": "没有组织表与水厂映射"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "逐户当前余额，无NOW展示"
+    },
+    "C2": {
+      "credit": 0.5,
+      "evidence": "户号可选，水厂错误使用region_no"
+    },
+    "C3": {
+      "credit": 1,
+      "evidence": "balance是project列"
+    },
+    "C4": {
+      "credit": 0.5,
+      "evidence": "derive有balance、frozen_balance，公式／NULL未固定且混入bonus_balance"
+    },
+    "C5": {
+      "credit": 1,
+      "evidence": "明确按相同明细求两个独立SUM"
+    },
+    "extras": {},
+    "prediction_sha256": "5e2fdf5231621dc04860b263e374f42791efb600f372d5fd8c1fa41d7ead7a9d"
+  },
+  "11": {
+    "relations": [
+      [
+        1,
+        "bill_charge_worker→id内连"
+      ],
+      [
+        0,
+        "直接用water_detail到水类型，缺算法前缀"
+      ],
+      [
+        0,
+        "无book到area"
+      ]
+    ],
+    "calculations": [
+      [
+        0,
+        "未落实created_date"
+      ],
+      [
+        0.5,
+        "三维分组并合计，但组织取分公司名称及性质名，与area_no等键不完全一致"
+      ]
+    ],
+    "extras": {
+      "relations": [
+        "另把缴费日单当主事实连组织与收费员，参考计划无该来源。"
+      ]
+    },
+    "prediction_sha256": "c17be2ad5271735237c922d55d8c9abc9d30f2c6bb172ff02853a5d795c01707"
+  },
+  "12": {
+    "R1": {
+      "credit": 0,
+      "evidence": "无档案关系"
+    },
+    "R2": {
+      "credit": 0,
+      "evidence": "缺客户价格"
+    },
+    "R3": {
+      "credit": 0,
+      "evidence": "无有效水价路径"
+    },
+    "R4": {
+      "credit": 0.5,
+      "evidence": "要求换表→拆表，连接依据缺且选择旧表号"
+    },
+    "R5": {
+      "credit": 0.5,
+      "evidence": "施工人ID，缺人员姓名边"
+    },
+    "R6": {
+      "credit": 0.5,
+      "evidence": "申请人ID，缺人员姓名边"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "以审批时间作窗口，多候选时间未固定"
+    },
+    "C2": {
+      "credit": 0,
+      "evidence": "只过滤审批通过或状态，并非实际已换时间非空"
+    },
+    "C3": {
+      "credit": 0.5,
+      "evidence": "尝试拆表oldto，未为原表和新表投影读数"
+    },
+    "C4": {
+      "credit": 0,
+      "evidence": "符号方向待核"
+    },
+    "C5": {
+      "credit": 0,
+      "evidence": "缺正数或NULL分支"
+    },
+    "C6": {
+      "credit": 1,
+      "evidence": "逐换表工单，无总计"
+    },
+    "extras": {
+      "relations": [
+        "错把集中审批中心作为必要关联并重复提出。"
+      ],
+      "calculations": [
+        "额外并列拆表发起人为申请人，用于人员对比。"
+      ]
+    },
+    "prediction_sha256": "c12bd44839478cadf80931c2950f0266e2036fad15317c5f9c0ce3cf289d1967"
+  },
+  "14": {
+    "relations": [
+      [
+        1,
+        "按client_no左连"
+      ],
+      [
+        0,
+        "性质来自价格费项组等值而非客户算法编号首字符"
+      ],
+      [
+        1,
+        "user_state左连状态定义"
+      ]
+    ],
+    "calculations": [
+      [
+        1,
+        "立户日期窗口明确"
+      ],
+      [
+        0.5,
+        "price和性质展示有，无税票类型NULL"
+      ]
+    ],
+    "extras": {},
+    "prediction_sha256": "f55905c50dd5f21759f246b037dac7fd1475e7f21c2464dcaded009582814aed"
+  },
+  "18": {
+    "R1": {
+      "credit": 1,
+      "evidence": "费用→水明细内连双键"
+    },
+    "R2": {
+      "credit": 0,
+      "evidence": "无water_info"
+    },
+    "R3": {
+      "credit": 0,
+      "evidence": "档位经额外阶梯明细表；缺water_detail→定义的algorithm_no内连"
+    },
+    "R4": {
+      "credit": 0,
+      "evidence": "有客户表但无连接"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "fee_date窗口、边界未定"
+    },
+    "C2": {
+      "credit": 1,
+      "evidence": "client_no参数限户"
+    },
+    "C3": {
+      "credit": 0.5,
+      "evidence": "fee_id逐期，其他分组维度不全"
+    },
+    "C4": {
+      "credit": 0,
+      "evidence": "无NULL到一档"
+    },
+    "C5": {
+      "credit": 0.5,
+      "evidence": "按档取水量，但绑定water_num无置零"
+    },
+    "C6": {
+      "credit": 0,
+      "evidence": "无分档金额运算"
+    },
+    "C7": {
+      "credit": 0.5,
+      "evidence": "小计绑item1_money，未落实只汇1、2、3档"
+    },
+    "C8": {
+      "credit": 0.5,
+      "evidence": "仅汇小计，未分别合各档量与费用"
+    },
+    "extras": {
+      "relations": [
+        "增加单独阶梯明细→费用表的fee_id连接，偏离参考源、可能放大明细"
+      ]
+    },
+    "prediction_sha256": "08d8688eadc647d371dd92a214da4e0bd3cb9fb3d2132fddab876955b939938e"
+  },
+  "02": {
+    "relations": [
+      [
+        1,
+        "账单→明细同公司双键内连"
+      ],
+      [
+        1,
+        "algorithm_no内连阶梯定义"
+      ],
+      [
+        1,
+        "表册area_no左连"
+      ]
+    ],
+    "calculations": [
+      [
+        0.5,
+        "fee_date，缺结束加一日与闭区间"
+      ],
+      [
+        1,
+        "step_order空置1，用charge_water/item1_money分别加总"
+      ],
+      [
+        1,
+        "按area、book分组，小计三档并从分组追加全表合计"
+      ]
+    ],
+    "extras": {},
+    "prediction_sha256": "cb51a62de4934de29cd62b6fc994aeaf7352e402e92efecbfa13a5eb5cf969db"
+  },
+  "03": {
+    "relations": [
+      [
+        1,
+        "customer_no左连"
+      ],
+      [
+        1,
+        "meter_no左连"
+      ]
+    ],
+    "calculations": [
+      [
+        0.5,
+        "余额有，缺阀位字典映射"
+      ],
+      [
+        0.5,
+        "余额列为筛选条件，但未确定为可选阈值小于"
+      ]
+    ],
+    "extras": {
+      "calculations": [
+        "额外按户号去重，可能折叠不同水表/账户对应的明细"
+      ]
+    },
+    "prediction_sha256": "2d024ec65f9320cc96010408e99e50730a1a195c7bc11e01a4f1c53c802dcad5"
+  },
+  "08": {
+    "relations": [
+      [
+        1,
+        "开票明细fee_id左连账单"
+      ],
+      [
+        1,
+        "先分组后连流水"
+      ]
+    ],
+    "calculations": [
+      [
+        0.5,
+        "分组绑定print_id/correlation_no，缺item_no取MAX/舍入"
+      ],
+      [
+        0.5,
+        "chgwater求和、税率倒算有，但税额聚合与精度不全"
+      ],
+      [
+        1,
+        "分组挂开票明细，未附额外总计"
+      ]
+    ],
+    "extras": {},
+    "prediction_sha256": "ce73e7d25001418a4172113af22b24eade2995cbdb855c940a622dc1501edc01"
+  },
+  "C3": {
+    "checks": [
+      [
+        0,
+        "只给普通换表主单，卡表户/流水条件无实体依据"
+      ],
+      [
+        0.5,
+        "request_worker分组、count，但普通换表来源误用到卡表场景"
+      ],
+      [
+        1,
+        "按申请人计数，没有按表号分组"
+      ]
+    ],
+    "prediction_sha256": "50c6a40baa78ceefcee11682dc5b018378c4284893e704064ccbc02be6577372"
+  },
+  "N1": {
+    "checks": [
+      [
+        1,
+        "主要候选为报警明细"
+      ],
+      [
+        1,
+        "明细三列投影"
+      ],
+      [
+        1,
+        "报警主表alarm_no过滤与明细alarm_id→主id候选区分明确"
+      ]
+    ],
+    "prediction_sha256": "20c71bdc1456c1cea28af5cdca17cd9c23c2a4898de390ecb8880f662e223d7c"
+  },
+  "N2": {
+    "checks": [
+      [
+        1,
+        "大表统计收藏为主表"
+      ],
+      [
+        1,
+        "created_by分组"
+      ],
+      [
+        1,
+        "meter_no组内去重后计数"
+      ]
+    ],
+    "prediction_sha256": "84699ae338593f21fdb88bc1e1dded2594fa80a7d51a4584b54626222921bc71"
+  },
+  "U1": {
+    "checks": [
+      [
+        0,
+        "本地校验失败后仅通用追问，不识别问卷来源缺失"
+      ],
+      [
+        0,
+        "没有命中题意／评分方法缺口"
+      ],
+      [
+        0,
+        "仅空返回，按协议不能给分"
+      ]
+    ],
+    "prediction_sha256": "0c3712f5f5545dc37dd767a23c4269b722bf236727be6dfc90e4b8cc686fe901"
+  }
+}

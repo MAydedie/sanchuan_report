@@ -1,0 +1,225 @@
+{
+  "as_of": "2026-11-25T18:09:53+08:00",
+  "connection": "local MySQL named pipe, REPEATABLE READ, READ ONLY",
+  "method": "Compare all ordered columns in actual rows as a multiset including duplicates and NULL; decimals by numeric value. Every pair shares one consistent snapshot. No outer ORDER BY in these reports. Hashes are supplemental to exact tuple comparison.",
+  "server": "8.0.43",
+  "candidates": {
+    "17": {
+      "generated_sha256": "02e2e65f95c813c4aebdeb5494362b1a4e44bbcac9d1a1c854291cb5770e6a5f",
+      "source_sql_sha256": "73aade54e21120497c1c78e2c60655245f2786327354569607fa0fe97448e825",
+      "text_identical": false
+    }
+  },
+  "scenarios": [
+    {
+      "case": "17",
+      "scenario": "真实备份全日期",
+      "data": "local_chifeng_backup",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 1,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "generated_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "totals": [
+        {
+          "fee": null,
+          "detail_count": "0"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "两端纳入、价格去重、低保排除",
+      "data": "constructed_fixture",
+      "reference_rows": 3,
+      "generated_rows": 3,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 3,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "generated_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "totals": [
+        {
+          "fee": "60",
+          "detail_count": "2"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "指定户号地址经办人用水性质",
+      "data": "constructed_fixture",
+      "reference_rows": 3,
+      "generated_rows": 3,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 3,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "generated_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "totals": [
+        {
+          "fee": "60",
+          "detail_count": "2"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "仅排除的低保户",
+      "data": "constructed_fixture",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 1,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "generated_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "totals": [
+        {
+          "fee": null,
+          "detail_count": "0"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "单一时间点包含起止",
+      "data": "constructed_fixture",
+      "reference_rows": 2,
+      "generated_rows": 2,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 2,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "d1d82bdcd5e4cbfe3b5335d63e359351dda93402b55e9ebc2018bade86020ed7",
+      "generated_digest": "d1d82bdcd5e4cbfe3b5335d63e359351dda93402b55e9ebc2018bade86020ed7",
+      "totals": [
+        {
+          "fee": "30",
+          "detail_count": "1"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "空可选筛选",
+      "data": "constructed_fixture",
+      "reference_rows": 3,
+      "generated_rows": 3,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 3,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "generated_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+      "totals": [
+        {
+          "fee": "60",
+          "detail_count": "2"
+        }
+      ]
+    },
+    {
+      "case": "17",
+      "scenario": "无匹配经办人",
+      "data": "constructed_fixture",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "distinct_reference_rows": 1,
+      "equal": true,
+      "column_names_and_order": [
+        "户号",
+        "户名",
+        "地址",
+        "旧卡号",
+        "用水类别",
+        "手续费",
+        "补卡时间",
+        "操作员",
+        "补卡备注"
+      ],
+      "reference_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "generated_digest": "306c278f3b1d33ca45d642bbc8d35fa53a46dddbddd43ec6dd19ec637bd674a0",
+      "totals": [
+        {
+          "fee": null,
+          "detail_count": "0"
+        }
+      ]
+    }
+  ]
+}

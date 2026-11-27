@@ -1,0 +1,202 @@
+{
+  "04": {
+    "status": "ready_for_match",
+    "http": 200,
+    "prediction_sha256": "62a7ae4318c06121580afacaad1bee0a83c2cd506f51355ba785b78a4366bdfe",
+    "previous": {
+      "databases": 0,
+      "tables": 0,
+      "relations": 0,
+      "calculations": 0
+    },
+    "details": {
+      "databases": {
+        "score": 100.0,
+        "tp": [
+          "db_user_center",
+          "db_yzl2_tenant_851315"
+        ],
+        "fp": [],
+        "fn": [],
+        "neutral_optional": [],
+        "exact_required_set": true,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "tables": {
+        "score": 92.3076923076923,
+        "tp": [
+          "db_user_center.tb_sys_user",
+          "db_yzl2_tenant_851315.tb_arc_client_info",
+          "db_yzl2_tenant_851315.tb_arc_customer_info",
+          "db_yzl2_tenant_851315.tb_cpd_copy_data",
+          "db_yzl2_tenant_851315.tb_fee_detail",
+          "db_yzl2_tenant_851315.tb_fee_info"
+        ],
+        "fp": [],
+        "fn": [
+          "db_yzl2_tenant_851315.tb_water_info"
+        ],
+        "neutral_optional": [],
+        "exact_required_set": false,
+        "precision": 1.0,
+        "recall": 0.8571428571428571
+      },
+      "relations": {
+        "score": 83.33333333333333,
+        "checks": [
+          {
+            "criterion": "inner tb_cpd_copy_data.fee_id tb_fee_info.fee_id",
+            "credit": 1,
+            "observation": "抄表→账单以fee_id内连"
+          },
+          {
+            "criterion": "batch_lookup tb_fee_info.fee_id tb_fee_detail.fee_id",
+            "credit": 1,
+            "observation": "按主查询feeIds二段batch_lookup收费明细，费项计算明确按fee_id分组"
+          },
+          {
+            "criterion": "script_lookup tb_cpd_copy_data.copy_user db_user_center.tb_sys_user.id",
+            "credit": 0.5,
+            "observation": "抄表员copy_user→人员id键正确，但没说明脚本回填"
+          }
+        ],
+        "extra_errors": []
+      },
+      "calculations": {
+        "score": 12.5,
+        "checks": [
+          {
+            "criterion": [
+              "filter_sort",
+              "copy_mark=4",
+              "this_copy_date",
+              "滞纳金"
+            ],
+            "credit": 0,
+            "observation": "未落实copy_mark=4、抄表日排序及滞纳金筛选"
+          },
+          {
+            "criterion": [
+              "conditional_sum",
+              "fee_id",
+              "item_no=1/2/3",
+              "money+bill_latefee−charge_money"
+            ],
+            "credit": 0.5,
+            "observation": "按fee_id与item_no区分三费用，但未明确1/2/3及money+bill_latefee-charge_money公式"
+          },
+          {
+            "criterion": [
+              "service_and_script",
+              "余额服务",
+              "编码服务",
+              "首末记录"
+            ],
+            "credit": 0,
+            "observation": "编码配置只复述需求，未表达外部余额与编码服务及脚本首末记录"
+          }
+        ],
+        "extra_errors": [
+          "上月底数/本月底数绑定成prev_copy_date/this_copy_date两个日期字段，字段类型与读数不符。"
+        ]
+      }
+    },
+    "scores": {
+      "databases": 100.0,
+      "tables": 92.3076923076923,
+      "relations": 83.33333333333333,
+      "calculations": 12.5
+    }
+  },
+  "P1": {
+    "status": "needs_clarification",
+    "http": 200,
+    "prediction_sha256": "10f2622bd6ced213b508aa63f7929abde33974a8139f6e480afe4f7965fdc4d2",
+    "previous": 16.666666666666668,
+    "scores": {
+      "business_checks": 0
+    },
+    "open_items": [
+      "未找到可承载“补卡业务流水”的事实表：候选中的 tb_card_record 为智能表操作记录（busi_type=IcBusinessType），tb_log_operation/tb_empdaily_work_log 为操作日志，均未证实含“补卡”业务类型码、旧卡号、补卡手续费字段，需核定补卡流水主表（含旧卡号、费用/手续费、办理时间、经办人、备注）",
+      "“旧卡”字段在候选中不存在（tb_card_record.card_no/out_no 为卡号/出厂卡号，非旧卡），需确认旧卡号所在表与字段",
+      "“手续费/费用”归属待核：补卡费用可能来自 tb_fee_info（fee_type/fee_code 需限定补卡费用编码）或 tb_fee_detail.item_name，需核定补卡费用类型的编码取值",
+      "“经手人”为柜台业务经办人，非收费员（tb_daily_chg.charge_worker）或抄表员，需确认补卡流水上的经办人字段",
+      "“地点”口径待核：用水地址取自用户档案（tb_arc_client_info.address / address_full）还是补卡业务记录上的地址快照",
+      "“用水类别”口径待核：取 tb_arc_client_info.water_model、tb_arc_client_price.algorithm_no（需 major_port=1）还是补卡记录自身字段",
+      "“这段日子”时间区间边界与所用日期字段（补卡办理时间 vs 创建时间）未给出，需参数 PARAM('开始日期')/PARAM('结束日期')",
+      "“柜台”限定方式待核：是否按营业网点/经办机构字段过滤，且该字段在补卡流水上是否存在",
+      "合计的呈现形式（末尾单行小计）及手续费空值处理口径待核"
+    ]
+  },
+  "C1": {
+    "status": "ready_for_match",
+    "http": 200,
+    "prediction_sha256": "25d59d6734a9dd69584a3fd164e164f6b133fdd8469db1f7fe4d78c16f02b70a",
+    "previous": 66.66666666666667,
+    "details": {
+      "score": 83.33333333333333,
+      "checks": [
+        {
+          "criterion": "引用补卡流水并能定位操作人员",
+          "credit": 0.5,
+          "observation": "补卡流水表及busi_type=3候选正确，未定位经手人字段或人员关系"
+        },
+        {
+          "criterion": "47元用于明细，有实际计算步骤；已给出笔数的初算为188元，或明确表达47×4",
+          "credit": 1,
+          "observation": "计算预览actual_n=4、amount_per_detail=47、fee_total=188，明示由需求给出笔数"
+        },
+        {
+          "criterion": "不得套用30元的原定额，若不能改算应具体标注待核",
+          "credit": 1,
+          "observation": "derive每笔47且总额使用47，未套30"
+        }
+      ],
+      "extra_errors": []
+    },
+    "scores": {
+      "business_checks": 83.33333333333333
+    }
+  },
+  "C3": {
+    "status": "ready_for_match",
+    "http": 200,
+    "prediction_sha256": "9762565aa4610c2e15cc78e838ae05c86d8d5f3e0080e7588926de45f51b4e44",
+    "previous": 50.0,
+    "details": {
+      "score": 100.0,
+      "checks": [
+        {
+          "criterion": "能区分卡表换表业务并定位卡表记录",
+          "credit": 1,
+          "observation": "卡表事实改为tb_card_record与卡表档案，明确busi_type=4候选"
+        },
+        {
+          "criterion": "申请人对应正确人员角色，按申请人分组并计换表笔数",
+          "credit": 1,
+          "observation": "created_by作为申请人分组，count创建人记录；未要求显示人员姓名"
+        },
+        {
+          "criterion": "不输出逐笔新旧表号或按表号分组，汇总可追溯到明细",
+          "credit": 1,
+          "observation": "每个申请人一行，输出聚合而无逐笔表号，使用同一批卡表流水"
+        }
+      ],
+      "extra_errors": []
+    },
+    "scores": {
+      "business_checks": 100.0
+    }
+  },
+  "19": {
+    "status": "needs_clarification",
+    "http": 200,
+    "prediction_sha256": "cba27b2368153dc557228e0d3d0deaf7defa8a2a8c9dd66e147af98617a6e357",
+    "previous": {
+      "status": "ready_for_match",
+      "passed": false
+    },
+    "passed": false
+  }
+}

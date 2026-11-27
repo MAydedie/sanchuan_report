@@ -1,0 +1,6206 @@
+{
+  "format_version": "1.0",
+  "offset_basis": "Unicode code points, zero-based half-open offsets after BOM removal and LF normalization; one-based lines.",
+  "cases": {
+    "02": {
+      "id": "02",
+      "title": "阶梯用量区域统计-赤峰",
+      "source": "02.md",
+      "source_sha256": "867b21a12a08b570e07fe5f11e3d30c01fca46c2a572f6586a26af3c478fc597",
+      "status": "available",
+      "request": "按「片区 + 表册」统计指定日期区间内一、二、三级阶梯各自的水量与水量费，并给出小计与总计。",
+      "mentions": [
+        {
+          "kind": "统计粒度",
+          "text": "片区",
+          "start_char": 484,
+          "end_char": 486,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "表册",
+          "start_char": 489,
+          "end_char": 491,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务条件",
+          "text": "指定日期",
+          "start_char": 494,
+          "end_char": 498,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "阶梯",
+          "start_char": 507,
+          "end_char": 509,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水量",
+          "start_char": 512,
+          "end_char": 514,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水量费",
+          "start_char": 515,
+          "end_char": 518,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "计算动作",
+          "text": "小计",
+          "start_char": 522,
+          "end_char": 524,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "计算动作",
+          "text": "总计",
+          "start_char": 525,
+          "end_char": 527,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "阶梯",
+          "start_char": 1382,
+          "end_char": 1384,
+          "line": 63,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "阶梯",
+          "start_char": 1426,
+          "end_char": 1428,
+          "line": 63,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "阶梯",
+          "start_char": 1450,
+          "end_char": 1452,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "阶梯",
+          "start_char": 1472,
+          "end_char": 1474,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1474,
+          "end_char": 1476,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "阶梯",
+          "start_char": 1488,
+          "end_char": 1490,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水量",
+          "start_char": 1535,
+          "end_char": 1537,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水费",
+          "start_char": 1538,
+          "end_char": 1540,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "求和",
+          "start_char": 1542,
+          "end_char": 1544,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水量",
+          "start_char": 1573,
+          "end_char": 1575,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水费",
+          "start_char": 1576,
+          "end_char": 1578,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "分组",
+          "start_char": 1586,
+          "end_char": 1588,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "总计",
+          "start_char": 1591,
+          "end_char": 1593,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "片区",
+          "start_char": 1599,
+          "end_char": 1601,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "表册",
+          "start_char": 1605,
+          "end_char": 1607,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "分组",
+          "start_char": 1610,
+          "end_char": 1612,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "总计",
+          "start_char": 1631,
+          "end_char": 1633,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "阶梯",
+          "start_char": 1708,
+          "end_char": 1710,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "阶梯",
+          "start_char": 1730,
+          "end_char": 1732,
+          "line": 70,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "确定\"哪些数据算阶梯\"",
+          "text": "1. **确定\"哪些数据算阶梯\"**：通过内连接 `tb_alg_step_fee_method_define`（阶梯算法定义表），\n   把账单限定为**命中了阶梯算法编号**的数据（脚本注释写明\"只统计阶梯水价数据\"）。",
+          "section": "2.2",
+          "start_char": 1369,
+          "end_char": 1481,
+          "line": 63
+        },
+        {
+          "order": 2,
+          "title": "把阶梯档位横过来",
+          "text": "2. **把阶梯档位横过来**：用 `CASE WHEN step_order = 1/2/3` 把每档的水量、水费分别求和，\n   实现\"行转列\"（一行里同时出现 1/2/3 级的水量与水费）。",
+          "section": "2.2",
+          "start_char": 1482,
+          "end_char": 1580,
+          "line": 65
+        },
+        {
+          "order": 3,
+          "title": "分组 + 总计",
+          "text": "3. **分组 + 总计**：按 `片区号 + 表册号` 分组，最后 `union all` 一行\"总计\"。",
+          "section": "2.2",
+          "start_char": 1581,
+          "end_char": 1635,
+          "line": 67
+        }
+      ],
+      "reasoning_notes": [
+        {
+          "text": "> 关键设计点：`ifnull(t10.step_order,1)=1` —— 把 `step_order` 为空的记录**默认当作第 1 级阶梯**，\n> 这是一个隐含的业务假设（没用阶梯算法定义的数据算一阶）。",
+          "section": "2.2",
+          "start_char": 1637,
+          "end_char": 1744,
+          "line": 69
+        }
+      ],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 119,
+          "end_line": 172,
+          "sha256": "1a29abe30d0cb118c91e297543be982e4f21d544345526ee6326d4f09775be32",
+          "bound_parameters": [
+            "bc",
+            "end_date",
+            "pq",
+            "st_date"
+          ],
+          "optional_conditions": [
+            {
+              "guard": "pq != null && pq != ''",
+              "fragment": "and t9.area_no = :pq"
+            },
+            {
+              "guard": "bc != null && bc != ''",
+              "fragment": "AND t8.book_name like concat('%',:bc,'%')"
+            }
+          ],
+          "tables": [
+            "db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_cpd_area",
+            "db_yzl2_tenant_851315.tb_cpd_book",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_water_detail",
+            "db_yzl2_tenant_851315.tb_water_info"
+          ],
+          "joins": [
+            {
+              "scope": 0,
+              "target": "t2",
+              "target_source": "db_yzl2_tenant_851315.tb_water_detail",
+              "kind": "inner",
+              "on": "t2.fee_id = t1.fee_id AND t2.ltdno = t1.ltdno"
+            },
+            {
+              "scope": 0,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_water_info",
+              "kind": "inner",
+              "on": "t3.fee_id = t1.fee_id AND t3.ltdno = t1.ltdno"
+            },
+            {
+              "scope": 0,
+              "target": "t10",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+              "kind": "inner",
+              "on": "t10.step_algorithm_no = t2.algorithm_no /* 只统计阶梯水价数据 */"
+            },
+            {
+              "scope": 0,
+              "target": "t7",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "kind": "left",
+              "on": "t7.client_no = t1.client_no AND t7.ltdno = t1.ltdno"
+            },
+            {
+              "scope": 0,
+              "target": "t8",
+              "target_source": "db_yzl2_tenant_851315.tb_cpd_book",
+              "kind": "left",
+              "on": "t8.book_no = t7.book_no AND t8.ltdno = t7.ltdno"
+            },
+            {
+              "scope": 0,
+              "target": "t9",
+              "target_source": "db_yzl2_tenant_851315.tb_cpd_area",
+              "kind": "left",
+              "on": "t8.area_no = t9.area_no"
+            }
+          ],
+          "operations": [
+            "union_all",
+            "group_by",
+            "case",
+            "sum"
+          ],
+          "projections": [
+            {
+              "name": "1级阶梯水量",
+              "expression": "SUM(t1.1级阶梯水量)"
+            },
+            {
+              "name": "1级阶梯水费",
+              "expression": "SUM(t1.1级阶梯水费)"
+            },
+            {
+              "name": "2级阶梯水量",
+              "expression": "SUM(t1.2级阶梯水量)"
+            },
+            {
+              "name": "2级阶梯水费",
+              "expression": "SUM(t1.2级阶梯水费)"
+            },
+            {
+              "name": "3级阶梯水量",
+              "expression": "SUM(t1.3级阶梯水量)"
+            },
+            {
+              "name": "3级阶梯水费",
+              "expression": "SUM(t1.3级阶梯水费)"
+            },
+            {
+              "name": "小计水费",
+              "expression": "SUM(t1.小计水费)"
+            },
+            {
+              "name": "时间",
+              "expression": "CONCAT(:st_date, '-', :end_date)"
+            },
+            {
+              "name": "片区",
+              "expression": "CONCAT(t9.area_name, '(', t9.area_no, ')')"
+            },
+            {
+              "name": "表册",
+              "expression": "CONCAT(t8.book_name, '(', t8.book_no, ')')"
+            },
+            {
+              "name": "1级阶梯水量",
+              "expression": "SUM(CASE WHEN COALESCE(t10.step_order, 1) = 1 THEN COALESCE(t2.charge_water, 0) ELSE 0 END)"
+            },
+            {
+              "name": "1级阶梯水费",
+              "expression": "SUM(CASE WHEN COALESCE(t10.step_order, 1) = 1 THEN COALESCE(t2.item1_money, 0) ELSE 0 END)"
+            },
+            {
+              "name": "2级阶梯水量",
+              "expression": "SUM(CASE WHEN COALESCE(t10.step_order, 1) = 2 THEN COALESCE(t2.charge_water, 0) ELSE 0 END)"
+            },
+            {
+              "name": "2级阶梯水费",
+              "expression": "SUM(CASE WHEN COALESCE(t10.step_order, 1) = 2 THEN COALESCE(t2.item1_money, 0) ELSE 0 END)"
+            },
+            {
+              "name": "3级阶梯水量",
+              "expression": "SUM(CASE WHEN COALESCE(t10.step_order, 1) = 3 THEN COALESCE(t2.charge_water, 0) ELSE 0 END)"
+            },
+            {
+              "name": "3级阶梯水费",
+              "expression": "SUM(CASE WHEN COALESCE(t10.step_order, 1) = 3 THEN COALESCE(t2.item1_money, 0) ELSE 0 END)"
+            },
+            {
+              "name": "小计水费",
+              "expression": "SUM(CASE WHEN COALESCE(t10.step_order, 1) IN (1, 2, 3) THEN COALESCE(t2.item1_money, 0) ELSE 0 END)"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_fee_info",
+                "t2": "db_yzl2_tenant_851315.tb_water_detail",
+                "t3": "db_yzl2_tenant_851315.tb_water_info",
+                "t10": "db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+                "t7": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "t8": "db_yzl2_tenant_851315.tb_cpd_book",
+                "t9": "db_yzl2_tenant_851315.tb_cpd_area"
+              },
+              "derived_sources": {},
+              "where": "1 = 1 AND t1.fee_date BETWEEN :st_date AND DATE_ADD(:end_date, INTERVAL '1' DAY) AND t9.area_no = :pq AND t8.book_name LIKE CONCAT('%', :bc, '%')",
+              "group_by": [
+                "t9.area_no",
+                "t8.book_no"
+              ]
+            },
+            {
+              "id": 1,
+              "physical_sources": {},
+              "derived_sources": {
+                "t1": 0
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 2,
+              "physical_sources": {},
+              "derived_sources": {
+                "t1": 0
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 3,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "时间",
+            "expression": "concat(#{st_date},'-',#{end_date})"
+          },
+          {
+            "name": "片区",
+            "expression": "concat(t9.area_name,'(',t9.area_no,')')"
+          },
+          {
+            "name": "表册",
+            "expression": "concat(t8.book_name,'(',t8.book_no,')')"
+          },
+          {
+            "name": "1级阶梯水量",
+            "expression": "sum(case when ifnull(step_order,1)=1 then charge_water else 0 end)"
+          },
+          {
+            "name": "1级阶梯水费",
+            "source_note": "同上，取 `item1_money`"
+          },
+          {
+            "name": "2级阶梯水量",
+            "expression": "... step_order=2 ..."
+          },
+          {
+            "name": "2级阶梯水费",
+            "source_note": "同上，取 `item1_money`"
+          },
+          {
+            "name": "3级阶梯水量",
+            "expression": "... step_order=3 ..."
+          },
+          {
+            "name": "3级阶梯水费",
+            "source_note": "同上，取 `item1_money`"
+          },
+          {
+            "name": "小计水费",
+            "expression": "sum(case when step_order in (1,2,3) then item1_money else 0 end)"
+          }
+        ],
+        "lines": [
+          76,
+          85
+        ]
+      }
+    },
+    "03": {
+      "id": "03",
+      "title": "欠费清单-赤峰",
+      "source": "03.md",
+      "source_sha256": "274ab6bb7c6b996414801b51db8969523b7c113d66bfa2db67242e9ce03fa706",
+      "status": "available",
+      "request": "按户展示客户基础信息、可用余额、水表编号与水表状态，可用于按户号/户名/地址/表身号/余额/水表状态/厂家等条件筛选出需要关注的用户。",
+      "mentions": [
+        {
+          "kind": "统计粒度",
+          "text": "按户",
+          "start_char": 527,
+          "end_char": 529,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "可用余额",
+          "start_char": 538,
+          "end_char": 542,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "水表状态",
+          "start_char": 548,
+          "end_char": 552,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "按户",
+          "start_char": 556,
+          "end_char": 558,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 560,
+          "end_char": 562,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 563,
+          "end_char": 565,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "表身号",
+          "start_char": 566,
+          "end_char": 569,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "水表状态",
+          "start_char": 573,
+          "end_char": 577,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务条件",
+          "text": "筛选",
+          "start_char": 583,
+          "end_char": 585,
+          "line": 27,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "水表状态",
+          "start_char": 1599,
+          "end_char": 1603,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务条件",
+          "text": "筛选",
+          "start_char": 1669,
+          "end_char": 1671,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 1674,
+          "end_char": 1676,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 1677,
+          "end_char": 1679,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 1680,
+          "end_char": 1682,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "表身号",
+          "start_char": 1683,
+          "end_char": 1686,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "水表状态",
+          "start_char": 1692,
+          "end_char": 1696,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务条件",
+          "text": "筛选",
+          "start_char": 1713,
+          "end_char": 1715,
+          "line": 72,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "以客户档案为主表",
+          "text": "1. **以客户档案为主表**，一户一行；",
+          "section": "2.2",
+          "start_char": 1506,
+          "end_char": 1527,
+          "line": 67
+        },
+        {
+          "order": 2,
+          "title": "补齐三类附属信息",
+          "text": "2. **补齐三类附属信息**：账户余额（`tb_arc_customer_info`）、水表信息（`tb_base_meter`）、\n   水表状态的中文名（通过子查询把 `valve_position` 翻译成 `dict_value_display`）；",
+          "section": "2.2",
+          "start_char": 1528,
+          "end_char": 1658,
+          "line": 68
+        },
+        {
+          "order": 3,
+          "title": "7 个可选筛选",
+          "text": "3. **7 个可选筛选**：户号、户名、地址、表身号、余额上限、水表状态、水表厂家。",
+          "section": "2.2",
+          "start_char": 1659,
+          "end_char": 1702,
+          "line": 70
+        }
+      ],
+      "reasoning_notes": [
+        {
+          "text": "> 注意：水表厂家筛选 `t6.factory_code = #{sbcj}` 用的是 **`tb_base_meter_type`（水表类型表）** 的 `factory_code`，\n> 不是 `tb_base_factory`（厂家表）——两张表都叫\"厂家\"，需确认取哪张。",
+          "section": "2.2",
+          "start_char": 1704,
+          "end_char": 1844,
+          "line": 72
+        }
+      ],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 123,
+          "end_line": 151,
+          "sha256": "84435c7f394fec4e62832430c87159b2b78016828581c7d4c9d09aa9327453ed",
+          "bound_parameters": [
+            "address",
+            "balance",
+            "bsh",
+            "hh",
+            "hm",
+            "sbcj",
+            "sbzt"
+          ],
+          "optional_conditions": [
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and t1.client_no = :hh"
+            },
+            {
+              "guard": "hm != null && hm != ''",
+              "fragment": "and t1.client_name = :hm"
+            },
+            {
+              "guard": "address != null && address != ''",
+              "fragment": "and t1.address = :address"
+            },
+            {
+              "guard": "bsh != null && bsh != ''",
+              "fragment": "and t1.meter_no = :bsh"
+            },
+            {
+              "guard": "balance != null && balance != ''",
+              "fragment": "and t2.balance < :balance"
+            },
+            {
+              "guard": "sbzt != null && sbzt != ''",
+              "fragment": "and t4.valve_position = :sbzt"
+            },
+            {
+              "guard": "sbcj != null && sbcj != ''",
+              "fragment": "and t6.factory_code = :sbcj"
+            }
+          ],
+          "tables": [
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_customer_info",
+            "db_yzl2_tenant_851315.tb_base_meter",
+            "db_yzl2_tenant_851315.tb_base_meter_type",
+            "db_yzl2_tenant_851315.tb_sys_dict_value"
+          ],
+          "joins": [
+            {
+              "scope": 1,
+              "target": "t2",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_customer_info",
+              "kind": "left",
+              "on": "t2.customer_no = t1.customer_no"
+            },
+            {
+              "scope": 1,
+              "target": "t4",
+              "target_source": "db_yzl2_tenant_851315.tb_base_meter",
+              "kind": "left",
+              "on": "t4.meter_no = t1.meter_no"
+            },
+            {
+              "scope": 1,
+              "target": "t5",
+              "target_source": null,
+              "kind": "left",
+              "on": "t5.dict_value_actual = t4.valve_position AND t5.dict_no = 'wm_valve_position'"
+            },
+            {
+              "scope": 1,
+              "target": "t6",
+              "target_source": "db_yzl2_tenant_851315.tb_base_meter_type",
+              "kind": "left",
+              "on": "t6.type_no = t4.type_no AND t6.deleted = 0"
+            }
+          ],
+          "operations": [
+            "distinct",
+            "window"
+          ],
+          "projections": [
+            {
+              "name": "KEY_NAME",
+              "expression": "'sbzt'"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "tb_sys_dict_value": "db_yzl2_tenant_851315.tb_sys_dict_value"
+              },
+              "derived_sources": {},
+              "where": null,
+              "group_by": [],
+              "distinct_keys": [
+                "dict_value_actual",
+                "dict_value_display",
+                "dict_no"
+              ]
+            },
+            {
+              "id": 1,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "t2": "db_yzl2_tenant_851315.tb_arc_customer_info",
+                "t4": "db_yzl2_tenant_851315.tb_base_meter",
+                "t6": "db_yzl2_tenant_851315.tb_base_meter_type"
+              },
+              "derived_sources": {
+                "t5": 0
+              },
+              "where": "1 = 1 AND /* limit 1 */ t1.client_no = :hh AND t1.client_name = :hm AND t1.address = :address AND t1.meter_no = :bsh AND t2.balance < :balance AND t4.valve_position = :sbzt AND t6.factory_code = :sbcj",
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "序号",
+            "expression": "row_number() over(order by t1.client_no)"
+          },
+          {
+            "name": "户号",
+            "expression": "t1.client_no"
+          },
+          {
+            "name": "户名",
+            "expression": "t1.client_name"
+          },
+          {
+            "name": "地址",
+            "expression": "t1.address_full"
+          },
+          {
+            "name": "可用余额",
+            "expression": "t2.balance",
+            "source_note": "`t2.balance`（`tb_arc_customer_info`）"
+          },
+          {
+            "name": "表身号",
+            "expression": "t1.meter_no"
+          },
+          {
+            "name": "水表状态",
+            "expression": "t5.dict_value_display",
+            "source_note": "`t5.dict_value_display`（`tb_sys_dict_value`，`dict_no='wm_valve_position'`）"
+          },
+          {
+            "name": "是否启用应急用水",
+            "expression": "null"
+          },
+          {
+            "name": "应急用水时间",
+            "expression": "null"
+          }
+        ],
+        "lines": [
+          79,
+          87
+        ]
+      }
+    },
+    "04": {
+      "id": "04",
+      "title": "【赤峰】水费通知",
+      "source": "04.md",
+      "source_sha256": "339a826e73a170bdab45b61d6f208401f3210af0cf1c025f8fffeb0778889cfb",
+      "status": "available",
+      "request": "按户号生成一张水费通知单：打印日期、用户与地址、上月底数/本月底数、本月用水量、水价/污价/水资源税三项单价与金额、本月水费、可用余额和抄表员，并带一个按编码规则生成的单据编号。",
+      "mentions": [
+        {
+          "kind": "统计粒度",
+          "text": "按户",
+          "start_char": 533,
+          "end_char": 535,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水费",
+          "start_char": 540,
+          "end_char": 542,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 554,
+          "end_char": 556,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "上月底数",
+          "start_char": 557,
+          "end_char": 561,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "本月底数",
+          "start_char": 562,
+          "end_char": 566,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "用水量",
+          "start_char": 569,
+          "end_char": 572,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 573,
+          "end_char": 575,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "污价",
+          "start_char": 576,
+          "end_char": 578,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水资源税",
+          "start_char": 579,
+          "end_char": 583,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水费",
+          "start_char": 593,
+          "end_char": 595,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "可用余额",
+          "start_char": 596,
+          "end_char": 600,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "人员角色",
+          "text": "抄表员",
+          "start_char": 601,
+          "end_char": 604,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "单据编号",
+          "start_char": 617,
+          "end_char": 621,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "可用余额",
+          "start_char": 1979,
+          "end_char": 1983,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水量",
+          "start_char": 2280,
+          "end_char": 2282,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "单据编号",
+          "start_char": 2395,
+          "end_char": 2399,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "汇总",
+          "start_char": 2457,
+          "end_char": 2459,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 2459,
+          "end_char": 2461,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "污价",
+          "start_char": 2462,
+          "end_char": 2464,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水资源税",
+          "start_char": 2465,
+          "end_char": 2469,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "求和",
+          "start_char": 2537,
+          "end_char": 2539,
+          "line": 71,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "上月底数",
+          "start_char": 2546,
+          "end_char": 2550,
+          "line": 71,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 2554,
+          "end_char": 2556,
+          "line": 71,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 2557,
+          "end_char": 2559,
+          "line": 71,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "本月底数",
+          "start_char": 2568,
+          "end_char": 2572,
+          "line": 71,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "取上下文与可用余额",
+          "text": "1. **取上下文与可用余额**：用 `UserInfoParser` 取 `tenantId/userId/ltdno`，作为 `x-tenantid-header / x-userid-header / x-ltdno-header` 调用 fee-service 的 `getAvailableBalance`，得到 `availableBalance`；返回码非 200 直接 `exit 400`。",
+          "section": "2.2",
+          "start_char": 1969,
+          "end_char": 2173,
+          "line": 68
+        },
+        {
+          "order": 2,
+          "title": "主查询",
+          "text": "2. **主查询**：以 `tb_cpd_copy_data cd` 为入口（`cd.client_no = #{clientNo} and cd.copy_mark = 4`），内连接客户档案、客户账户、账单、水量四表，按 `cd.this_copy_date` 升序；无记录时 `exit 400 '未查询到可打印数据'`。",
+          "section": "2.2",
+          "start_char": 2174,
+          "end_char": 2338,
+          "line": 69
+        },
+        {
+          "order": 3,
+          "title": "取编号与费项明细",
+          "text": "3. **取编号与费项明细**：调 mis-service 的编码规则接口（`ruleNo=SFTZ_NO`）取单据编号；再用主查询收集到的 `feeIds` 查 `tb_fee_detail`，按 `item_no=1/2/3` 分别汇总水价、污价、水资源税的单价与金额。",
+          "section": "2.2",
+          "start_char": 2339,
+          "end_char": 2476,
+          "line": 70
+        },
+        {
+          "order": 4,
+          "title": "内存聚合与组装",
+          "text": "4. **内存聚合与组装**：在脚本里对每条记录的 `usedWater / chargeWater / money` 求和，用第一条取\"上月底数/用户/地址/水价\"，用最后一条取\"本月底数\"，查用户表把 `copy_user` 映射成姓名，最后以中文键组装成**一个** `Map` 返回。",
+          "section": "2.2",
+          "start_char": 2477,
+          "end_char": 2623,
+          "line": 71
+        }
+      ],
+      "reasoning_notes": [],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 128,
+          "end_line": 151,
+          "sha256": "86dc4b54c8a6f7ebb81ac1b6415d379801860b26d6697fe5fb4f001c7f805920",
+          "bound_parameters": [
+            "availableBalance",
+            "clientNo"
+          ],
+          "optional_conditions": [],
+          "tables": [
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_customer_info",
+            "db_yzl2_tenant_851315.tb_cpd_copy_data",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_water_info"
+          ],
+          "joins": [
+            {
+              "scope": 0,
+              "target": "ci",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "kind": "inner",
+              "on": "cd.client_no = ci.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "ai",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_customer_info",
+              "kind": "inner",
+              "on": "ci.customer_no = ai.customer_no"
+            },
+            {
+              "scope": 0,
+              "target": "fi",
+              "target_source": "db_yzl2_tenant_851315.tb_fee_info",
+              "kind": "inner",
+              "on": "cd.fee_id = fi.fee_id"
+            },
+            {
+              "scope": 0,
+              "target": "wi",
+              "target_source": "db_yzl2_tenant_851315.tb_water_info",
+              "kind": "inner",
+              "on": "fi.fee_id = wi.fee_id"
+            }
+          ],
+          "operations": [
+            "case"
+          ],
+          "projections": [
+            {
+              "name": "print_date",
+              "expression": "DATE_FORMAT(NOW(), '%Y-%m-%d')"
+            },
+            {
+              "name": "money",
+              "expression": "CASE WHEN fi.jr_serialid IS NULL OR fi.jr_serialid = '' THEN fi.bill_money + fi.bill_latefee ELSE 0 END"
+            },
+            {
+              "name": "remark",
+              "expression": "IF(:availableBalance = 0, '', CONCAT('余额:', :availableBalance))"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "cd": "db_yzl2_tenant_851315.tb_cpd_copy_data",
+                "ci": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "ai": "db_yzl2_tenant_851315.tb_arc_customer_info",
+                "fi": "db_yzl2_tenant_851315.tb_fee_info",
+                "wi": "db_yzl2_tenant_851315.tb_water_info"
+              },
+              "derived_sources": {},
+              "where": "cd.client_no = :clientNo AND cd.copy_mark = 4",
+              "group_by": []
+            }
+          ]
+        },
+        {
+          "role": "detail_aggregate",
+          "start_line": 157,
+          "end_line": 171,
+          "sha256": "fd8b15a9821921c533af3ad6d789c03b19a65b1b05220cc74de026429693dd18",
+          "bound_parameters": [
+            "feeId"
+          ],
+          "optional_conditions": [],
+          "tables": [
+            "db_yzl2_tenant_851315.tb_fee_detail"
+          ],
+          "joins": [],
+          "operations": [
+            "group_by",
+            "case",
+            "sum"
+          ],
+          "projections": [
+            {
+              "name": "sf_price",
+              "expression": "SUM(CASE WHEN item_no = 1 THEN item_price ELSE 0 END)"
+            },
+            {
+              "name": "sf_money",
+              "expression": "SUM(CASE WHEN item_no = 1 THEN money + bill_latefee - charge_money ELSE 0 END)"
+            },
+            {
+              "name": "ws_price",
+              "expression": "SUM(CASE WHEN item_no = 2 THEN item_price ELSE 0 END)"
+            },
+            {
+              "name": "ws_money",
+              "expression": "SUM(CASE WHEN item_no = 2 THEN money + bill_latefee - charge_money ELSE 0 END)"
+            },
+            {
+              "name": "szy_price",
+              "expression": "SUM(CASE WHEN item_no = 3 THEN item_price ELSE 0 END)"
+            },
+            {
+              "name": "szy_money",
+              "expression": "SUM(CASE WHEN item_no = 3 THEN money + bill_latefee - charge_money ELSE 0 END)"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "tb_fee_detail": "db_yzl2_tenant_851315.tb_fee_detail"
+              },
+              "derived_sources": {},
+              "where": "fee_id IN (?)",
+              "group_by": [
+                "fee_id"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "script_lookup",
+          "start_line": 177,
+          "end_line": 177,
+          "sha256": "b0874764af14abe50ed2076675bbf60d08970e75989ac7a205f1dbe2de47991d",
+          "bound_parameters": [
+            "tenantId"
+          ],
+          "optional_conditions": [],
+          "tables": [
+            "db_user_center.tb_sys_user"
+          ],
+          "joins": [],
+          "operations": [],
+          "projections": [],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "tb_sys_user": "db_user_center.tb_sys_user"
+              },
+              "derived_sources": {},
+              "where": "tenant_id = :tenantId",
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "编号",
+            "source_note": "脚本 `\"No：\" + no`，`no = msg.substring(8).asLong()`，编号来自 mis-service `ruleNo=SFTZ_NO`"
+          },
+          {
+            "name": "打印日期",
+            "expression": "DATE_FORMAT(NOW(),'%Y-%m-%d') AS print_date"
+          },
+          {
+            "name": "用户名",
+            "expression": "fi.client_name",
+            "source_note": "`fi.client_name`（取第一条）"
+          },
+          {
+            "name": "备注",
+            "expression": "IF(#{availableBalance}=0,'',CONCAT('余额:',#{availableBalance}))"
+          },
+          {
+            "name": "地址",
+            "expression": "last.client_address",
+            "source_note": "`last.client_address`（`fi.client_address`，取最后一条）"
+          },
+          {
+            "name": "水资源税",
+            "source_note": "`firstItem.szyPrice` ← `SUM(CASE WHEN item_no=3 THEN item_price ELSE 0 END)`，按 `fee_id` 分组后取首行"
+          },
+          {
+            "name": "水资源税金额",
+            "source_note": "脚本累加 `szyMoney` ← `item_no=3` 的 `money+bill_latefee-charge_money`"
+          },
+          {
+            "name": "水价",
+            "source_note": "`firstItem.sfPrice` ← `item_no=1 THEN item_price`"
+          },
+          {
+            "name": "水价金额",
+            "source_note": "脚本累加 `sfMoney` ← `item_no=1` 的 `money+bill_latefee-charge_money`"
+          },
+          {
+            "name": "污价",
+            "source_note": "`firstItem.wsPrice` ← `item_no=2 THEN item_price`"
+          },
+          {
+            "name": "污价金额",
+            "source_note": "脚本累加 `wsMoney` ← `item_no=2` 的 `money+bill_latefee-charge_money`"
+          },
+          {
+            "name": "上月底数",
+            "source_note": "`first.prevto` ← `wi.prevto`"
+          },
+          {
+            "name": "本月底数",
+            "source_note": "`last.thisto` ← `wi.thisto`"
+          },
+          {
+            "name": "本月用水量",
+            "source_note": "脚本累加 `chargeWater` ← `wi.charge_water`"
+          },
+          {
+            "name": "本月水费",
+            "source_note": "脚本累加 `money` ← `CASE WHEN fi.jr_serialid 为空 THEN fi.bill_money+fi.bill_latefee ELSE 0 END`"
+          },
+          {
+            "name": "抄表员",
+            "source_note": "`userMap.getOrDefault(copyUser,\"系统\")`，`copyUser=cd.copy_user`"
+          }
+        ],
+        "lines": [
+          77,
+          92
+        ]
+      }
+    },
+    "05": {
+      "id": "05",
+      "title": "余额修改清单",
+      "source": "05.md",
+      "source_sha256": "dd6f894fce478d1f09f8de98a2d1b0f8d23e224fee4f64278212acf4b82289eb",
+      "status": "available",
+      "request": "按收费日期区间列出所有\"余额修改\"流水（预存类型 `ZSZJ`）：户号、户名、用水地址、表身号、用水性质、上期余额、本期余额、备注、操作人与操作时间，并给出余额合计。",
+      "mentions": [
+        {
+          "kind": "业务动作",
+          "text": "收费",
+          "start_char": 564,
+          "end_char": 566,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务条件",
+          "text": "日期区间",
+          "start_char": 566,
+          "end_char": 570,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "余额修改",
+          "start_char": 575,
+          "end_char": 579,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "预存",
+          "start_char": 583,
+          "end_char": 585,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 596,
+          "end_char": 598,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 599,
+          "end_char": 601,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 604,
+          "end_char": 606,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "表身号",
+          "start_char": 607,
+          "end_char": 610,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水性质",
+          "start_char": 611,
+          "end_char": 615,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "上期余额",
+          "start_char": 616,
+          "end_char": 620,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "本期余额",
+          "start_char": 621,
+          "end_char": 625,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "备注",
+          "start_char": 626,
+          "end_char": 628,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "人员角色",
+          "text": "操作人",
+          "start_char": 629,
+          "end_char": 632,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 643,
+          "end_char": 645,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 1788,
+          "end_char": 1790,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 1791,
+          "end_char": 1793,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "表身号",
+          "start_char": 1794,
+          "end_char": 1797,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1801,
+          "end_char": 1803,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "人员角色",
+          "text": "操作人",
+          "start_char": 1820,
+          "end_char": 1823,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水性质",
+          "start_char": 1863,
+          "end_char": 1867,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 2018,
+          "end_char": 2020,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 2045,
+          "end_char": 2047,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "上期余额",
+          "start_char": 2054,
+          "end_char": 2058,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "本期余额",
+          "start_char": 2059,
+          "end_char": 2063,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "求和",
+          "start_char": 2065,
+          "end_char": 2067,
+          "line": 67,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "两段同构流水 `union all`",
+          "text": "1. **两段同构流水 `union all`**：第一段取 `tb_pregathering_detail`，第二段取 `tmp_donation_info`，字段与过滤条件完全一致（`pregathering_type='ZSZJ'` + 日期 + 可选 `hh/hm/czr`）。",
+          "section": "2.2",
+          "start_char": 1617,
+          "end_char": 1760,
+          "line": 64
+        },
+        {
+          "order": 2,
+          "title": "关联维表",
+          "text": "2. **关联维表**：LEFT JOIN 客户档案（户名/地址/表身号）、主用水价（`major_port=1`）、操作人（`tb_sys_user`，写死 `tenant_id='851315'`）、用水性质（按 `substr(algorithm_no,1,1)` 匹配 `fee_item_group_no`）。",
+          "section": "2.2",
+          "start_char": 1761,
+          "end_char": 1921,
+          "line": 65
+        },
+        {
+          "order": 3,
+          "title": "编号与可选条件",
+          "text": "3. **编号与可选条件**：外层 `row_number() over (order by 操作时间 asc)` 生成 `id`；3 个 `?{}` 动态条件只在参数有值时拼接。",
+          "section": "2.2",
+          "start_char": 1922,
+          "end_char": 2012,
+          "line": 66
+        },
+        {
+          "order": 4,
+          "title": "合计与分页",
+          "text": "4. **合计与分页**：`union all` 追加一行 `'合计：'`，对 `上期余额/本期余额` 求和，整体交给 `db.page(sql)`。",
+          "section": "2.2",
+          "start_char": 2013,
+          "end_char": 2088,
+          "line": 67
+        }
+      ],
+      "reasoning_notes": [],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 129,
+          "end_line": 187,
+          "sha256": "d43564a1b73245727752a760ea6fed6988822456be75d984109ea703abb3e65f",
+          "bound_parameters": [
+            "czr",
+            "end_date",
+            "hh",
+            "hm",
+            "st_date"
+          ],
+          "optional_conditions": [
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and a.client_no = :hh"
+            },
+            {
+              "guard": "hm != null && hm != ''",
+              "fragment": "and b.client_name = :hm"
+            },
+            {
+              "guard": "czr != null && czr != ''",
+              "fragment": "and a.charge_worker = :czr"
+            },
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and a.client_no = :hh"
+            },
+            {
+              "guard": "hm != null && hm != ''",
+              "fragment": "and b.client_name = :hm"
+            },
+            {
+              "guard": "czr != null && czr != ''",
+              "fragment": "and a.charge_worker = :czr"
+            }
+          ],
+          "tables": [
+            "db_user_center.tb_sys_user",
+            "db_yzl2_tenant_851315.tb_alg_water_type",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_pregathering_detail",
+            "db_yzl2_tenant_851315.tmp_donation_info"
+          ],
+          "joins": [
+            {
+              "scope": 0,
+              "target": "b",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "kind": "left",
+              "on": "a.client_no = b.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "c",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "left",
+              "on": "a.client_no = c.client_no AND major_port = 1"
+            },
+            {
+              "scope": 0,
+              "target": "e",
+              "target_source": "db_user_center.tb_sys_user",
+              "kind": "left",
+              "on": "a.charge_worker = e.id AND e.tenant_id = '851315'"
+            },
+            {
+              "scope": 0,
+              "target": "f",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_water_type",
+              "kind": "left",
+              "on": "SUBSTRING(c.algorithm_no, 1, 1) = f.fee_item_group_no"
+            },
+            {
+              "scope": 1,
+              "target": "b",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "kind": "left",
+              "on": "a.client_no = b.client_no"
+            },
+            {
+              "scope": 1,
+              "target": "c",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "left",
+              "on": "a.client_no = c.client_no AND major_port = 1"
+            },
+            {
+              "scope": 1,
+              "target": "e",
+              "target_source": "db_user_center.tb_sys_user",
+              "kind": "left",
+              "on": "a.charge_worker = e.id AND e.tenant_id = '851315'"
+            },
+            {
+              "scope": 1,
+              "target": "f",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_water_type",
+              "kind": "left",
+              "on": "SUBSTRING(c.algorithm_no, 1, 1) = f.fee_item_group_no"
+            }
+          ],
+          "operations": [
+            "union_all",
+            "sum",
+            "window"
+          ],
+          "projections": [
+            {
+              "name": "操作时间",
+              "expression": "DATE_FORMAT(a.settle_date, '%Y-%m-%d')"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "a": "db_yzl2_tenant_851315.tb_pregathering_detail",
+                "b": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "c": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "e": "db_user_center.tb_sys_user",
+                "f": "db_yzl2_tenant_851315.tb_alg_water_type"
+              },
+              "derived_sources": {},
+              "where": "a.pregathering_type = 'ZSZJ' AND a.settle_date BETWEEN :st_date AND :end_date AND a.client_no = :hh AND b.client_name = :hm AND a.charge_worker = :czr",
+              "group_by": []
+            },
+            {
+              "id": 1,
+              "physical_sources": {
+                "a": "db_yzl2_tenant_851315.tmp_donation_info",
+                "b": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "c": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "e": "db_user_center.tb_sys_user",
+                "f": "db_yzl2_tenant_851315.tb_alg_water_type"
+              },
+              "derived_sources": {},
+              "where": "a.pregathering_type = 'ZSZJ' AND a.settle_date BETWEEN :st_date AND :end_date AND a.client_no = :hh AND b.client_name = :hm AND a.charge_worker = :czr",
+              "group_by": []
+            },
+            {
+              "id": 2,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 3,
+              "physical_sources": {},
+              "derived_sources": {
+                "tb": 2
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 4,
+              "physical_sources": {},
+              "derived_sources": {
+                "v_records": 3
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 5,
+              "physical_sources": {},
+              "derived_sources": {
+                "v_records": 3
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 6,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            }
+          ]
+        },
+        {
+          "role": "unused",
+          "start_line": 193,
+          "end_line": 193,
+          "sha256": "c98170164ef62729b748a946e22f7d0cfbdc825a53c10544ff8ed7d37bf5dd21",
+          "bound_parameters": [
+            "userId"
+          ],
+          "optional_conditions": [],
+          "tables": [
+            "db_user_center.tb_sys_user"
+          ],
+          "joins": [],
+          "operations": [
+            "case"
+          ],
+          "projections": [
+            {
+              "name": "real_name",
+              "expression": "CONCAT('制表人：', CASE WHEN real_name IS NULL OR real_name = '' THEN username ELSE real_name END)"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "tb_sys_user": "db_user_center.tb_sys_user"
+              },
+              "derived_sources": {},
+              "where": "id = :userId",
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "id",
+            "expression": "row_number() over (order by 操作时间 asc)"
+          },
+          {
+            "name": "户号",
+            "expression": "a.client_no"
+          },
+          {
+            "name": "户名",
+            "expression": "b.client_name",
+            "source_note": "`b.client_name`（`tb_arc_client_info`）"
+          },
+          {
+            "name": "用水地址",
+            "expression": "address_full",
+            "source_note": "`address_full`（`tb_arc_client_info`）"
+          },
+          {
+            "name": "表身号",
+            "expression": "meter_no",
+            "source_note": "`meter_no`（未加表别名，取自客户档案侧）"
+          },
+          {
+            "name": "用水性质",
+            "source_note": "`f.fee_item_group_name`，经 `substr(c.algorithm_no,1,1)=f.fee_item_group_no`"
+          },
+          {
+            "name": "上期余额",
+            "expression": "a.last_balance"
+          },
+          {
+            "name": "本期余额",
+            "expression": "a.curr_balance"
+          },
+          {
+            "name": "备注",
+            "expression": "a.remark"
+          },
+          {
+            "name": "操作人",
+            "expression": "e.real_name",
+            "source_note": "`e.real_name`（`db_user_center.tb_sys_user`，`a.charge_worker=e.id`）"
+          },
+          {
+            "name": "操作时间",
+            "expression": "DATE_FORMAT(a.settle_date,'%Y-%m-%d')"
+          },
+          {
+            "name": "合计行",
+            "expression": "union all select '合计：', ... sum(上期余额), sum(本期余额)"
+          }
+        ],
+        "lines": [
+          73,
+          84
+        ]
+      }
+    },
+    "06": {
+      "id": "06",
+      "title": "卡表换表记录",
+      "source": "06.md",
+      "source_sha256": "66b71c2e5cb2fe2c10181d4af6eb801ce6c2ac8cff65f4bcc025c41d4d00ba7a",
+      "status": "available",
+      "request": "按换表日期区间列出卡表用户的换表记录：户号、户名、用水地址、原表与新表的表身号、原表行至、水价名称、换表日期、申请人、换表员，并可按换表类型筛选。",
+      "mentions": [
+        {
+          "kind": "业务字段",
+          "text": "换表日期",
+          "start_char": 557,
+          "end_char": 561,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "换表",
+          "start_char": 570,
+          "end_char": 572,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 575,
+          "end_char": 577,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 578,
+          "end_char": 580,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 583,
+          "end_char": 585,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "表身号",
+          "start_char": 592,
+          "end_char": 595,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 601,
+          "end_char": 603,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "换表日期",
+          "start_char": 606,
+          "end_char": 610,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "人员角色",
+          "text": "申请人",
+          "start_char": 611,
+          "end_char": 614,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "人员角色",
+          "text": "换表员",
+          "start_char": 615,
+          "end_char": 618,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "换表",
+          "start_char": 622,
+          "end_char": 624,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务条件",
+          "text": "筛选",
+          "start_char": 626,
+          "end_char": 628,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "换表",
+          "start_char": 1604,
+          "end_char": 1606,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 1759,
+          "end_char": 1761,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 1762,
+          "end_char": 1764,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1768,
+          "end_char": 1770,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1771,
+          "end_char": 1773,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "人员角色",
+          "text": "申请人",
+          "start_char": 1782,
+          "end_char": 1785,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "换表",
+          "start_char": 1821,
+          "end_char": 1823,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "人员角色",
+          "text": "换表员",
+          "start_char": 1841,
+          "end_char": 1844,
+          "line": 67,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "主表过滤",
+          "text": "1. **主表过滤**：`tb_card_record` 按 `created_date` 区间 + `busi_type=4` 取换表业务，`hblx` 有值时追加 `change_type` 条件。",
+          "section": "2.2",
+          "start_char": 1538,
+          "end_char": 1639,
+          "line": 64
+        },
+        {
+          "order": 2,
+          "title": "限定卡表户",
+          "text": "2. **限定卡表户**：`join tb_card_client t on a.client_no=t.client_no`，只保留卡表客户（内连接，但 `t` 的列一个都没取）。",
+          "section": "2.2",
+          "start_char": 1640,
+          "end_char": 1731,
+          "line": 65
+        },
+        {
+          "order": 3,
+          "title": "关联维表",
+          "text": "3. **关联维表**：LEFT JOIN 客户档案（户名/地址）、客户水价、水价名称、表具、用户（申请人），从中取展示字段。",
+          "section": "2.2",
+          "start_char": 1732,
+          "end_char": 1795,
+          "line": 66
+        },
+        {
+          "order": 4,
+          "title": "占位输出 + 分页",
+          "text": "4. **占位输出 + 分页**：`拆表行到`、`换表费用`、`新表行至` 固定写 0，`换表员` 固定写 `null`，整体交给 `db.page(sql)`。",
+          "section": "2.2",
+          "start_char": 1796,
+          "end_char": 1877,
+          "line": 67
+        }
+      ],
+      "reasoning_notes": [],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 117,
+          "end_line": 140,
+          "sha256": "2247dc71b7a8dd76a0f7d7c2d841acf15cd49e650b97bc21551d5bea71a292a8",
+          "bound_parameters": [
+            "end_date",
+            "hblx",
+            "st_date"
+          ],
+          "optional_conditions": [
+            {
+              "guard": "hblx != null && hblx != ''",
+              "fragment": "and a.change_type = :hblx"
+            }
+          ],
+          "tables": [
+            "db_user_center.tb_sys_user",
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_base_meter",
+            "db_yzl2_tenant_851315.tb_card_client",
+            "db_yzl2_tenant_851315.tb_card_record"
+          ],
+          "joins": [
+            {
+              "scope": 0,
+              "target": "t",
+              "target_source": "db_yzl2_tenant_851315.tb_card_client",
+              "kind": "inner",
+              "on": "a.client_no = t.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "b",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "kind": "left",
+              "on": "a.client_no = b.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "f",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "left",
+              "on": "b.client_no = f.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "g",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "kind": "left",
+              "on": "g.algorithm_no = f.algorithm_no"
+            },
+            {
+              "scope": 0,
+              "target": "c",
+              "target_source": "db_yzl2_tenant_851315.tb_base_meter",
+              "kind": "left",
+              "on": "b.meter_no = c.meter_no"
+            },
+            {
+              "scope": 0,
+              "target": "u2",
+              "target_source": "db_user_center.tb_sys_user",
+              "kind": "left",
+              "on": "a.created_by = u2.id"
+            }
+          ],
+          "operations": [],
+          "projections": [
+            {
+              "name": "拆表行到",
+              "expression": "0"
+            },
+            {
+              "name": "换表费用",
+              "expression": "0"
+            },
+            {
+              "name": "新表行至",
+              "expression": "0"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "a": "db_yzl2_tenant_851315.tb_card_record",
+                "t": "db_yzl2_tenant_851315.tb_card_client",
+                "b": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "f": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "g": "db_yzl2_tenant_851315.tb_alg_fee_price",
+                "c": "db_yzl2_tenant_851315.tb_base_meter",
+                "u2": "db_user_center.tb_sys_user"
+              },
+              "derived_sources": {},
+              "where": "a.created_date BETWEEN :st_date AND :end_date AND a.busi_type = 4 AND a.change_type = :hblx",
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "申请人",
+            "source_note": "`u2.real_name`，经 `a.created_by = u2.id` 关联 `db_user_center.tb_sys_user`"
+          },
+          {
+            "name": "用水地址",
+            "expression": "b.address",
+            "source_note": "`b.address`（`tb_arc_client_info`）"
+          },
+          {
+            "name": "换表日期",
+            "expression": "a.created_date",
+            "source_note": "`a.created_date`（原样输出，未 `DATE_FORMAT`）"
+          },
+          {
+            "name": "户名",
+            "expression": "b.client_name"
+          },
+          {
+            "name": "换表员",
+            "expression": "null as 换表员"
+          },
+          {
+            "name": "新表行至",
+            "expression": "0 as 新表行至"
+          },
+          {
+            "name": "拆表行到",
+            "expression": "0 as 拆表行到"
+          },
+          {
+            "name": "新表身号",
+            "expression": "a.new_meter_no"
+          },
+          {
+            "name": "户号",
+            "expression": "a.client_no"
+          },
+          {
+            "name": "换表费用",
+            "expression": "0 换表费用"
+          },
+          {
+            "name": "原表行至",
+            "expression": "a.surplus_money"
+          },
+          {
+            "name": "水价名称",
+            "source_note": "`g.algorithm_name`，经 `f.algorithm_no = g.algorithm_no`"
+          },
+          {
+            "name": "原表身号",
+            "expression": "a.meter_no"
+          }
+        ],
+        "lines": [
+          73,
+          85
+        ]
+      }
+    },
+    "08": {
+      "id": "08",
+      "title": "合开发表统计汇总表-赤峰",
+      "source": "08.md",
+      "source_sha256": "0d489ce2a242f44155b72c320737e21f36cac421e5e253a535c3d6e839945926",
+      "status": "available",
+      "request": "按缴费日期区间列出每一笔缴费流水的客户信息、缴费金额与对应开票明细（不含税金额、税额、污水费、不征增值税自来水、合计吨数），用于核对\"收费—开票\"是否一一对应。",
+      "mentions": [
+        {
+          "kind": "业务字段",
+          "text": "缴费日期",
+          "start_char": 604,
+          "end_char": 608,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "每一笔",
+          "start_char": 612,
+          "end_char": 615,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "缴费",
+          "start_char": 615,
+          "end_char": 617,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "缴费金额",
+          "start_char": 625,
+          "end_char": 629,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "开票",
+          "start_char": 632,
+          "end_char": 634,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "不含税金额",
+          "start_char": 637,
+          "end_char": 642,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "税额",
+          "start_char": 643,
+          "end_char": 645,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "污水费",
+          "start_char": 646,
+          "end_char": 649,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 659,
+          "end_char": 661,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "收费",
+          "start_char": 670,
+          "end_char": 672,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "开票",
+          "start_char": 673,
+          "end_char": 675,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "开票",
+          "start_char": 1624,
+          "end_char": 1626,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "开票",
+          "start_char": 1642,
+          "end_char": 1644,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "分组",
+          "start_char": 1706,
+          "end_char": 1708,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "不含税金额",
+          "start_char": 1800,
+          "end_char": 1805,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "污水费",
+          "start_char": 1830,
+          "end_char": 1833,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "税额",
+          "start_char": 1883,
+          "end_char": 1885,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 1913,
+          "end_char": 1915,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "收费",
+          "start_char": 1934,
+          "end_char": 1936,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 1990,
+          "end_char": 1992,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 2003,
+          "end_char": 2005,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "表册",
+          "start_char": 2008,
+          "end_char": 2010,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "片区",
+          "start_char": 2011,
+          "end_char": 2013,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "开票",
+          "start_char": 2030,
+          "end_char": 2032,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务条件",
+          "text": "筛选",
+          "start_char": 2067,
+          "end_char": 2069,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务条件",
+          "text": "筛选",
+          "start_char": 2076,
+          "end_char": 2078,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 2142,
+          "end_char": 2144,
+          "line": 70,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "先算开票聚合",
+          "text": "1. **先算开票聚合**（CTE `kp`）：以开票明细 `tb_invoice_print_detail` 为主，按 `print_id + correlation_no` 分组，用 `max(case when item_no=...)` 把三类费用项摊平成列：\n   - `item_no=1` → `money/(1+tax_ratio/100)` 得**不含税金额**；\n   - `item_no=2` → **污水费**；\n   - `item_no=3` → **不征增值税自来水**；\n   - 再按税率反算**税额**，并 `sum(t2.chgwater)` 得**总合计吨数**。",
+          "section": "2.2",
+          "start_char": 1617,
+          "end_char": 1920,
+          "line": 64
+        },
+        {
+          "order": 2,
+          "title": "主查询",
+          "text": "2. **主查询**：以日收费流水 `tb_daily_chg t1` 为事实表，`JOIN tb_daily_chg_detail` 取户号，再依次关联客户档案、水价算法、表册、片区，`LEFT JOIN kp` 挂开票信息，`LEFT JOIN tb_check_client` 供水卡号筛选。",
+          "section": "2.2",
+          "start_char": 1921,
+          "end_char": 2070,
+          "line": 69
+        },
+        {
+          "order": 3,
+          "title": "筛选与分页",
+          "text": "3. **筛选与分页**：8 个 `?{条件}` 动态 WHERE + `db.page(sql)` 分页；**没有 `union all` 合计行**（与同项目其他报表不一致）。",
+          "section": "2.2",
+          "start_char": 2071,
+          "end_char": 2161,
+          "line": 70
+        }
+      ],
+      "reasoning_notes": [],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 170,
+          "end_line": 224,
+          "sha256": "f7dbbbf42acef52736257aadde36ffca004c845e48bef99731e9d701e6d06dd0",
+          "bound_parameters": [
+            "bc",
+            "end_date",
+            "hh",
+            "jfqd",
+            "pq",
+            "sfy",
+            "skh",
+            "st_date",
+            "ysxz",
+            "zffs"
+          ],
+          "optional_conditions": [
+            {
+              "guard": "pq != null && pq != ''",
+              "fragment": "and t3.area_no = :pq"
+            },
+            {
+              "guard": "jfqd != null && jfqd != ''",
+              "fragment": "and t1.charge_way = :jfqd"
+            },
+            {
+              "guard": "ysxz != null && ysxz != ''",
+              "fragment": "and t2.water_model = :ysxz"
+            },
+            {
+              "guard": "bc != null && bc != ''",
+              "fragment": "and t2.book_no = :bc"
+            },
+            {
+              "guard": "zffs != null && zffs != ''",
+              "fragment": "and t1.settle_way = :zffs"
+            },
+            {
+              "guard": "sfy != null && sfy != ''",
+              "fragment": "and t1.created_by = :sfy"
+            },
+            {
+              "guard": "skh != null && skh != ''",
+              "fragment": "and t7.wm_card_no = :skh"
+            },
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and t1.client_no = :hh"
+            }
+          ],
+          "tables": [
+            "db_yzl2_tenant_851315.tb_alg_fee_makeup_define",
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_check_client",
+            "db_yzl2_tenant_851315.tb_cpd_area",
+            "db_yzl2_tenant_851315.tb_cpd_book",
+            "db_yzl2_tenant_851315.tb_daily_chg",
+            "db_yzl2_tenant_851315.tb_daily_chg_detail",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_invoice_print_detail"
+          ],
+          "joins": [
+            {
+              "scope": 0,
+              "target": "t1",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_fee_makeup_define",
+              "kind": "left",
+              "on": "t.item_no = t1.item_no"
+            },
+            {
+              "scope": 0,
+              "target": "t2",
+              "target_source": "db_yzl2_tenant_851315.tb_fee_info",
+              "kind": "left",
+              "on": "t.fee_id = t2.fee_id"
+            },
+            {
+              "scope": 1,
+              "target": "t10",
+              "target_source": "db_yzl2_tenant_851315.tb_daily_chg_detail",
+              "kind": "inner",
+              "on": "t10.jr_serialid = t1.jr_serialid"
+            },
+            {
+              "scope": 1,
+              "target": "t2",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "kind": "inner",
+              "on": "t2.client_no = t10.client_no"
+            },
+            {
+              "scope": 1,
+              "target": "t11",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "left",
+              "on": "t2.client_no = t11.client_no"
+            },
+            {
+              "scope": 1,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_cpd_book",
+              "kind": "left",
+              "on": "t3.book_no = t2.book_no"
+            },
+            {
+              "scope": 1,
+              "target": "t4",
+              "target_source": "db_yzl2_tenant_851315.tb_cpd_area",
+              "kind": "left",
+              "on": "t4.area_no = t3.area_no"
+            },
+            {
+              "scope": 1,
+              "target": "t5",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "kind": "left",
+              "on": "t5.algorithm_no = t11.algorithm_no"
+            },
+            {
+              "scope": 1,
+              "target": "t6",
+              "target_source": null,
+              "kind": "left",
+              "on": "t6.correlation_no = t1.jr_serialid"
+            },
+            {
+              "scope": 1,
+              "target": "t7",
+              "target_source": "db_yzl2_tenant_851315.tb_check_client",
+              "kind": "left",
+              "on": "t10.client_no = t7.client_no"
+            }
+          ],
+          "operations": [
+            "group_by",
+            "case",
+            "sum",
+            "round",
+            "max",
+            "window"
+          ],
+          "projections": [
+            {
+              "name": "开票状态",
+              "expression": "'正常'"
+            },
+            {
+              "name": "money_1",
+              "expression": "ROUND(MAX(CASE WHEN t.item_no = 1 THEN t.money / (1 + t1.tax_ratio / 100) ELSE 0 END), 2)"
+            },
+            {
+              "name": "money_2",
+              "expression": "ROUND(MAX(CASE WHEN t.item_no = 2 THEN t.money ELSE 0 END), 2)"
+            },
+            {
+              "name": "money_3",
+              "expression": "ROUND(MAX(CASE WHEN t.item_no = 3 THEN t.money ELSE 0 END), 2)"
+            },
+            {
+              "name": "money_tax",
+              "expression": "ROUND(MAX(CASE WHEN t1.tax_ratio <> 0 THEN t.money - t.money / (1 + t1.tax_ratio / 100) ELSE 0 END), 2)"
+            },
+            {
+              "name": "chgwater",
+              "expression": "SUM(t2.chgwater)"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "t": "db_yzl2_tenant_851315.tb_invoice_print_detail",
+                "t1": "db_yzl2_tenant_851315.tb_alg_fee_makeup_define",
+                "t2": "db_yzl2_tenant_851315.tb_fee_info"
+              },
+              "derived_sources": {},
+              "where": null,
+              "group_by": [
+                "print_id",
+                "correlation_no"
+              ]
+            },
+            {
+              "id": 1,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_daily_chg",
+                "t10": "db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "t2": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "t11": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "t3": "db_yzl2_tenant_851315.tb_cpd_book",
+                "t4": "db_yzl2_tenant_851315.tb_cpd_area",
+                "t5": "db_yzl2_tenant_851315.tb_alg_fee_price",
+                "t7": "db_yzl2_tenant_851315.tb_check_client"
+              },
+              "derived_sources": {
+                "t6": 0
+              },
+              "where": "t1.created_date BETWEEN :st_date AND :end_date AND t3.area_no = :pq AND t1.charge_way = :jfqd AND t2.water_model = :ysxz AND t2.book_no = :bc AND t1.settle_way = :zffs AND t1.created_by = :sfy AND t7.wm_card_no = :skh AND t1.client_no = :hh",
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "seq",
+            "expression": "row_number() over(order by t1.jr_trans_date)"
+          },
+          {
+            "name": "片区",
+            "expression": "t4.area_name",
+            "source_note": "`t4.area_name`（`tb_cpd_area`）"
+          },
+          {
+            "name": "小区编码",
+            "expression": "t2.village_no"
+          },
+          {
+            "name": "户名",
+            "expression": "t2.client_name"
+          },
+          {
+            "name": "户号",
+            "expression": "t2.client_no",
+            "source_note": "`t2.client_no`（经 `t10.client_no` 关联）"
+          },
+          {
+            "name": "地址",
+            "expression": "t2.address_full"
+          },
+          {
+            "name": "表号",
+            "expression": "t2.meter_no"
+          },
+          {
+            "name": "用水类别",
+            "expression": "t5.algorithm_name",
+            "source_note": "`t5.algorithm_name`（经 `tb_arc_client_price.algorithm_no`）"
+          },
+          {
+            "name": "交易流水号",
+            "expression": "t1.jr_serialid"
+          },
+          {
+            "name": "缴费日期",
+            "expression": "t1.created_date"
+          },
+          {
+            "name": "缴费金额",
+            "expression": "t1.jr_trans_money_in"
+          },
+          {
+            "name": "不含税金额",
+            "source_note": "`t6.money_1` = `round(max(item_no=1 的 money/(1+tax_ratio/100)),2)`"
+          },
+          {
+            "name": "税额",
+            "source_note": "`t6.money_tax` = `round(max(tax_ratio<>0 时 money - money/(1+tax_ratio/100)),2)`"
+          },
+          {
+            "name": "污水费",
+            "source_note": "`t6.money_2` = `item_no=2` 的 `money`"
+          },
+          {
+            "name": "不征增值税自来水",
+            "source_note": "`t6.money_3` = `item_no=3` 的 `money`"
+          },
+          {
+            "name": "总合计吨数",
+            "source_note": "`t6.chgwater` = `sum(t2.chgwater)`（`tb_fee_info`）"
+          },
+          {
+            "name": "开票时间",
+            "expression": "t6.created_date"
+          },
+          {
+            "name": "开票状态",
+            "expression": "'正常'",
+            "source_note": "常量 `'正常'`"
+          }
+        ],
+        "lines": [
+          76,
+          93
+        ]
+      }
+    },
+    "11": {
+      "id": "11",
+      "title": "按用水性质统计",
+      "source": "11.md",
+      "source_sha256": "0cc1c3ea58502c8b40e4d9b8f79fd6fa1bea5d3377f1f71ac0c00df5b269a8f3",
+      "status": "available",
+      "request": "按\"分公司 × 收费员 × 用水性质\"汇总水量、实收金额及水费/污水费/水资源费三项费用构成，并给出合计。",
+      "mentions": [
+        {
+          "kind": "统计粒度",
+          "text": "分公司",
+          "start_char": 604,
+          "end_char": 607,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "人员角色",
+          "text": "收费员",
+          "start_char": 610,
+          "end_char": 613,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水性质",
+          "start_char": 616,
+          "end_char": 620,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "计算动作",
+          "text": "汇总",
+          "start_char": 621,
+          "end_char": 623,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水量",
+          "start_char": 623,
+          "end_char": 625,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "实收金额",
+          "start_char": 626,
+          "end_char": 630,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水费",
+          "start_char": 631,
+          "end_char": 633,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "污水费",
+          "start_char": 634,
+          "end_char": 637,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水资源费",
+          "start_char": 638,
+          "end_char": 642,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 652,
+          "end_char": 654,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "按户",
+          "start_char": 1562,
+          "end_char": 1564,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1606,
+          "end_char": 1608,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "按户",
+          "start_char": 1631,
+          "end_char": 1633,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1637,
+          "end_char": 1639,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "分组",
+          "start_char": 1639,
+          "end_char": 1641,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "表册",
+          "start_char": 1728,
+          "end_char": 1730,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "片区",
+          "start_char": 1731,
+          "end_char": 1733,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "人员角色",
+          "text": "收费员",
+          "start_char": 1734,
+          "end_char": 1737,
+          "line": 64,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "分组",
+          "start_char": 1747,
+          "end_char": 1749,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "汇总",
+          "start_char": 1749,
+          "end_char": 1751,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "分组",
+          "start_char": 1820,
+          "end_char": 1822,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 1831,
+          "end_char": 1833,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 1854,
+          "end_char": 1856,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水性质",
+          "start_char": 1883,
+          "end_char": 1887,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1916,
+          "end_char": 1918,
+          "line": 68,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "串起五层关联",
+          "text": "1. **串起五层关联**：客户档案 `tb_arc_client_info` → 费用 `tb_fee_info`（按户号）→ 费用明细 `tb_water_detail`（按 `fee_id`）→ 客户水价 `tb_arc_client_price`（按户号）→ 水价分组 `tb_alg_water_type`（**用 `substr(algorithm_no,1,1)` 取算法编码首位匹配 `fee_item_group_no`**）；再补表册、片区、收费员。",
+          "section": "2.2",
+          "start_char": 1503,
+          "end_char": 1738,
+          "line": 64
+        },
+        {
+          "order": 2,
+          "title": "按三维分组汇总",
+          "text": "2. **按三维分组汇总**：`group by t7.area_no, t8.id, t5.fee_item_group_no`，金额类 `sum()` 后输出分组名称。",
+          "section": "2.2",
+          "start_char": 1739,
+          "end_char": 1825,
+          "line": 65
+        },
+        {
+          "order": 3,
+          "title": "合计与分页",
+          "text": "3. **合计与分页**：`union all` 一行\"合计\"，交给 `db.page(sql)` 分页。",
+          "section": "2.2",
+          "start_char": 1826,
+          "end_char": 1879,
+          "line": 66
+        }
+      ],
+      "reasoning_notes": [
+        {
+          "text": "> 用水性质不是直接取费用明细上的性质，而是**倒推**：先拿客户当前水价 `algorithm_no`，取首位字符再映射到 `tb_alg_water_type.fee_item_group_no`。",
+          "section": "2.2",
+          "start_char": 1881,
+          "end_char": 1982,
+          "line": 68
+        }
+      ],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 151,
+          "end_line": 202,
+          "sha256": "ca99d13ff6c1180abd2e7d5e4838fec127d0eb6b8618e76e9260df60377ba4e8",
+          "bound_parameters": [
+            "bc",
+            "end_date",
+            "hh",
+            "pq",
+            "sfy",
+            "st_date",
+            "ysxz"
+          ],
+          "optional_conditions": [
+            {
+              "guard": "pq != null && pq != ''",
+              "fragment": "and t6.area_no = :pq"
+            },
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and t1.client_no = :hh"
+            },
+            {
+              "guard": "bc != null && bc != ''",
+              "fragment": "AND t6.book_name like concat('%',:bc,'%')"
+            },
+            {
+              "guard": "sfy != null && sfy != ''",
+              "fragment": "and t2.bill_charge_worker = :sfy"
+            },
+            {
+              "guard": "ysxz != null && ysxz != ''",
+              "fragment": "and t5.fee_item_group_no = :ysxz"
+            }
+          ],
+          "tables": [
+            "db_user_center.tb_sys_user",
+            "db_yzl2_tenant_851315.tb_alg_water_type",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_cpd_area",
+            "db_yzl2_tenant_851315.tb_cpd_book",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_water_detail"
+          ],
+          "joins": [
+            {
+              "scope": 0,
+              "target": "t2",
+              "target_source": "db_yzl2_tenant_851315.tb_fee_info",
+              "kind": "inner",
+              "on": "t1.client_no = t2.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_water_detail",
+              "kind": "inner",
+              "on": "t2.fee_id = t3.fee_id"
+            },
+            {
+              "scope": 0,
+              "target": "t4",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "inner",
+              "on": "t4.client_no = t1.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "t5",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_water_type",
+              "kind": "inner",
+              "on": "SUBSTRING(t4.algorithm_no, 1, 1) = t5.fee_item_group_no"
+            },
+            {
+              "scope": 0,
+              "target": "t6",
+              "target_source": "db_yzl2_tenant_851315.tb_cpd_book",
+              "kind": "inner",
+              "on": "t1.book_no = t6.book_no AND t1.ltdno = t6.ltdno"
+            },
+            {
+              "scope": 0,
+              "target": "t7",
+              "target_source": "db_yzl2_tenant_851315.tb_cpd_area",
+              "kind": "inner",
+              "on": "t6.area_no = t7.area_no"
+            },
+            {
+              "scope": 0,
+              "target": "t8",
+              "target_source": "db_user_center.tb_sys_user",
+              "kind": "inner",
+              "on": "t8.id = t2.bill_charge_worker"
+            }
+          ],
+          "operations": [
+            "union_all",
+            "group_by",
+            "sum"
+          ],
+          "projections": [
+            {
+              "name": "水量",
+              "expression": "SUM(t3.charge_water)"
+            },
+            {
+              "name": "实收金额",
+              "expression": "SUM(t3.money)"
+            },
+            {
+              "name": "水费",
+              "expression": "SUM(t3.item1_money)"
+            },
+            {
+              "name": "污水费",
+              "expression": "SUM(t3.item2_money)"
+            },
+            {
+              "name": "水资源费",
+              "expression": "SUM(t3.item3_money)"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "t2": "db_yzl2_tenant_851315.tb_fee_info",
+                "t3": "db_yzl2_tenant_851315.tb_water_detail",
+                "t4": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "t5": "db_yzl2_tenant_851315.tb_alg_water_type",
+                "t6": "db_yzl2_tenant_851315.tb_cpd_book",
+                "t7": "db_yzl2_tenant_851315.tb_cpd_area",
+                "t8": "db_user_center.tb_sys_user"
+              },
+              "derived_sources": {},
+              "where": "1 = 1 AND /* and t2.fee_date > '2026-05-01' */ t1.created_date BETWEEN :st_date AND :end_date AND t6.area_no = :pq AND t1.client_no = :hh AND t6.book_name LIKE CONCAT('%', :bc, '%') AND t2.bill_charge_worker = :sfy AND t5.fee_item_group_no = :ysxz",
+              "group_by": [
+                "t7.area_no",
+                "t8.id",
+                "t5.fee_item_group_no"
+              ]
+            },
+            {
+              "id": 1,
+              "physical_sources": {},
+              "derived_sources": {
+                "base": 0
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 2,
+              "physical_sources": {},
+              "derived_sources": {
+                "base": 0
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 3,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "分公司",
+            "expression": "t7.area_name",
+            "source_note": "`t7.area_name`（`tb_cpd_area`）"
+          },
+          {
+            "name": "收费员",
+            "expression": "t8.real_name",
+            "source_note": "`t8.real_name`（`db_user_center.tb_sys_user`）"
+          },
+          {
+            "name": "用水性质",
+            "expression": "t5.fee_item_group_name",
+            "source_note": "`t5.fee_item_group_name`（`tb_alg_water_type`）"
+          },
+          {
+            "name": "水量",
+            "expression": "sum(t3.charge_water)"
+          },
+          {
+            "name": "实收金额",
+            "expression": "sum(t3.money)"
+          },
+          {
+            "name": "水费",
+            "expression": "sum(t3.item1_money)"
+          },
+          {
+            "name": "污水费",
+            "expression": "sum(t3.item2_money)"
+          },
+          {
+            "name": "水资源费",
+            "expression": "sum(t3.item3_money)"
+          },
+          {
+            "name": "（合计行）",
+            "source_note": "`'合计','',''` + 5 个 `sum()`"
+          }
+        ],
+        "lines": [
+          74,
+          82
+        ]
+      }
+    },
+    "14": {
+      "id": "14",
+      "title": "用户档案-用水性质",
+      "source": "14.md",
+      "source_sha256": "1156b5131be81f4cf184c0016c84a18a0aad74e90e415ec23c1198d07e0dca9c",
+      "status": "available",
+      "request": "按立户日期区间列出用户档案（户号、户名、表身号、用水地址、用水性质、水价、账户状态等），并可按片区、表册、用水性质、水表出库状态筛选。",
+      "mentions": [
+        {
+          "kind": "业务动作",
+          "text": "立户",
+          "start_char": 587,
+          "end_char": 589,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务条件",
+          "text": "日期区间",
+          "start_char": 589,
+          "end_char": 593,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 600,
+          "end_char": 602,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 603,
+          "end_char": 605,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "表身号",
+          "start_char": 606,
+          "end_char": 609,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 612,
+          "end_char": 614,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水性质",
+          "start_char": 615,
+          "end_char": 619,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 620,
+          "end_char": 622,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "片区",
+          "start_char": 633,
+          "end_char": 635,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "表册",
+          "start_char": 636,
+          "end_char": 638,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水性质",
+          "start_char": 639,
+          "end_char": 643,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务条件",
+          "text": "筛选",
+          "start_char": 650,
+          "end_char": 652,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "立户",
+          "start_char": 1589,
+          "end_char": 1591,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1659,
+          "end_char": 1661,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水性质",
+          "start_char": 1681,
+          "end_char": 1685,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "表册",
+          "start_char": 1792,
+          "end_char": 1794,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 1869,
+          "end_char": 1871,
+          "line": 68,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "定主表",
+          "text": "1. **定主表**：以客户档案 `tb_arc_client_info` 为唯一主表，用 `a.open_account_date between #{st_date} and #{end_date}` 圈定立户区间。",
+          "section": "2.2",
+          "start_char": 1484,
+          "end_char": 1594,
+          "line": 65
+        },
+        {
+          "order": 2,
+          "title": "补价格与性质",
+          "text": "2. **补价格与性质**：左连客户价格 `tb_arc_client_price`（限 `major_port=1`）→ 现行水价 `tb_alg_fee_price`；用水性质用 `substr(algorithm_no,1,1)` 与 `tb_alg_water_type.fee_item_group_no` 做前缀匹配。",
+          "section": "2.2",
+          "start_char": 1595,
+          "end_char": 1760,
+          "line": 66
+        },
+        {
+          "order": 3,
+          "title": "补档案属性",
+          "text": "3. **补档案属性**：左连优惠客户、免收客户、用水户信息、表册、表档案、用户状态字典、账户类型字典。",
+          "section": "2.2",
+          "start_char": 1761,
+          "end_char": 1813,
+          "line": 67
+        },
+        {
+          "order": 4,
+          "title": "占位与分页",
+          "text": "4. **占位与分页**：`税票类型 / 免收组成` 写 `null`；`db.page(sql)` 分页，无合计。",
+          "section": "2.2",
+          "start_char": 1814,
+          "end_char": 1872,
+          "line": 68
+        }
+      ],
+      "reasoning_notes": [],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 137,
+          "end_line": 174,
+          "sha256": "afe46f03bc46e5c98bfa459c85a0a1b30319081b9b9cfebf5e172f66b7af06b5",
+          "bound_parameters": [
+            "bc",
+            "ckzt",
+            "end_date",
+            "pc",
+            "st_date",
+            "ysxz"
+          ],
+          "optional_conditions": [
+            {
+              "guard": "pc != null && pc != ''",
+              "fragment": "and f.area_no = :pc"
+            },
+            {
+              "guard": "bc != null && bc != ''",
+              "fragment": "and a.book_no = :bc"
+            },
+            {
+              "guard": "ysxz != null && ysxz != ''",
+              "fragment": "and b1.fee_item_group_no = :ysxz"
+            },
+            {
+              "guard": "ckzt != null && ckzt != ''",
+              "fragment": "and f.state = :ckzt"
+            }
+          ],
+          "tables": [
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_alg_water_type",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_arc_consumer_info",
+            "db_yzl2_tenant_851315.tb_arc_free_client",
+            "db_yzl2_tenant_851315.tb_arc_preferential_client",
+            "db_yzl2_tenant_851315.tb_base_meter",
+            "db_yzl2_tenant_851315.tb_cpd_book",
+            "db_yzl2_tenant_851315.tb_sys_account_type",
+            "db_yzl2_tenant_851315.tb_sys_user_state_define"
+          ],
+          "joins": [
+            {
+              "scope": 0,
+              "target": "b",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "left",
+              "on": "a.client_no = b.client_no AND b.major_port = 1"
+            },
+            {
+              "scope": 0,
+              "target": "b1",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "kind": "left",
+              "on": "b.algorithm_no = b1.algorithm_no"
+            },
+            {
+              "scope": 0,
+              "target": "c",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_preferential_client",
+              "kind": "left",
+              "on": "a.client_no = c.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "d",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_free_client",
+              "kind": "left",
+              "on": "a.client_no = d.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "e",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_consumer_info",
+              "kind": "left",
+              "on": "a.consumer_no = e.consumer_no"
+            },
+            {
+              "scope": 0,
+              "target": "f",
+              "target_source": "db_yzl2_tenant_851315.tb_cpd_book",
+              "kind": "left",
+              "on": "a.book_no = f.book_no"
+            },
+            {
+              "scope": 0,
+              "target": "g",
+              "target_source": "db_yzl2_tenant_851315.tb_base_meter",
+              "kind": "left",
+              "on": "a.meter_no = g.meter_no"
+            },
+            {
+              "scope": 0,
+              "target": "f1",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_water_type",
+              "kind": "left",
+              "on": "SUBSTRING(b.algorithm_no, 1, 1) = f1.fee_item_group_no"
+            },
+            {
+              "scope": 0,
+              "target": "f2",
+              "target_source": "db_yzl2_tenant_851315.tb_sys_user_state_define",
+              "kind": "left",
+              "on": "a.user_state = f2.user_state"
+            },
+            {
+              "scope": 0,
+              "target": "f3",
+              "target_source": "db_yzl2_tenant_851315.tb_sys_account_type",
+              "kind": "left",
+              "on": "e.account_type = f3.account_type AND a.ltdno = f3.ltdno"
+            }
+          ],
+          "operations": [
+            "window"
+          ],
+          "projections": [
+            {
+              "name": "创建时间",
+              "expression": "DATE_FORMAT(a.created_date, '%Y-%m-%d')"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "a": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "b": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "b1": "db_yzl2_tenant_851315.tb_alg_fee_price",
+                "c": "db_yzl2_tenant_851315.tb_arc_preferential_client",
+                "d": "db_yzl2_tenant_851315.tb_arc_free_client",
+                "e": "db_yzl2_tenant_851315.tb_arc_consumer_info",
+                "f": "db_yzl2_tenant_851315.tb_cpd_book",
+                "g": "db_yzl2_tenant_851315.tb_base_meter",
+                "f1": "db_yzl2_tenant_851315.tb_alg_water_type",
+                "f2": "db_yzl2_tenant_851315.tb_sys_user_state_define",
+                "f3": "db_yzl2_tenant_851315.tb_sys_account_type"
+              },
+              "derived_sources": {},
+              "where": "a.open_account_date BETWEEN :st_date AND :end_date AND f.area_no = :pc AND a.book_no = :bc AND b1.fee_item_group_no = :ysxz AND f.state = :ckzt",
+              "group_by": []
+            },
+            {
+              "id": 1,
+              "physical_sources": {},
+              "derived_sources": {
+                "v_records": 0
+              },
+              "where": null,
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "序号",
+            "expression": "row_number() over (order by a.id asc)"
+          },
+          {
+            "name": "户号",
+            "expression": "a.client_no"
+          },
+          {
+            "name": "户名",
+            "expression": "a.client_name"
+          },
+          {
+            "name": "表身号",
+            "expression": "a.meter_no"
+          },
+          {
+            "name": "用水地址",
+            "expression": "a.address"
+          },
+          {
+            "name": "手机号码",
+            "expression": "e.tel_no",
+            "source_note": "`e.tel_no`（`tb_arc_consumer_info`，按 `consumer_no`）"
+          },
+          {
+            "name": "立户日期",
+            "expression": "a.open_account_date"
+          },
+          {
+            "name": "用户状态",
+            "expression": "f2.describes",
+            "source_note": "`f2.describes`（`tb_sys_user_state_define`）"
+          },
+          {
+            "name": "表册",
+            "expression": "a.book_no"
+          },
+          {
+            "name": "用水性质",
+            "expression": "f1.fee_item_group_name",
+            "source_note": "`f1.fee_item_group_name`（`tb_alg_water_type`，按水价编码首字符匹配）"
+          },
+          {
+            "name": "账户类型",
+            "expression": "f3.describes",
+            "source_note": "`f3.describes`（`tb_sys_account_type`，按 `e.account_type` + `a.ltdno`）"
+          },
+          {
+            "name": "用户水价",
+            "expression": "b1.price",
+            "source_note": "`b1.price`（`tb_alg_fee_price`）"
+          },
+          {
+            "name": "税票类型",
+            "expression": "null 税票类型"
+          },
+          {
+            "name": "优惠水价",
+            "expression": "c.algorithm_no",
+            "source_note": "`c.algorithm_no`（`tb_arc_preferential_client`）"
+          },
+          {
+            "name": "免收组成",
+            "expression": "null 免收组成"
+          },
+          {
+            "name": "上期行至",
+            "expression": "a.prevto"
+          },
+          {
+            "name": "本期行至",
+            "expression": "a.thisto"
+          },
+          {
+            "name": "创建时间",
+            "expression": "DATE_FORMAT(a.created_date,'%Y-%m-%d')"
+          }
+        ],
+        "lines": [
+          74,
+          91
+        ]
+      }
+    },
+    "15": {
+      "id": "15",
+      "title": "缴费记录单户-赤峰",
+      "source": "15.md",
+      "source_sha256": "d1e31be8c6d09b18d2ce6ad866307beb9af0c354944e3914bfcfdb60f940b0a7",
+      "status": "available",
+      "request": "查询单户/单表在指定日期区间内的缴费流水：水表预存与卡表充值两段的流水号、表身号、缴费日期、上期/本期余额与实收金额，并给出实收总计。",
+      "mentions": [
+        {
+          "kind": "统计粒度",
+          "text": "单户",
+          "start_char": 591,
+          "end_char": 593,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "单表",
+          "start_char": 594,
+          "end_char": 596,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务条件",
+          "text": "指定日期",
+          "start_char": 597,
+          "end_char": 601,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "缴费",
+          "start_char": 605,
+          "end_char": 607,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "预存",
+          "start_char": 612,
+          "end_char": 614,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "充值",
+          "start_char": 617,
+          "end_char": 619,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "表身号",
+          "start_char": 626,
+          "end_char": 629,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "缴费日期",
+          "start_char": 630,
+          "end_char": 634,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "本期余额",
+          "start_char": 638,
+          "end_char": 642,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "实收金额",
+          "start_char": 643,
+          "end_char": 647,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "实收总计",
+          "start_char": 651,
+          "end_char": 655,
+          "line": 28,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "预存",
+          "start_char": 1539,
+          "end_char": 1541,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "预存",
+          "start_char": 1599,
+          "end_char": 1601,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "本期余额",
+          "start_char": 1633,
+          "end_char": 1637,
+          "line": 65,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "结算方式",
+          "start_char": 1781,
+          "end_char": 1785,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 1836,
+          "end_char": 1838,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "片区",
+          "start_char": 1843,
+          "end_char": 1845,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "表册",
+          "start_char": 1846,
+          "end_char": 1848,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "人员角色",
+          "text": "收费员",
+          "start_char": 1852,
+          "end_char": 1855,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "总计",
+          "start_char": 1895,
+          "end_char": 1897,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "总计",
+          "start_char": 1936,
+          "end_char": 1938,
+          "line": 68,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "第一段（水表 / 预存）",
+          "text": "1. **第一段（水表 / 预存）**：以日流水 `tb_daily_chg` 为主，按 `jr_serialid + charge_way` 关联预存明细 `tb_pregathering_detail` 取上期/本期余额与实收；再关联客户档案与客户价格。",
+          "section": "2.2",
+          "start_char": 1525,
+          "end_char": 1654,
+          "line": 65
+        },
+        {
+          "order": 2,
+          "title": "第二段（卡表）",
+          "text": "2. **第二段（卡表）**：以卡表流水 `tb_card_record` 为主，按 `fee_id` 关联 `tb_fee_info` 取余额，关联客户档案、客户价格，并用 `tb_sys_dict_value` 的 `chargeWay` 字典翻译结算方式。",
+          "section": "2.2",
+          "start_char": 1655,
+          "end_char": 1786,
+          "line": 66
+        },
+        {
+          "order": 3,
+          "title": "合并与过滤",
+          "text": "3. **合并与过滤**：两段 `union all` 成 `base`，各自用 `?{}` 拼接户号、水卡号、片区、表册、渠道、收费员条件；第二段额外要求 `buy_date is not null`。",
+          "section": "2.2",
+          "start_char": 1787,
+          "end_char": 1889,
+          "line": 67
+        },
+        {
+          "order": 4,
+          "title": "总计与分页",
+          "text": "4. **总计与分页**：外层再套一层，输出 10 列，并用 `union all` 追加\"总计\"行，`db.page(sql)` 分页。",
+          "section": "2.2",
+          "start_char": 1890,
+          "end_char": 1959,
+          "line": 68
+        }
+      ],
+      "reasoning_notes": [],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 145,
+          "end_line": 227,
+          "sha256": "b16c6fc4c9f8e70d420f171dd9fa5de68774512406a056d18b7b857bcb36a19c",
+          "bound_parameters": [
+            "bc",
+            "end_date",
+            "hh",
+            "jfqd",
+            "pq",
+            "sfy",
+            "skh",
+            "st_date"
+          ],
+          "optional_conditions": [
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and t10.client_no = :hh"
+            },
+            {
+              "guard": "skh != null && skh != ''",
+              "fragment": "and t2.meter_no = :skh"
+            },
+            {
+              "guard": "pq != null && pq != ''",
+              "fragment": "and t2.ltdno = :pq"
+            },
+            {
+              "guard": "bc != null && bc != ''",
+              "fragment": "and t2.book_no = :bc"
+            },
+            {
+              "guard": "jfqd != null && jfqd != ''",
+              "fragment": "and t1.charge_way like :jfqd"
+            },
+            {
+              "guard": "sfy != null && sfy != ''",
+              "fragment": "and t1.charge_worker like :sfy"
+            },
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and t14.client_no = :hh"
+            },
+            {
+              "guard": "skh != null && skh != ''",
+              "fragment": "and t14.meter_no = :skh"
+            },
+            {
+              "guard": "pq != null && pq != ''",
+              "fragment": "and t14.ltdno = :pq"
+            },
+            {
+              "guard": "bc != null && bc != ''",
+              "fragment": "and t14.book_no = :bc"
+            },
+            {
+              "guard": "jfqd != null && jfqd != ''",
+              "fragment": "and t7.bill_charge_way like :jfqd"
+            },
+            {
+              "guard": "sfy != null && sfy != ''",
+              "fragment": "and t7.bill_charge_worker like :sfy"
+            }
+          ],
+          "tables": [
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_arc_consumer_info",
+            "db_yzl2_tenant_851315.tb_card_record",
+            "db_yzl2_tenant_851315.tb_daily_chg",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_pregathering_detail",
+            "db_yzl2_tenant_851315.tb_sys_dict_value"
+          ],
+          "joins": [
+            {
+              "scope": 0,
+              "target": "t10",
+              "target_source": "db_yzl2_tenant_851315.tb_pregathering_detail",
+              "kind": "left",
+              "on": "t10.jr_serialid = t1.jr_serialid AND t1.charge_way = t10.charge_way"
+            },
+            {
+              "scope": 0,
+              "target": "t2",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "kind": "left",
+              "on": "t10.client_no = t2.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "left",
+              "on": "t2.client_no = t3.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "t6",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "kind": "left",
+              "on": "t6.algorithm_no = t3.algorithm_no"
+            },
+            {
+              "scope": 2,
+              "target": "t14",
+              "target_source": "db_yzl2_tenant_851315.tb_fee_info",
+              "kind": "left",
+              "on": "t14.fee_id = t1.fee_id"
+            },
+            {
+              "scope": 2,
+              "target": "t2",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "kind": "left",
+              "on": "t2.client_no = t1.client_no"
+            },
+            {
+              "scope": 2,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "left",
+              "on": "t2.client_no = t3.client_no"
+            },
+            {
+              "scope": 2,
+              "target": "t4",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_consumer_info",
+              "kind": "left",
+              "on": "t4.consumer_no = t2.consumer_no"
+            },
+            {
+              "scope": 2,
+              "target": "t5",
+              "target_source": null,
+              "kind": "left",
+              "on": "t5.dict_value_actual = t14.bill_charge_way AND t5.dict_no = 'chargeWay'"
+            }
+          ],
+          "operations": [
+            "union_all",
+            "distinct",
+            "sum",
+            "round",
+            "window"
+          ],
+          "projections": [
+            {
+              "name": "序号",
+              "expression": "''"
+            },
+            {
+              "name": "水表类型",
+              "expression": "'水表'"
+            },
+            {
+              "name": "缴费类型",
+              "expression": "'预存'"
+            },
+            {
+              "name": "实收金额",
+              "expression": "0 + CAST(t1.jr_trans_money_in AS CHAR)"
+            },
+            {
+              "name": "水表类型",
+              "expression": "'卡表'"
+            },
+            {
+              "name": "实收金额",
+              "expression": "0 + CAST(t1.amount AS CHAR)"
+            },
+            {
+              "name": "KEY_NAME",
+              "expression": "'sbzt'"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_daily_chg",
+                "t10": "db_yzl2_tenant_851315.tb_pregathering_detail",
+                "t2": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "t3": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "t6": "db_yzl2_tenant_851315.tb_alg_fee_price"
+              },
+              "derived_sources": {},
+              "where": "t1.deal_type <> 5 AND t1.jr_paybill_count = 0 AND t1.created_date BETWEEN :st_date AND :end_date AND t10.client_no = :hh AND t2.meter_no = :skh AND t2.ltdno = :pq AND t2.book_no = :bc AND t1.charge_way LIKE :jfqd AND t1.charge_worker LIKE :sfy",
+              "group_by": []
+            },
+            {
+              "id": 1,
+              "physical_sources": {
+                "tb_sys_dict_value": "db_yzl2_tenant_851315.tb_sys_dict_value"
+              },
+              "derived_sources": {},
+              "where": null,
+              "group_by": [],
+              "distinct_keys": [
+                "dict_value_actual",
+                "dict_value_display",
+                "dict_no"
+              ]
+            },
+            {
+              "id": 2,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_card_record",
+                "t14": "db_yzl2_tenant_851315.tb_fee_info",
+                "t2": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "t3": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "t4": "db_yzl2_tenant_851315.tb_arc_consumer_info"
+              },
+              "derived_sources": {
+                "t5": 1
+              },
+              "where": "t1.created_date BETWEEN :st_date AND :end_date AND t14.client_no = :hh AND t14.meter_no = :skh AND t14.ltdno = :pq AND t14.book_no = :bc AND t7.bill_charge_way LIKE :jfqd AND t7.bill_charge_worker LIKE :sfy AND NOT t1.buy_date IS NULL",
+              "group_by": []
+            },
+            {
+              "id": 3,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 4,
+              "physical_sources": {},
+              "derived_sources": {
+                "base": 3
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 5,
+              "physical_sources": {},
+              "derived_sources": {
+                "base": 3
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 6,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "序号",
+            "expression": "'' 序号"
+          },
+          {
+            "name": "水表类型",
+            "source_note": "常量 `'水表'` / `'卡表'`"
+          },
+          {
+            "name": "流水号",
+            "source_note": "水表段 `t1.jr_serialid`；卡表段 `t1.trade_no`"
+          },
+          {
+            "name": "表身号",
+            "source_note": "水表段 `t2.meter_no`；卡表段 `t2.meter_no`"
+          },
+          {
+            "name": "缴费类型",
+            "expression": "'预存'",
+            "source_note": "常量 `'预存'`（两段均写死）"
+          },
+          {
+            "name": "结算方式",
+            "source_note": "水表段 `t6.algorithm_name`（水价名称）；卡表段 `t5.dict_value_display`（`chargeWay` 字典）"
+          },
+          {
+            "name": "缴费日期",
+            "source_note": "两段均 `t1.created_date`"
+          },
+          {
+            "name": "上期余额",
+            "source_note": "水表段 `t10.last_balance`；卡表段 `t14.jr_last_balance`"
+          },
+          {
+            "name": "本期余额",
+            "source_note": "水表段 `t10.curr_balance`；卡表段 `t14.jr_curr_balance`"
+          },
+          {
+            "name": "实收金额",
+            "source_note": "水表段 `0 + cast(t1.jr_trans_money_in as char)`；卡表段 `0+cast(t1.amount as char)`"
+          },
+          {
+            "name": "seq",
+            "source_note": "`base.seq`（`row_number()`），**最终 SELECT 未取**"
+          }
+        ],
+        "lines": [
+          74,
+          84
+        ]
+      }
+    },
+    "16": {
+      "id": "16",
+      "title": "缴费记录大表-赤峰",
+      "source": "16.md",
+      "source_sha256": "e6029a2ca134619ccbced8ecce8eb05a6e86e04663339f12112c6a6c320d4a2e",
+      "status": "available",
+      "request": "按日期区间列出每一笔收费/充值流水（预存、退费、卡表充值），带户号户名地址、实收金额、结算方式、第三方提现手续费、退费与开票状态、收费员，并给出合计。",
+      "mentions": [
+        {
+          "kind": "业务条件",
+          "text": "日期区间",
+          "start_char": 629,
+          "end_char": 633,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "每一笔",
+          "start_char": 635,
+          "end_char": 638,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "收费",
+          "start_char": 638,
+          "end_char": 640,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "充值",
+          "start_char": 641,
+          "end_char": 643,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "预存",
+          "start_char": 646,
+          "end_char": 648,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "退费",
+          "start_char": 649,
+          "end_char": 651,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "充值",
+          "start_char": 654,
+          "end_char": 656,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 659,
+          "end_char": 661,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 661,
+          "end_char": 663,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 663,
+          "end_char": 665,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "实收金额",
+          "start_char": 666,
+          "end_char": 670,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "结算方式",
+          "start_char": 671,
+          "end_char": 675,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "手续费",
+          "start_char": 681,
+          "end_char": 684,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "退费",
+          "start_char": 685,
+          "end_char": 687,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "开票",
+          "start_char": 688,
+          "end_char": 690,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "人员角色",
+          "text": "收费员",
+          "start_char": 693,
+          "end_char": 696,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 700,
+          "end_char": 702,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "收费",
+          "start_char": 1888,
+          "end_char": 1890,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "开票",
+          "start_char": 1979,
+          "end_char": 1981,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "开票",
+          "start_char": 2132,
+          "end_char": 2134,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "开票",
+          "start_char": 2153,
+          "end_char": 2155,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "收费",
+          "start_char": 2176,
+          "end_char": 2178,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "预存",
+          "start_char": 2223,
+          "end_char": 2225,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 2253,
+          "end_char": 2255,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "本期余额",
+          "start_char": 2259,
+          "end_char": 2263,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "人员角色",
+          "text": "收费员",
+          "start_char": 2264,
+          "end_char": 2267,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "收费",
+          "start_char": 2268,
+          "end_char": 2270,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "预存",
+          "start_char": 2274,
+          "end_char": 2276,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水性质",
+          "start_char": 2303,
+          "end_char": 2307,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "收费",
+          "start_char": 2314,
+          "end_char": 2316,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 2321,
+          "end_char": 2323,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "人员角色",
+          "text": "收费员",
+          "start_char": 2324,
+          "end_char": 2327,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "退费",
+          "start_char": 2358,
+          "end_char": 2360,
+          "line": 70,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "手续费",
+          "start_char": 2439,
+          "end_char": 2442,
+          "line": 71,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "手续费",
+          "start_char": 2471,
+          "end_char": 2474,
+          "line": 72,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "实收金额",
+          "start_char": 2531,
+          "end_char": 2535,
+          "line": 73,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "充值",
+          "start_char": 2571,
+          "end_char": 2573,
+          "line": 74,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "本期余额",
+          "start_char": 2694,
+          "end_char": 2698,
+          "line": 74,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 2864,
+          "end_char": 2866,
+          "line": 76,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 2919,
+          "end_char": 2921,
+          "line": 76,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "建两个字典 CTE",
+          "text": "1. **建两个字典 CTE**：`dict_chargeWay`（收费方式，`dict_no='chargeWay'`）、`dict_meterType`（水表类型，`dict_no='meter_type'`），把代码翻译成中文名。",
+          "section": "2.2",
+          "start_char": 1854,
+          "end_char": 1972,
+          "line": 67
+        },
+        {
+          "order": 2,
+          "title": "建开票预查 CTE `invoice_data`",
+          "text": "2. **建开票预查 CTE `invoice_data`**：分别从 `tb_daily_chg` 与 `tb_card_record` 取流水号，`exists` 关联 `tb_invoice_print_detail` + `tb_invoice_print_record`（`invoice_state=2`，开票记录时间在查询区间内），得到\"区间内已开票\"的流水号集合。",
+          "section": "2.2",
+          "start_char": 1973,
+          "end_char": 2163,
+          "line": 68
+        },
+        {
+          "order": 3,
+          "title": "第一段：非卡表收费流水",
+          "text": "3. **第一段：非卡表收费流水**。以 `tb_daily_chg` 为事实表，按 `jr_serialid` 左连预存明细 `tb_pregathering_detail`（户号、上期/本期余额、收费员、收费方式都从预存明细取），再连客户档案（**现行表 ∪ 注销表**）、用水性质、消费者信息、收费方式字典、水价、收费员、水表档案/类型。用 `CASE` 处理三种情况：\n   - 退费（`settle_way='RT'`）：`money_in = in - out`；\n   - 现金（`settle_way='XJ'`）：第三方流水为空串、手续费/提现金额为 0；\n   - 非现金：第三方流水=流水号，手续费按金额 ×0.2%，提现金额按 ×99.8%；\n   - `pregathering_type='YCTF'` 时实收金额取 `-jr_trans_money_out`。",
+          "section": "2.2",
+          "start_char": 2164,
+          "end_char": 2559,
+          "line": 69
+        },
+        {
+          "order": 4,
+          "title": "第二段：卡表充值流水",
+          "text": "4. **第二段：卡表充值流水**。以 `tb_card_record` 为事实表，按 `fee_id` 内连 `tb_fee_info`，只取 `meter_type='PC'` 且 `fee_code IS NULL` 的记录；金额直接取 `amount`，上期/本期余额取 `tb_fee_info.jr_last_balance / jr_curr_balance`。",
+          "section": "2.2",
+          "start_char": 2560,
+          "end_char": 2748,
+          "line": 74
+        },
+        {
+          "order": 5,
+          "title": "第三段：补丁分支",
+          "text": "5. **第三段：补丁分支**。结构复制第一段，但**硬编码只保留 9 条 `jr_serialid`**，且限定 `meter_type='PC'`。这是为个别卡表流水做的一次性补数（推断），不是通用业务规则。",
+          "section": "2.2",
+          "start_char": 2749,
+          "end_char": 2855,
+          "line": 75
+        },
+        {
+          "order": 6,
+          "title": "行号与合计",
+          "text": "6. **行号与合计**：外层用 MySQL 用户变量 `@row:=@row+1` 生成序号，`union all` 追加\"合计\"行，最后 `db.page(sql)` 分页。",
+          "section": "2.2",
+          "start_char": 2856,
+          "end_char": 2945,
+          "line": 76
+        }
+      ],
+      "reasoning_notes": [],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 211,
+          "end_line": 479,
+          "sha256": "9a1e5795964fb4fc922754ba9cc8ad2f4bc04666a3ea20c5558603645d8a7d24",
+          "bound_parameters": [
+            "bc",
+            "end_date",
+            "hh",
+            "hm",
+            "jfqd",
+            "pq",
+            "sbcj",
+            "sblx",
+            "sfy",
+            "skh",
+            "st_date",
+            "ysxz",
+            "zffs"
+          ],
+          "optional_conditions": [
+            {
+              "guard": "pq != null && pq != ''",
+              "fragment": "and t2.ltdno = :pq"
+            },
+            {
+              "guard": "sfy != null && sfy != ''",
+              "fragment": "and t14.charge_worker = :sfy"
+            },
+            {
+              "guard": "skh != null && skh != ''",
+              "fragment": "and t1.card_no = :skh"
+            },
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and t2.client_no = :hh"
+            },
+            {
+              "guard": "hm != null && hm != ''",
+              "fragment": "and t2.client_name = :hm"
+            },
+            {
+              "guard": "jfqd != null && jfqd != ''",
+              "fragment": "and t14.bill_charge_way = :jfqd"
+            },
+            {
+              "guard": "ysxz != null && ysxz != ''",
+              "fragment": "and t6.algorithm_no = :ysxz"
+            },
+            {
+              "guard": "bc != null && bc != ''",
+              "fragment": "and t2.book_no = :bc"
+            },
+            {
+              "guard": "zffs != null && zffs != ''",
+              "fragment": "and t5.dict_value_actual = :zffs"
+            },
+            {
+              "guard": "sbcj != null && sbcj != ''",
+              "fragment": "and t11.factory_code = :sbcj"
+            },
+            {
+              "guard": "sblx != null && sblx != ''",
+              "fragment": "and t11.meter_type = :sblx"
+            },
+            {
+              "guard": "pq != null && pq != ''",
+              "fragment": "and t2.ltdno = :pq"
+            },
+            {
+              "guard": "sfy != null && sfy != ''",
+              "fragment": "and t1.charge_worker = :sfy"
+            },
+            {
+              "guard": "skh != null && skh != ''",
+              "fragment": "and t1.card_no = :skh"
+            },
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and t2.client_no = :hh"
+            },
+            {
+              "guard": "hm != null && hm != ''",
+              "fragment": "and t2.client_name = :hm"
+            },
+            {
+              "guard": "jfqd != null && jfqd != ''",
+              "fragment": "and t14.bill_charge_way = :jfqd"
+            },
+            {
+              "guard": "ysxz != null && ysxz != ''",
+              "fragment": "and t6.algorithm_no = :ysxz"
+            },
+            {
+              "guard": "bc != null && bc != ''",
+              "fragment": "and t2.book_no = :bc"
+            },
+            {
+              "guard": "zffs != null && zffs != ''",
+              "fragment": "and t5.dict_value_actual = :zffs"
+            },
+            {
+              "guard": "sbcj != null && sbcj != ''",
+              "fragment": "and t11.factory_code = :sbcj"
+            },
+            {
+              "guard": "sblx != null && sblx != ''",
+              "fragment": "and t11.meter_type = :sblx"
+            },
+            {
+              "guard": "pq != null && pq != ''",
+              "fragment": "and t2.ltdno = :pq"
+            },
+            {
+              "guard": "sfy != null && sfy != ''",
+              "fragment": "and t14.charge_worker = :sfy"
+            },
+            {
+              "guard": "skh != null && skh != ''",
+              "fragment": "and t1.card_no = :skh"
+            },
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and t2.client_no = :hh"
+            },
+            {
+              "guard": "hm != null && hm != ''",
+              "fragment": "and t2.client_name = :hm"
+            },
+            {
+              "guard": "jfqd != null && jfqd != ''",
+              "fragment": "and t14.bill_charge_way = :jfqd"
+            },
+            {
+              "guard": "ysxz != null && ysxz != ''",
+              "fragment": "and t6.algorithm_no = :ysxz"
+            },
+            {
+              "guard": "bc != null && bc != ''",
+              "fragment": "and t2.book_no = :bc"
+            },
+            {
+              "guard": "zffs != null && zffs != ''",
+              "fragment": "and t5.dict_value_actual = :zffs"
+            },
+            {
+              "guard": "sbcj != null && sbcj != ''",
+              "fragment": "and t11.factory_code = :sbcj"
+            },
+            {
+              "guard": "sblx != null && sblx != ''",
+              "fragment": "and t11.meter_type = :sblx"
+            }
+          ],
+          "tables": [
+            "db_user_center.tb_sys_user",
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_arc_consumer_info",
+            "db_yzl2_tenant_851315.tb_base_meter",
+            "db_yzl2_tenant_851315.tb_base_meter_type",
+            "db_yzl2_tenant_851315.tb_card_record",
+            "db_yzl2_tenant_851315.tb_daily_chg",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_invoice_print_detail",
+            "db_yzl2_tenant_851315.tb_invoice_print_record",
+            "db_yzl2_tenant_851315.tb_pregathering_detail",
+            "db_yzl2_tenant_851315.tb_sys_dict_value"
+          ],
+          "joins": [
+            {
+              "scope": 2,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_invoice_print_record",
+              "kind": "inner",
+              "on": "t1.print_id = t3.id"
+            },
+            {
+              "scope": 4,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_invoice_print_record",
+              "kind": "inner",
+              "on": "t1.print_id = t3.id"
+            },
+            {
+              "scope": 10,
+              "target": "t14",
+              "target_source": "db_yzl2_tenant_851315.tb_pregathering_detail",
+              "kind": "left",
+              "on": "t14.jr_serialid = t1.jr_serialid"
+            },
+            {
+              "scope": 10,
+              "target": "t2",
+              "target_source": null,
+              "kind": "left",
+              "on": "t2.client_no = t14.client_no"
+            },
+            {
+              "scope": 10,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "left",
+              "on": "t2.client_no = t3.client_no"
+            },
+            {
+              "scope": 10,
+              "target": "t4",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_consumer_info",
+              "kind": "left",
+              "on": "t4.consumer_no = t2.consumer_no"
+            },
+            {
+              "scope": 10,
+              "target": "t5",
+              "target_source": null,
+              "kind": "left",
+              "on": "t5.dict_value_actual = t1.charge_way"
+            },
+            {
+              "scope": 10,
+              "target": "t6",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "kind": "left",
+              "on": "t6.algorithm_no = t3.algorithm_no AND t6.deleted = 0 AND (t6.end_date > NOW() OR t6.end_date IS NULL)"
+            },
+            {
+              "scope": 10,
+              "target": "t9",
+              "target_source": "db_user_center.tb_sys_user",
+              "kind": "left",
+              "on": "t9.id = t14.charge_worker"
+            },
+            {
+              "scope": 10,
+              "target": "t12",
+              "target_source": "db_yzl2_tenant_851315.tb_base_meter",
+              "kind": "left",
+              "on": "t2.meter_no = t12.meter_no"
+            },
+            {
+              "scope": 10,
+              "target": "t11",
+              "target_source": "db_yzl2_tenant_851315.tb_base_meter_type",
+              "kind": "left",
+              "on": "t11.type_no = t12.type_no AND t11.deleted = 0"
+            },
+            {
+              "scope": 10,
+              "target": "t13",
+              "target_source": null,
+              "kind": "left",
+              "on": "t11.meter_type = t13.OPT_CODE"
+            },
+            {
+              "scope": 10,
+              "target": "inv",
+              "target_source": null,
+              "kind": "left",
+              "on": "inv.serial_no = t1.jr_serialid"
+            },
+            {
+              "scope": 14,
+              "target": "t14",
+              "target_source": "db_yzl2_tenant_851315.tb_fee_info",
+              "kind": "inner",
+              "on": "t14.fee_id = t1.fee_id"
+            },
+            {
+              "scope": 14,
+              "target": "t2",
+              "target_source": null,
+              "kind": "inner",
+              "on": "t2.client_no = t1.client_no"
+            },
+            {
+              "scope": 14,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "inner",
+              "on": "t2.client_no = t3.client_no"
+            },
+            {
+              "scope": 14,
+              "target": "t4",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_consumer_info",
+              "kind": "inner",
+              "on": "t4.consumer_no = t2.consumer_no"
+            },
+            {
+              "scope": 14,
+              "target": "t5",
+              "target_source": null,
+              "kind": "left",
+              "on": "t5.dict_value_actual = t14.bill_charge_way"
+            },
+            {
+              "scope": 14,
+              "target": "t6",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "kind": "left",
+              "on": "t6.algorithm_no = t3.algorithm_no AND t6.deleted = 0 AND (t6.end_date > NOW() OR t6.end_date IS NULL)"
+            },
+            {
+              "scope": 14,
+              "target": "t9",
+              "target_source": "db_user_center.tb_sys_user",
+              "kind": "left",
+              "on": "t9.id = t1.charge_worker"
+            },
+            {
+              "scope": 14,
+              "target": "t12",
+              "target_source": "db_yzl2_tenant_851315.tb_base_meter",
+              "kind": "left",
+              "on": "t14.meter_no = t12.meter_no"
+            },
+            {
+              "scope": 14,
+              "target": "t11",
+              "target_source": "db_yzl2_tenant_851315.tb_base_meter_type",
+              "kind": "left",
+              "on": "t11.type_no = t12.type_no AND t11.deleted = 0"
+            },
+            {
+              "scope": 14,
+              "target": "t13",
+              "target_source": null,
+              "kind": "left",
+              "on": "t11.meter_type = t13.OPT_CODE"
+            },
+            {
+              "scope": 14,
+              "target": "inv",
+              "target_source": null,
+              "kind": "left",
+              "on": "inv.serial_no = t1.trade_no"
+            },
+            {
+              "scope": 19,
+              "target": "t14",
+              "target_source": "db_yzl2_tenant_851315.tb_pregathering_detail",
+              "kind": "left",
+              "on": "t14.jr_serialid = t1.jr_serialid"
+            },
+            {
+              "scope": 19,
+              "target": "t2",
+              "target_source": null,
+              "kind": "left",
+              "on": "t2.client_no = t14.client_no"
+            },
+            {
+              "scope": 19,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "left",
+              "on": "t2.client_no = t3.client_no"
+            },
+            {
+              "scope": 19,
+              "target": "t4",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_consumer_info",
+              "kind": "left",
+              "on": "t4.consumer_no = t2.consumer_no"
+            },
+            {
+              "scope": 19,
+              "target": "t5",
+              "target_source": null,
+              "kind": "left",
+              "on": "t5.dict_value_actual = t1.charge_way"
+            },
+            {
+              "scope": 19,
+              "target": "t6",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "kind": "left",
+              "on": "t6.algorithm_no = t3.algorithm_no AND t6.deleted = 0 AND (t6.end_date > NOW() OR t6.end_date IS NULL)"
+            },
+            {
+              "scope": 19,
+              "target": "t9",
+              "target_source": "db_user_center.tb_sys_user",
+              "kind": "left",
+              "on": "t9.id = t14.charge_worker"
+            },
+            {
+              "scope": 19,
+              "target": "t12",
+              "target_source": "db_yzl2_tenant_851315.tb_base_meter",
+              "kind": "left",
+              "on": "t2.meter_no = t12.meter_no"
+            },
+            {
+              "scope": 19,
+              "target": "t11",
+              "target_source": "db_yzl2_tenant_851315.tb_base_meter_type",
+              "kind": "left",
+              "on": "t11.type_no = t12.type_no AND t11.deleted = 0"
+            },
+            {
+              "scope": 19,
+              "target": "t13",
+              "target_source": null,
+              "kind": "left",
+              "on": "t11.meter_type = t13.OPT_CODE"
+            },
+            {
+              "scope": 19,
+              "target": "inv",
+              "target_source": null,
+              "kind": "left",
+              "on": "inv.serial_no = t1.jr_serialid"
+            },
+            {
+              "scope": 22,
+              "target": "init",
+              "target_source": null,
+              "kind": "cross",
+              "on": null
+            }
+          ],
+          "operations": [
+            "union_all",
+            "distinct",
+            "group_by",
+            "case",
+            "exists",
+            "sum",
+            "round"
+          ],
+          "projections": [
+            {
+              "name": "seq",
+              "expression": "@row := @row + 1"
+            },
+            {
+              "name": "seq",
+              "expression": "'合计'"
+            },
+            {
+              "name": "水表类型",
+              "expression": "'合计'"
+            },
+            {
+              "name": "流水号",
+              "expression": "''"
+            },
+            {
+              "name": "户号",
+              "expression": "''"
+            },
+            {
+              "name": "户名",
+              "expression": "''"
+            },
+            {
+              "name": "手机号",
+              "expression": "''"
+            },
+            {
+              "name": "地址",
+              "expression": "''"
+            },
+            {
+              "name": "缴费日期",
+              "expression": "''"
+            },
+            {
+              "name": "缴费类型",
+              "expression": "''"
+            },
+            {
+              "name": "表身号",
+              "expression": "''"
+            },
+            {
+              "name": "用水类别",
+              "expression": "''"
+            },
+            {
+              "name": "结算方式",
+              "expression": "''"
+            },
+            {
+              "name": "第三方流水",
+              "expression": "''"
+            },
+            {
+              "name": "退费状态",
+              "expression": "''"
+            },
+            {
+              "name": "票据状态",
+              "expression": "''"
+            },
+            {
+              "name": "收费员",
+              "expression": "''"
+            },
+            {
+              "name": "缴费类型",
+              "expression": "'预存'"
+            },
+            {
+              "name": "实收金额",
+              "expression": "CASE WHEN t14.pregathering_type = 'YCTF' THEN -t1.jr_trans_money_out ELSE t1.jr_trans_money_in END"
+            },
+            {
+              "name": "money_in",
+              "expression": "CASE WHEN t1.settle_way = 'RT' THEN t1.jr_trans_money_in - t1.jr_trans_money_out ELSE t1.jr_trans_money_in END"
+            },
+            {
+              "name": "找零金额",
+              "expression": "0"
+            },
+            {
+              "name": "第三方流水",
+              "expression": "CASE WHEN t1.settle_way <> 'XJ' THEN t1.jr_serialid ELSE '' END"
+            },
+            {
+              "name": "第三方提现手续费",
+              "expression": "CASE WHEN t1.settle_way = 'XJ' THEN 0 ELSE COALESCE(t1.jr_trans_money_in, 0) * 0.002 END"
+            },
+            {
+              "name": "第三方提现金额",
+              "expression": "CASE WHEN t1.settle_way = 'XJ' THEN 0 ELSE COALESCE(t1.jr_trans_money_in, 0) * 0.998 END"
+            },
+            {
+              "name": "退费状态",
+              "expression": "CASE WHEN t1.settle_way = 'RT' THEN '退费' ELSE '未退费' END"
+            },
+            {
+              "name": "票据状态",
+              "expression": "IF(NOT inv.serial_no IS NULL, '已开票', '未开票')"
+            },
+            {
+              "name": "money_in",
+              "expression": "CASE WHEN t1.settle_way = 'RT' THEN t1.amount - t1.give_change ELSE t1.amount END"
+            },
+            {
+              "name": "第三方流水",
+              "expression": "CASE WHEN t1.settle_way <> 'XJ' THEN t1.trade_no ELSE '' END"
+            },
+            {
+              "name": "第三方提现手续费",
+              "expression": "CASE WHEN t1.settle_way = 'XJ' THEN 0 ELSE COALESCE(t1.amount, 0) * 0.002 END"
+            },
+            {
+              "name": "第三方提现金额",
+              "expression": "CASE WHEN t1.settle_way = 'XJ' THEN 0 ELSE COALESCE(t1.amount, 0) * 0.998 END"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "tb_sys_dict_value": "db_yzl2_tenant_851315.tb_sys_dict_value"
+              },
+              "derived_sources": {},
+              "where": "dict_no = 'chargeWay'",
+              "group_by": [],
+              "distinct_keys": [
+                "dict_value_actual",
+                "dict_value_display"
+              ]
+            },
+            {
+              "id": 1,
+              "physical_sources": {
+                "tb_sys_dict_value": "db_yzl2_tenant_851315.tb_sys_dict_value"
+              },
+              "derived_sources": {},
+              "where": "dict_no = 'meter_type'",
+              "group_by": [],
+              "distinct_keys": [
+                "dict_value_actual",
+                "dict_value_display"
+              ]
+            },
+            {
+              "id": 2,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_invoice_print_detail",
+                "t3": "db_yzl2_tenant_851315.tb_invoice_print_record"
+              },
+              "derived_sources": {},
+              "where": "t1.correlation_no = t2.jr_serialid AND t3.invoice_state = 2 AND t3.created_date BETWEEN :st_date AND :end_date",
+              "group_by": []
+            },
+            {
+              "id": 3,
+              "physical_sources": {
+                "t2": "db_yzl2_tenant_851315.tb_daily_chg"
+              },
+              "derived_sources": {},
+              "where": "EXISTS(SELECT 1 FROM tb_invoice_print_detail AS t1 INNER JOIN tb_invoice_print_record AS t3 ON t1.print_id = t3.id WHERE t1.correlation_no = t2.jr_serialid AND t3.invoice_state = 2 AND t3.created_date BETWEEN :st_date AND :end_date)",
+              "group_by": [
+                "1"
+              ]
+            },
+            {
+              "id": 4,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_invoice_print_detail",
+                "t3": "db_yzl2_tenant_851315.tb_invoice_print_record"
+              },
+              "derived_sources": {},
+              "where": "t1.correlation_no = t2.trade_no AND t3.invoice_state = 2 AND t3.created_date BETWEEN :st_date AND :end_date",
+              "group_by": []
+            },
+            {
+              "id": 5,
+              "physical_sources": {
+                "t2": "db_yzl2_tenant_851315.tb_card_record"
+              },
+              "derived_sources": {},
+              "where": "EXISTS(SELECT 1 FROM tb_invoice_print_detail AS t1 INNER JOIN tb_invoice_print_record AS t3 ON t1.print_id = t3.id WHERE t1.correlation_no = t2.trade_no AND t3.invoice_state = 2 AND t3.created_date BETWEEN :st_date AND :end_date)",
+              "group_by": [
+                "1"
+              ]
+            },
+            {
+              "id": 6,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 7,
+              "physical_sources": {
+                "tb_arc_client_info": "db_yzl2_tenant_851315.tb_arc_client_info"
+              },
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 8,
+              "physical_sources": {
+                "tb_arc_client_info_cancel": "db_yzl2_tenant_851315.tb_arc_client_info_cancel"
+              },
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 9,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 10,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_daily_chg",
+                "t14": "db_yzl2_tenant_851315.tb_pregathering_detail",
+                "t3": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "t4": "db_yzl2_tenant_851315.tb_arc_consumer_info",
+                "t6": "db_yzl2_tenant_851315.tb_alg_fee_price",
+                "t9": "db_user_center.tb_sys_user",
+                "t12": "db_yzl2_tenant_851315.tb_base_meter",
+                "t11": "db_yzl2_tenant_851315.tb_base_meter_type"
+              },
+              "derived_sources": {
+                "t2": 9,
+                "t5": 0,
+                "t13": 1,
+                "inv": 6
+              },
+              "where": "t1.deal_type <> 5 AND /*   AND t1.jr_paybill_count = 0 */ t1.jr_serialid <> '62119354363904' AND t1.created_date BETWEEN :st_date AND :end_date AND NOT t14.pregathering_type IN ('ZJ', 'ZSZJ', 'ZYETF', 'ZYECR', 'YEDK') AND t9.real_name <> 'admin' AND t14.tunerecord IS NULL AND COALESCE(t14.remark, '存') NOT LIKE '%旧表透支%' AND t1.deal_type <> '3' AND t11.meter_type <> 'PC' AND t1.jr_trans_money_in <> 0 AND t2.ltdno = :pq AND t14.charge_worker = :sfy AND t1.card_no = :skh AND t2.client_no = :hh AND t2.client_name = :hm AND t14.bill_charge_way = :jfqd AND t6.algorithm_no = :ysxz AND t2.book_no = :bc AND t5.dict_value_actual = :zffs AND t11.factory_code = :sbcj AND t11.meter_type = :sblx",
+              "group_by": []
+            },
+            {
+              "id": 11,
+              "physical_sources": {
+                "tb_arc_client_info": "db_yzl2_tenant_851315.tb_arc_client_info"
+              },
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 12,
+              "physical_sources": {
+                "tb_arc_client_info_cancel": "db_yzl2_tenant_851315.tb_arc_client_info_cancel"
+              },
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 13,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 14,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_card_record",
+                "t14": "db_yzl2_tenant_851315.tb_fee_info",
+                "t3": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "t4": "db_yzl2_tenant_851315.tb_arc_consumer_info",
+                "t6": "db_yzl2_tenant_851315.tb_alg_fee_price",
+                "t9": "db_user_center.tb_sys_user",
+                "t12": "db_yzl2_tenant_851315.tb_base_meter",
+                "t11": "db_yzl2_tenant_851315.tb_base_meter_type"
+              },
+              "derived_sources": {
+                "t2": 13,
+                "t5": 0,
+                "t13": 1,
+                "inv": 6
+              },
+              "where": "t1.buy_date BETWEEN :st_date AND :end_date AND t14.fee_code IS NULL AND t9.real_name <> 'admin' AND t11.meter_type = 'PC' AND t2.ltdno = :pq AND t1.charge_worker = :sfy AND t1.card_no = :skh AND t2.client_no = :hh AND t2.client_name = :hm AND t14.bill_charge_way = :jfqd AND t6.algorithm_no = :ysxz AND t2.book_no = :bc AND t5.dict_value_actual = :zffs AND t11.factory_code = :sbcj AND t11.meter_type = :sblx",
+              "group_by": []
+            },
+            {
+              "id": 15,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 16,
+              "physical_sources": {
+                "tb_arc_client_info": "db_yzl2_tenant_851315.tb_arc_client_info"
+              },
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 17,
+              "physical_sources": {
+                "tb_arc_client_info_cancel": "db_yzl2_tenant_851315.tb_arc_client_info_cancel"
+              },
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 18,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 19,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_daily_chg",
+                "t14": "db_yzl2_tenant_851315.tb_pregathering_detail",
+                "t3": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "t4": "db_yzl2_tenant_851315.tb_arc_consumer_info",
+                "t6": "db_yzl2_tenant_851315.tb_alg_fee_price",
+                "t9": "db_user_center.tb_sys_user",
+                "t12": "db_yzl2_tenant_851315.tb_base_meter",
+                "t11": "db_yzl2_tenant_851315.tb_base_meter_type"
+              },
+              "derived_sources": {
+                "t2": 18,
+                "t5": 0,
+                "t13": 1,
+                "inv": 6
+              },
+              "where": "t1.deal_type <> 5 AND /*   AND t1.jr_paybill_count = 0 */ t1.jr_serialid <> '62119354363904' AND t1.created_date BETWEEN :st_date AND :end_date AND NOT t14.pregathering_type IN ('ZJ', 'ZSZJ', 'ZYETF', 'ZYECR', 'YEDK') AND t9.real_name <> 'admin' AND t14.tunerecord IS NULL AND COALESCE(t14.remark, '存') NOT LIKE '%旧表透支%' AND t1.deal_type <> '3' AND t11.meter_type = 'PC' AND t1.jr_trans_money_in <> 0 AND /* and t2.client_no in ('001006896','001041120','001051172','002002109','001030669','001026120','002000064','001078056','001079668') */ t1.jr_serialid IN ('63800491263232_001006896', '63812287743232_001041120', '63833909642496_001051172', '63864439194880_002002109', '63864703173888_001030669', '\\t63905923482880_001026120', '63925077558528_002000064', '63933567354112_001078056', '63956697629953_001079668') AND t2.ltdno = :pq AND t14.charge_worker = :sfy AND t1.card_no = :skh AND t2.client_no = :hh AND t2.client_name = :hm AND t14.bill_charge_way = :jfqd AND t6.algorithm_no = :ysxz AND t2.book_no = :bc AND t5.dict_value_actual = :zffs AND t11.factory_code = :sbcj AND t11.meter_type = :sblx",
+              "group_by": []
+            },
+            {
+              "id": 20,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 21,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 22,
+              "physical_sources": {},
+              "derived_sources": {
+                "base": 20,
+                "init": 21
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 23,
+              "physical_sources": {},
+              "derived_sources": {
+                "base": 20
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 24,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "seq",
+            "expression": "@row:=@row+1"
+          },
+          {
+            "name": "水表类型",
+            "expression": "t13.OPT_NAME",
+            "source_note": "`t13.OPT_NAME`（`tb_sys_dict_value` 的 `meter_type` 字典）"
+          },
+          {
+            "name": "流水号",
+            "source_note": "分支 1/3 `t1.jr_serialid`；分支 2 `t1.trade_no`"
+          },
+          {
+            "name": "户号",
+            "expression": "t2.client_no",
+            "source_note": "`t2.client_no`（`tb_arc_client_info` ∪ `tb_arc_client_info_cancel`）"
+          },
+          {
+            "name": "户名",
+            "expression": "t2.client_name"
+          },
+          {
+            "name": "手机号",
+            "expression": "t4.mobile_phone",
+            "source_note": "`t4.mobile_phone`（`tb_arc_consumer_info`）"
+          },
+          {
+            "name": "地址",
+            "expression": "t2.address_full"
+          },
+          {
+            "name": "缴费日期",
+            "source_note": "分支 1/3 `t1.created_date`；分支 2 `t1.buy_date`"
+          },
+          {
+            "name": "缴费类型",
+            "expression": "'预存'",
+            "source_note": "常量 `'预存'`"
+          },
+          {
+            "name": "实收金额",
+            "source_note": "分支 1/3 `CASE WHEN t14.pregathering_type='YCTF' THEN -t1.jr_trans_money_out ELSE t1.jr_trans_money_in END`；分支 2 `t1.amount`"
+          },
+          {
+            "name": "money_in",
+            "source_note": "分支 1/3 `CASE WHEN t1.settle_way='RT' THEN in-out ELSE in END`；分支 2 `CASE WHEN 'RT' THEN amount-give_change ELSE amount END`"
+          },
+          {
+            "name": "找零金额",
+            "expression": "0",
+            "source_note": "常量 `0`"
+          },
+          {
+            "name": "表身号",
+            "source_note": "分支 1/3 `t2.meter_no`；分支 2 `t14.meter_no`"
+          },
+          {
+            "name": "用水类别",
+            "expression": "t6.algorithm_name",
+            "source_note": "`t6.algorithm_name`（`tb_alg_fee_price`）"
+          },
+          {
+            "name": "上期余额",
+            "source_note": "分支 1/3 `t14.last_balance`；分支 2 `t14.jr_last_balance`"
+          },
+          {
+            "name": "本期余额",
+            "source_note": "分支 1/3 `t14.curr_balance`；分支 2 `t14.jr_curr_balance`"
+          },
+          {
+            "name": "结算方式",
+            "expression": "t5.dict_value_display",
+            "source_note": "`t5.dict_value_display`（`dict_chargeWay`，由 `t1.charge_way` / `t14.bill_charge_way` 翻译）"
+          },
+          {
+            "name": "第三方流水",
+            "expression": "CASE WHEN settle_way <> 'XJ' THEN 流水号 ELSE '' END"
+          },
+          {
+            "name": "第三方提现手续费",
+            "source_note": "非现金 `IFNULL(金额,0)*0.002`；现金 0"
+          },
+          {
+            "name": "第三方提现金额",
+            "source_note": "非现金 `IFNULL(金额,0)*0.998`；现金 0"
+          },
+          {
+            "name": "退费状态",
+            "expression": "CASE WHEN settle_way='RT' THEN '退费' ELSE '未退费' END"
+          },
+          {
+            "name": "票据状态",
+            "expression": "IF(inv.serial_no IS NOT NULL,'已开票','未开票')"
+          },
+          {
+            "name": "收费员",
+            "expression": "t9.real_name",
+            "source_note": "`t9.real_name`（分支 1/3 取 `t14.charge_worker`，分支 2 取 `t1.charge_worker`）"
+          },
+          {
+            "name": "支付金额",
+            "source_note": "报表中心声明了该字段，SQL 输出中无对应列"
+          }
+        ],
+        "lines": [
+          82,
+          105
+        ]
+      }
+    },
+    "17": {
+      "id": "17",
+      "title": "补卡报表",
+      "source": "17.md",
+      "source_sha256": "8a32e9a3b3f05ef2a655a8674e8f76e68fad7d1d606b1ab4da8c2b29941442a3",
+      "status": "available",
+      "request": "按日期区间列出每一次补卡业务：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+      "mentions": [
+        {
+          "kind": "业务条件",
+          "text": "日期区间",
+          "start_char": 599,
+          "end_char": 603,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "统计粒度",
+          "text": "每一次",
+          "start_char": 605,
+          "end_char": 608,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "补卡",
+          "start_char": 608,
+          "end_char": 610,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 613,
+          "end_char": 615,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 616,
+          "end_char": 618,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 619,
+          "end_char": 621,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "旧卡号",
+          "start_char": 622,
+          "end_char": 625,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水类别",
+          "start_char": 626,
+          "end_char": 630,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务指标",
+          "text": "手续费",
+          "start_char": 631,
+          "end_char": 634,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "补卡时间",
+          "start_char": 635,
+          "end_char": 639,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "人员角色",
+          "text": "操作员",
+          "start_char": 640,
+          "end_char": 643,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务字段",
+          "text": "备注",
+          "start_char": 644,
+          "end_char": 646,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 650,
+          "end_char": 652,
+          "line": 29,
+          "section": "1.1"
+        },
+        {
+          "kind": "业务动作",
+          "text": "补卡",
+          "start_char": 1548,
+          "end_char": 1550,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "补卡",
+          "start_char": 1603,
+          "end_char": 1605,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务条件",
+          "text": "限定区间",
+          "start_char": 1624,
+          "end_char": 1628,
+          "line": 66,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1639,
+          "end_char": 1641,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 1674,
+          "end_char": 1676,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 1677,
+          "end_char": 1679,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 1680,
+          "end_char": 1682,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1686,
+          "end_char": 1688,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "水价",
+          "start_char": 1711,
+          "end_char": 1713,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水类别",
+          "start_char": 1735,
+          "end_char": 1739,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "人员角色",
+          "text": "操作员",
+          "start_char": 1789,
+          "end_char": 1792,
+          "line": 67,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "手续费",
+          "start_char": 1802,
+          "end_char": 1805,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务条件",
+          "text": "排除",
+          "start_char": 1808,
+          "end_char": 1810,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务指标",
+          "text": "手续费",
+          "start_char": 1813,
+          "end_char": 1816,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "常量",
+          "start_char": 1819,
+          "end_char": 1821,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "旧卡号",
+          "start_char": 1827,
+          "end_char": 1830,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务条件",
+          "text": "排除",
+          "start_char": 1845,
+          "end_char": 1847,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水类别",
+          "start_char": 1847,
+          "end_char": 1851,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务条件",
+          "text": "低保水费",
+          "start_char": 1853,
+          "end_char": 1857,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "去重",
+          "start_char": 1877,
+          "end_char": 1879,
+          "line": 68,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 1891,
+          "end_char": 1893,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "地址",
+          "start_char": 1909,
+          "end_char": 1911,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户号",
+          "start_char": 1912,
+          "end_char": 1914,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "户名",
+          "start_char": 1915,
+          "end_char": 1917,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "人员角色",
+          "text": "操作员",
+          "start_char": 1921,
+          "end_char": 1924,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务字段",
+          "text": "用水性质",
+          "start_char": 1925,
+          "end_char": 1929,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "合计",
+          "start_char": 1948,
+          "end_char": 1950,
+          "line": 69,
+          "section": "2.2"
+        },
+        {
+          "kind": "业务动作",
+          "text": "补卡",
+          "start_char": 1981,
+          "end_char": 1983,
+          "line": 71,
+          "section": "2.2"
+        },
+        {
+          "kind": "计算动作",
+          "text": "常量",
+          "start_char": 2015,
+          "end_char": 2017,
+          "line": 71,
+          "section": "2.2"
+        }
+      ],
+      "rejected_mentions": 0,
+      "reasoning_steps": [
+        {
+          "order": 1,
+          "title": "取补卡流水",
+          "text": "1. **取补卡流水**：以 `tb_card_record` 为事实表，`busi_type = 3`（按业务命名推断为补卡），按 `created_date` 限定区间。",
+          "section": "2.2",
+          "start_char": 1542,
+          "end_char": 1629,
+          "line": 66
+        },
+        {
+          "order": 2,
+          "title": "补客户与水价信息",
+          "text": "2. **补客户与水价信息**：内连客户档案 `tb_arc_client_info`（户号、户名、地址）、客户水价 `tb_arc_client_price`、水价算法 `tb_alg_fee_price`（用水类别），内连 `db_user_center.tb_sys_user`（按 `created_by` 取操作员）。",
+          "section": "2.2",
+          "start_char": 1630,
+          "end_char": 1794,
+          "line": 67
+        },
+        {
+          "order": 3,
+          "title": "固定手续费与业务排除",
+          "text": "3. **固定手续费与业务排除**：手续费直接写常量 `30`；旧卡号取 `t1.card_no`；排除用水类别为「低保水费」的客户；对整行 `distinct` 去重。",
+          "section": "2.2",
+          "start_char": 1795,
+          "end_char": 1880,
+          "line": 68
+        },
+        {
+          "order": 4,
+          "title": "可选条件与合计",
+          "text": "4. **可选条件与合计**：6 个 `?{}` 条件（地址、户号、户名、卡号、操作员、用水性质），最后 `union all` 一行合计，交 `db.page(sql)` 分页。",
+          "section": "2.2",
+          "start_char": 1881,
+          "end_char": 1971,
+          "line": 69
+        }
+      ],
+      "reasoning_notes": [
+        {
+          "text": "> 代码里没有\"补卡\"字典或类型名称，`busi_type = 3` 是唯一判据；该常量含义需业务确认。",
+          "section": "2.2",
+          "start_char": 1973,
+          "end_char": 2025,
+          "line": 71
+        }
+      ],
+      "sql_blocks": [
+        {
+          "role": "result",
+          "start_line": 145,
+          "end_line": 193,
+          "sha256": "73aade54e21120497c1c78e2c60655245f2786327354569607fa0fe97448e825",
+          "bound_parameters": [
+            "address",
+            "czy",
+            "end_date",
+            "hh",
+            "hm",
+            "kh",
+            "st_date",
+            "yslx"
+          ],
+          "optional_conditions": [
+            {
+              "guard": "address != null && address != ''",
+              "fragment": "and t2.address = :address"
+            },
+            {
+              "guard": "hh != null && hh != ''",
+              "fragment": "and t2.client_no = :hh"
+            },
+            {
+              "guard": "hm != null && hm != ''",
+              "fragment": "and t1.client_name = :hm"
+            },
+            {
+              "guard": "kh != null && kh != ''",
+              "fragment": "and t2.card_no = :kh"
+            },
+            {
+              "guard": "czy != null && czy != ''",
+              "fragment": "and t1.created_by = :czy"
+            },
+            {
+              "guard": "yslx != null && yslx != ''",
+              "fragment": "and t2.water_model = :yslx"
+            }
+          ],
+          "tables": [
+            "db_user_center.tb_sys_user",
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_card_record"
+          ],
+          "joins": [
+            {
+              "scope": 0,
+              "target": "t2",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_info",
+              "kind": "inner",
+              "on": "t1.client_no = t2.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "t4",
+              "target_source": "db_yzl2_tenant_851315.tb_arc_client_price",
+              "kind": "inner",
+              "on": "t4.client_no = t2.client_no"
+            },
+            {
+              "scope": 0,
+              "target": "t3",
+              "target_source": "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "kind": "inner",
+              "on": "t3.algorithm_no = t4.algorithm_no"
+            },
+            {
+              "scope": 0,
+              "target": "t9",
+              "target_source": "db_user_center.tb_sys_user",
+              "kind": "inner",
+              "on": "t9.id = t1.created_by"
+            }
+          ],
+          "operations": [
+            "union_all",
+            "distinct",
+            "sum",
+            "count"
+          ],
+          "projections": [
+            {
+              "name": "户号",
+              "expression": "'合计'"
+            },
+            {
+              "name": "户名",
+              "expression": "''"
+            },
+            {
+              "name": "地址",
+              "expression": "''"
+            },
+            {
+              "name": "旧卡号",
+              "expression": "''"
+            },
+            {
+              "name": "用水类别",
+              "expression": "''"
+            },
+            {
+              "name": "补卡时间",
+              "expression": "''"
+            },
+            {
+              "name": "补卡备注",
+              "expression": "''"
+            },
+            {
+              "name": "手续费",
+              "expression": "30"
+            }
+          ],
+          "scopes": [
+            {
+              "id": 0,
+              "physical_sources": {
+                "t1": "db_yzl2_tenant_851315.tb_card_record",
+                "t2": "db_yzl2_tenant_851315.tb_arc_client_info",
+                "t4": "db_yzl2_tenant_851315.tb_arc_client_price",
+                "t3": "db_yzl2_tenant_851315.tb_alg_fee_price",
+                "t9": "db_user_center.tb_sys_user"
+              },
+              "derived_sources": {},
+              "where": "t1.busi_type = 3 AND t1.created_date BETWEEN :st_date AND :end_date AND t3.algorithm_name <> '低保水费' AND t2.address = :address AND t2.client_no = :hh AND t1.client_name = :hm AND t2.card_no = :kh AND t1.created_by = :czy AND t2.water_model = :yslx",
+              "group_by": [],
+              "distinct_keys": [
+                "t2.client_no",
+                "t2.client_name",
+                "t2.address",
+                "t1.card_no",
+                "t3.algorithm_name",
+                "t1.created_date",
+                "t9.real_name",
+                "t1.remark"
+              ]
+            },
+            {
+              "id": 1,
+              "physical_sources": {},
+              "derived_sources": {
+                "base": 0
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 2,
+              "physical_sources": {},
+              "derived_sources": {
+                "base": 0
+              },
+              "where": null,
+              "group_by": []
+            },
+            {
+              "id": 3,
+              "physical_sources": {},
+              "derived_sources": {},
+              "where": null,
+              "group_by": []
+            }
+          ]
+        }
+      ],
+      "mention_method": "lexicon_langextract_alignment",
+      "output_dictionary": {
+        "fields": [
+          {
+            "name": "补卡备注",
+            "expression": "t1.remark"
+          },
+          {
+            "name": "操作员",
+            "expression": "t9.real_name",
+            "source_note": "`t9.real_name`（`tb_sys_user.id = t1.created_by`）"
+          },
+          {
+            "name": "补卡时间",
+            "expression": "t1.created_date"
+          },
+          {
+            "name": "手续费",
+            "expression": "30",
+            "source_note": "常量 `30`"
+          },
+          {
+            "name": "用水类别",
+            "expression": "t3.algorithm_name",
+            "source_note": "`t3.algorithm_name`（`tb_alg_fee_price`，经 `tb_arc_client_price.algorithm_no` 关联）"
+          },
+          {
+            "name": "旧卡号",
+            "expression": "t1.card_no"
+          },
+          {
+            "name": "地址",
+            "expression": "t2.address",
+            "source_note": "`t2.address`（`tb_arc_client_info`）"
+          },
+          {
+            "name": "户名",
+            "expression": "t2.client_name"
+          },
+          {
+            "name": "户号",
+            "expression": "t2.client_no"
+          }
+        ],
+        "lines": [
+          77,
+          85
+        ]
+      }
+    },
+    "19": {
+      "id": "19",
+      "title": "CF赤峰普票（空壳报表说明）",
+      "source": "19.md",
+      "source_sha256": "63213cf7aacf524a107b1bfc7d4bccdb027d1134167a8ef62ba6aeb57988018a",
+      "status": "needs_source",
+      "request": "",
+      "mentions": [],
+      "mention_method": "none",
+      "rejected_mentions": 0,
+      "reasoning_steps": [],
+      "reasoning_notes": [],
+      "sql_blocks": [],
+      "reason": "来源注明 dataSets 数量为 0，且未提供查数 SQL。"
+    }
+  }
+}

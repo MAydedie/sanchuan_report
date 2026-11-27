@@ -1,0 +1,97 @@
+{
+  "generationMode": "reviewed_report",
+  "caseId": "17",
+  "generationVersion": "reviewed-report-1.1",
+  "sourceHash": "8a32e9a3b3f05ef2a655a8674e8f76e68fad7d1d606b1ab4da8c2b29941442a3",
+  "model": "deepseek-flash",
+  "unavailableParameters": [
+    {
+      "name": "hm",
+      "field": "db_yzl2_tenant_851315.tb_card_record.client_name"
+    },
+    {
+      "name": "kh",
+      "field": "db_yzl2_tenant_851315.tb_arc_client_info.card_no"
+    }
+  ],
+  "openItems": [
+    "图谱侧需在本请求规定的两个库中返回匹配端点及其证据，尚无已匹配节点 ID。",
+    "30 元、类型码 3 和低保排除有本报表 SQL 依据。公司的通用政策及有效期仍待业务确认。",
+    "一个户号可能连接多个水价条目，业务事件唯一性仍需核定。旧卡号展示列与卡号筛选列、户名展示列与户名筛选列分别保留。"
+  ],
+  "status": "ready",
+  "sql": "WITH report_detail AS (\nSELECT DISTINCT t2.client_no AS `户号`,\n       t2.client_name AS `户名`,\n       t2.address AS `地址`,\n       t1.card_no AS `旧卡号`,\n       t3.algorithm_name AS `用水类别`,\n       30 AS `手续费`,\n       t1.created_date AS `补卡时间`,\n       t9.real_name AS `操作员`,\n       t1.remark AS `补卡备注`\nFROM `db_yzl2_tenant_851315`.`tb_card_record` AS `t1`\nINNER JOIN `db_yzl2_tenant_851315`.`tb_arc_client_info` AS `t2` ON t1.client_no = t2.client_no\nINNER JOIN `db_yzl2_tenant_851315`.`tb_arc_client_price` AS `t4` ON t4.client_no = t2.client_no\nINNER JOIN `db_yzl2_tenant_851315`.`tb_alg_fee_price` AS `t3` ON t3.algorithm_no = t4.algorithm_no\nINNER JOIN `db_user_center`.`tb_sys_user` AS `t9` ON t9.id = t1.created_by\nWHERE `t1`.`busi_type` = 3\n  AND `t1`.`created_date` BETWEEN :st_date AND :end_date\n  AND `t3`.`algorithm_name` <> '低保水费'\n  AND ((NULLIF(CAST(:address AS CHAR), '') IS NULL OR t2.address = :address) AND (NULLIF(CAST(:hh AS CHAR), '') IS NULL OR t2.client_no = :hh) AND (NULLIF(CAST(:czy AS CHAR), '') IS NULL OR t1.created_by = :czy) AND (NULLIF(CAST(:yslx AS CHAR), '') IS NULL OR t2.water_model = :yslx))\n)\nSELECT d.`户号` AS `户号`, d.`户名` AS `户名`, d.`地址` AS `地址`, d.`旧卡号` AS `旧卡号`, d.`用水类别` AS `用水类别`, d.`手续费` AS `手续费`, d.`补卡时间` AS `补卡时间`, d.`操作员` AS `操作员`, d.`补卡备注` AS `补卡备注`\nFROM report_detail AS d\nUNION ALL\nSELECT '合计' AS `户号`, '' AS `户名`, '' AS `地址`, '' AS `旧卡号`, '' AS `用水类别`, SUM(d.`手续费`) AS `手续费`, '' AS `补卡时间`, COUNT(*) AS `操作员`, '' AS `补卡备注`\nFROM report_detail AS d",
+  "dialect": "mysql",
+  "questions": [],
+  "message": "历史报表 SQL 已通过来源与结构校验。",
+  "attempts": 1,
+  "parameters": [
+    {
+      "name": "end_date",
+      "required": true,
+      "type": "datetime",
+      "description": "必填日期边界"
+    },
+    {
+      "name": "st_date",
+      "required": true,
+      "type": "datetime",
+      "description": "必填日期边界"
+    },
+    {
+      "name": "address",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_arc_client_info.address"
+    },
+    {
+      "name": "hh",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_arc_client_info.client_no"
+    },
+    {
+      "name": "czy",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_card_record.created_by"
+    },
+    {
+      "name": "yslx",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_arc_client_info.water_model"
+    }
+  ],
+  "checks": {
+    "singleReadOnlySelect": true,
+    "catalogFields": true,
+    "exactReviewedJoins": true,
+    "scopedDistinctKeys": true,
+    "outputExpressions": true,
+    "fixedAndOptionalPredicates": true,
+    "outputColumns": [
+      "户号",
+      "户名",
+      "地址",
+      "旧卡号",
+      "用水类别",
+      "手续费",
+      "补卡时间",
+      "操作员",
+      "补卡备注"
+    ]
+  },
+  "id": "16d7f00d-4c61-4e12-a0df-2f1557193ff6",
+  "createdAt": "2026-11-25T10:17:57.096Z",
+  "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+  "session": "06daa36a-a33f-4b3c-b8f3-05cc756d397b",
+  "question": "按日期区间列出每一次补卡业务：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+  "versions": {
+    "catalog": "sql-catalog-1.3.0",
+    "prompt": "sql-grounding-1.3.11",
+    "node": "v22.20.0"
+  },
+  "executed": false,
+  "requestId": "e63cc355-042f-42ed-b25b-2ef553d55f1b"
+}

@@ -1,0 +1,150 @@
+{
+  "10": {
+    "R1": {
+      "credit": 0.5,
+      "evidence": "客户到账户的 customer_no 有，未确认内连"
+    },
+    "R2": {
+      "credit": 0.5,
+      "evidence": "book_no 正确，未确认内连"
+    },
+    "R3": {
+      "credit": 0,
+      "evidence": "连接代收片区非对应片区"
+    },
+    "R4": {
+      "credit": 0,
+      "evidence": "水厂错用收费单位，缺组织边"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "当前逐户，无 NOW"
+    },
+    "C2": {
+      "credit": 0.5,
+      "evidence": "户号可选但水厂误绑"
+    },
+    "C3": {
+      "credit": 1,
+      "evidence": "账户直接取balance"
+    },
+    "C4": {
+      "credit": 0.5,
+      "evidence": "明确 balance-frozen_balance，但NULL口径待核"
+    },
+    "C5": {
+      "credit": 0.5,
+      "evidence": "提出同批两项合计，合计基数去重未定"
+    },
+    "extras": {},
+    "prediction_sha256": "62d8a79b553a2e3d2442b4e3bb72bf6ca7fe2593fe3d22541f0662a1345e087a"
+  },
+  "12": {
+    "R1": {
+      "credit": 0,
+      "evidence": "无客户档案"
+    },
+    "R2": {
+      "credit": 0,
+      "evidence": "无客户价格"
+    },
+    "R3": {
+      "credit": 0,
+      "evidence": "无客户价格到有效算法边"
+    },
+    "R4": {
+      "credit": 0.5,
+      "evidence": "remove_id=id，左连接未确认"
+    },
+    "R5": {
+      "credit": 0.5,
+      "evidence": "project给出construction_worker_id，缺人员库姓名连线"
+    },
+    "R6": {
+      "credit": 0.5,
+      "evidence": "project给出request_worker，无对应人员库连线"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "time_window取approve_date但open又并列换表日"
+    },
+    "C2": {
+      "credit": 0.5,
+      "evidence": "要求meter_change_date非空，但额外状态完成限制"
+    },
+    "C3": {
+      "credit": 0.5,
+      "evidence": "newto与拆表oldto正确，原表读数未输出"
+    },
+    "C4": {
+      "credit": 0,
+      "evidence": "正负方向未定"
+    },
+    "C5": {
+      "credit": 0,
+      "evidence": "正负方向未定"
+    },
+    "C6": {
+      "credit": 1,
+      "evidence": "逐工单明细，无总计"
+    },
+    "extras": {
+      "relations": [
+        "错连客户号与临时价格表的算法号，两者为不同角色。"
+      ]
+    },
+    "prediction_sha256": "08cc286c31141527f22aaae7204c9a88145a0b2fb360d9769e3acfa3203b94ef"
+  },
+  "18": {
+    "R1": {
+      "credit": 0,
+      "evidence": "误用历史费用与阶梯明细"
+    },
+    "R2": {
+      "credit": 0,
+      "evidence": "无用水信息"
+    },
+    "R3": {
+      "credit": 0,
+      "evidence": "未关联阶梯定义"
+    },
+    "R4": {
+      "credit": 0.5,
+      "evidence": "通过用水明细关联客户，client_no有但实体及ltdno、方式未落实"
+    },
+    "C1": {
+      "credit": 0,
+      "evidence": "按计费周期起止，非fee_date过滤"
+    },
+    "C2": {
+      "credit": 1,
+      "evidence": "client_no绑定客户参数"
+    },
+    "C3": {
+      "credit": 0.5,
+      "evidence": "费用ID逐单，缺完整分组"
+    },
+    "C4": {
+      "credit": 0,
+      "evidence": "缺空档按一阶"
+    },
+    "C5": {
+      "credit": 0.5,
+      "evidence": "识别分档水量，但候选列与条件求和及NULL未落实"
+    },
+    "C6": {
+      "credit": 0,
+      "evidence": "缺各档金额步骤"
+    },
+    "C7": {
+      "credit": 0.5,
+      "evidence": "按费用ID做小计，未落实三档item1_money"
+    },
+    "C8": {
+      "credit": 0.5,
+      "evidence": "仅累加小计，未对每档量与费分别累计"
+    },
+    "extras": {},
+    "prediction_sha256": "231aca61c2c60bce7e6594aa68ce0ac01fb057bbee4d65e91e14f2783372ec47"
+  }
+}

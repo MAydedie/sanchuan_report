@@ -1,0 +1,17 @@
+{
+  "direct_select_rows": 1,
+  "textual_total_rows": 1,
+  "non_total_rows": 0,
+  "distinct_raw_rows": 1,
+  "column_names_if_nonempty": [
+    "分公司",
+    "收费员",
+    "用水性质",
+    "水量",
+    "实收金额",
+    "水费",
+    "污水费",
+    "水资源费"
+  ],
+  "row_multiset_sha256": "511825058845437487359520db9ff674b59d3ca117cf7ee99d6db463550f6e55"
+}

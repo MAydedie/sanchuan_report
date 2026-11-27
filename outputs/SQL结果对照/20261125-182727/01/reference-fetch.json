@@ -1,0 +1,25 @@
+{
+  "direct_select_rows": 1,
+  "textual_total_rows": 1,
+  "non_total_rows": 0,
+  "distinct_raw_rows": 1,
+  "column_names_if_nonempty": [
+    "序号",
+    "账期",
+    "分公司名称",
+    "所属片区",
+    "所属小区",
+    "户号",
+    "表计编号",
+    "本期表数",
+    "耗用金额",
+    "本期预存",
+    "本期金额",
+    "耗用量",
+    "本期累计量",
+    "多人口签约",
+    "本期阶梯",
+    "可用余额"
+  ],
+  "row_multiset_sha256": "7d17cf71392f6402b07564b97247e23fa38dca18196845ec50ec3417d4ef57a1"
+}

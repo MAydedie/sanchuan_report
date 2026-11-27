@@ -1,0 +1,357 @@
+{
+  "11": {
+    "source_sha256": "0cc1c3ea58502c8b40e4d9b8f79fd6fa1bea5d3377f1f71ac0c00df5b269a8f3",
+    "blocks": [
+      [
+        151,
+        202,
+        "result"
+      ]
+    ],
+    "anchors": [
+      "inner tb_fee_info.bill_charge_worker db_user_center.tb_sys_user.id",
+      "inner_prefix1 tb_arc_client_price.algorithm_no tb_alg_water_type.fee_item_group_no",
+      "inner tb_cpd_book.area_no tb_cpd_area.area_no"
+    ],
+    "step_checks": [
+      [
+        "time_window",
+        "created_date",
+        "fee_date未执行"
+      ],
+      [
+        "group_sum",
+        "area_no",
+        "人员id",
+        "fee_item_group_no",
+        "合计"
+      ]
+    ]
+  },
+  "14": {
+    "source_sha256": "1156b5131be81f4cf184c0016c84a18a0aad74e90e415ec23c1198d07e0dca9c",
+    "blocks": [
+      [
+        137,
+        174,
+        "result"
+      ]
+    ],
+    "anchors": [
+      "left tb_arc_client_info.client_no tb_arc_client_price.client_no",
+      "left_prefix1 tb_arc_client_price.algorithm_no tb_alg_water_type.fee_item_group_no",
+      "left tb_arc_client_info.user_state tb_sys_user_state_define.user_state"
+    ],
+    "step_checks": [
+      [
+        "time_window",
+        "open_account_date"
+      ],
+      [
+        "project",
+        "price",
+        "性质分组",
+        "税票类型",
+        "NULL"
+      ]
+    ]
+  },
+  "15": {
+    "source_sha256": "d1e31be8c6d09b18d2ce6ad866307beb9af0c354944e3914bfcfdb60f940b0a7",
+    "blocks": [
+      [
+        145,
+        227,
+        "result"
+      ]
+    ],
+    "anchors": [
+      "left tb_daily_chg.jr_serialid+charge_way tb_pregathering_detail.jr_serialid+charge_way",
+      "left tb_card_record.fee_id tb_fee_info.fee_id"
+    ],
+    "step_checks": [
+      [
+        "union_all",
+        "jr_trans_money_in",
+        "amount",
+        "created_date",
+        "buy_date非空"
+      ],
+      [
+        "total",
+        "ROUND(SUM(实收金额),2)"
+      ]
+    ]
+  },
+  "16": {
+    "source_sha256": "e6029a2ca134619ccbced8ecce8eb05a6e86e04663339f12112c6a6c320d4a2e",
+    "blocks": [
+      [
+        211,
+        479,
+        "result"
+      ]
+    ],
+    "anchors": [
+      "left tb_daily_chg.jr_serialid tb_pregathering_detail.jr_serialid",
+      "inner tb_card_record.fee_id tb_fee_info.fee_id",
+      "left tb_pregathering_detail.charge_worker db_user_center.tb_sys_user.id",
+      "left tb_card_record.charge_worker db_user_center.tb_sys_user.id",
+      "inner_exists tb_invoice_print_detail.print_id tb_invoice_print_record.id"
+    ],
+    "step_checks": [
+      [
+        "split_sources",
+        "created_date",
+        "buy_date",
+        "fee_codeISNULL",
+        "名单",
+        "UNIONALL"
+      ],
+      [
+        "lookup",
+        "注销档案",
+        "UNIONALL",
+        "开票标志"
+      ],
+      [
+        "net_and_fee",
+        "YCTF",
+        "RT",
+        "入减出",
+        "amount减give_change",
+        "0.002",
+        "0.998"
+      ],
+      [
+        "total",
+        "各分支合并后求和",
+        "ROUND",
+        "两位"
+      ]
+    ]
+  },
+  "17": {
+    "source_sha256": "8a32e9a3b3f05ef2a655a8674e8f76e68fad7d1d606b1ab4da8c2b29941442a3",
+    "blocks": [
+      [
+        145,
+        193,
+        "result"
+      ]
+    ],
+    "anchors": [
+      "inner tb_card_record.client_no tb_arc_client_info.client_no",
+      "inner tb_arc_client_info.client_no tb_arc_client_price.client_no",
+      "inner tb_arc_client_price.algorithm_no tb_alg_fee_price.algorithm_no",
+      "inner tb_card_record.created_by db_user_center.tb_sys_user.id"
+    ],
+    "step_checks": []
+  },
+  "02": {
+    "source_sha256": "867b21a12a08b570e07fe5f11e3d30c01fca46c2a572f6586a26af3c478fc597",
+    "blocks": [
+      [
+        119,
+        172,
+        "result"
+      ]
+    ],
+    "anchors": [
+      "inner tb_fee_info.fee_id+ltdno tb_water_detail.fee_id+ltdno",
+      "inner tb_water_detail.algorithm_no tb_alg_step_fee_method_define.step_algorithm_no",
+      "left tb_cpd_book.area_no tb_cpd_area.area_no"
+    ],
+    "step_checks": [
+      [
+        "time_window",
+        "fee_date",
+        "结束日期加一天",
+        "包含两端"
+      ],
+      [
+        "conditional_sum",
+        "step_order",
+        "空值按1",
+        "charge_water",
+        "item1_money"
+      ],
+      [
+        "group_and_total",
+        "area_no",
+        "book_no",
+        "三档水费",
+        "总计"
+      ]
+    ]
+  },
+  "03": {
+    "source_sha256": "274ab6bb7c6b996414801b51db8969523b7c113d66bfa2db67242e9ce03fa706",
+    "blocks": [
+      [
+        123,
+        151,
+        "result"
+      ]
+    ],
+    "anchors": [
+      "left tb_arc_client_info.customer_no tb_arc_customer_info.customer_no",
+      "left tb_arc_client_info.meter_no tb_base_meter.meter_no"
+    ],
+    "step_checks": [
+      [
+        "lookup",
+        "balance",
+        "valve_position",
+        "wm_valve_position"
+      ],
+      [
+        "optional_threshold",
+        "balance<阈值",
+        "允许不传"
+      ]
+    ]
+  },
+  "04": {
+    "source_sha256": "339a826e73a170bdab45b61d6f208401f3210af0cf1c025f8fffeb0778889cfb",
+    "blocks": [
+      [
+        128,
+        151,
+        "result"
+      ],
+      [
+        157,
+        171,
+        "detail_aggregate"
+      ],
+      [
+        177,
+        177,
+        "script_lookup"
+      ]
+    ],
+    "anchors": [
+      "inner tb_cpd_copy_data.fee_id tb_fee_info.fee_id",
+      "batch_lookup tb_fee_info.fee_id tb_fee_detail.fee_id",
+      "script_lookup tb_cpd_copy_data.copy_user db_user_center.tb_sys_user.id"
+    ],
+    "step_checks": [
+      [
+        "filter_sort",
+        "copy_mark=4",
+        "this_copy_date",
+        "滞纳金"
+      ],
+      [
+        "conditional_sum",
+        "fee_id",
+        "item_no=1/2/3",
+        "money+bill_latefee−charge_money"
+      ],
+      [
+        "service_and_script",
+        "余额服务",
+        "编码服务",
+        "首末记录"
+      ]
+    ]
+  },
+  "05": {
+    "source_sha256": "dd6f894fce478d1f09f8de98a2d1b0f8d23e224fee4f64278212acf4b82289eb",
+    "blocks": [
+      [
+        129,
+        187,
+        "result"
+      ]
+    ],
+    "anchors": [
+      "left tb_pregathering_detail.charge_worker db_user_center.tb_sys_user.id",
+      "left tmp_donation_info.charge_worker db_user_center.tb_sys_user.id"
+    ],
+    "step_checks": [
+      [
+        "filter_union_all",
+        "pregathering_type='ZSZJ'",
+        "settle_date",
+        "两路"
+      ],
+      [
+        "lookup",
+        "major_port=1",
+        "算法编号首位"
+      ],
+      [
+        "total",
+        "上期余额",
+        "本期余额",
+        "和"
+      ]
+    ]
+  },
+  "06": {
+    "source_sha256": "66b71c2e5cb2fe2c10181d4af6eb801ce6c2ac8cff65f4bcc025c41d4d00ba7a",
+    "blocks": [
+      [
+        117,
+        140,
+        "result"
+      ]
+    ],
+    "anchors": [
+      "inner tb_card_record.client_no tb_card_client.client_no",
+      "left tb_card_record.created_by db_user_center.tb_sys_user.id"
+    ],
+    "step_checks": [
+      [
+        "filter",
+        "created_date",
+        "busi_type=4",
+        "可选"
+      ],
+      [
+        "literal",
+        "拆表行到",
+        "新表行至",
+        "写0",
+        "换表员写NULL"
+      ]
+    ]
+  },
+  "08": {
+    "source_sha256": "0d489ce2a242f44155b72c320737e21f36cac421e5e253a535c3d6e839945926",
+    "blocks": [
+      [
+        170,
+        224,
+        "result"
+      ]
+    ],
+    "anchors": [
+      "left tb_invoice_print_detail.fee_id tb_fee_info.fee_id",
+      "left_after_group tb_daily_chg.jr_serialid tb_invoice_print_detail.correlation_no"
+    ],
+    "step_checks": [
+      [
+        "group_pivot",
+        "print_id",
+        "correlation_no",
+        "item_no",
+        "MAX",
+        "两位"
+      ],
+      [
+        "tax_and_volume",
+        "税率",
+        "MAX",
+        "SUM(chgwater)"
+      ],
+      [
+        "left_join",
+        "开票聚合左连",
+        "没有另外追加总计行"
+      ]
+    ]
+  }
+}

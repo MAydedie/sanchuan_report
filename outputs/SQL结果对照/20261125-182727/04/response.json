@@ -1,0 +1,2182 @@
+{
+  "id": "1996504d-741e-4989-bb6b-d9e25b45db89",
+  "status": "insufficient_evidence",
+  "message": "字典编码缺少同字段的样本依据：D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark；提交引用=node:2757；已读取的同字段同值样本引用=[]。不能用字段定义节点替代样本节点；若列表为空需继续核对，不能编造取值。；关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0272；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0272；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_client_info.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。；关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0156；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0156；缺少=[\"D.db_yzl2_tenant_851315.tb_cpd_copy_data.fee_id\",\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。；关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0218；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0218；缺少=[\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\",\"D.db_yzl2_tenant_851315.tb_water_info.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。；关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0198；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0198；缺少=[\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\",\"D.db_yzl2_tenant_851315.tb_fee_detail.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。；关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0027；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0027；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_customer_info.customer_no\",\"D.db_yzl2_tenant_851315.tb_arc_client_info.customer_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+  "questions": [],
+  "evidence": {
+    "version": "sql-grounding-1.3.11",
+    "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+    "question": "按户号生成一张水费通知单：打印日期、用户与地址、上月底数/本月底数、本月用水量、水价/污价/水资源税三项单价与金额、本月水费、可用余额和抄表员，并带一个按编码规则生成的单据编号。",
+    "requirements": [
+      {
+        "id": "r1",
+        "text": "按户号生成一张水费通知单（单户一张，多个抄表/费用记录在脚本中组装）",
+        "role": "scope"
+      },
+      {
+        "id": "r2",
+        "text": "输出打印日期",
+        "role": "output"
+      },
+      {
+        "id": "r3",
+        "text": "输出用户（用户名）",
+        "role": "output"
+      },
+      {
+        "id": "r4",
+        "text": "输出地址",
+        "role": "output"
+      },
+      {
+        "id": "r5",
+        "text": "输出上月底数",
+        "role": "output"
+      },
+      {
+        "id": "r6",
+        "text": "输出本月底数",
+        "role": "output"
+      },
+      {
+        "id": "r7",
+        "text": "输出本月用水量",
+        "role": "output"
+      },
+      {
+        "id": "r8",
+        "text": "输出水价单价",
+        "role": "output"
+      },
+      {
+        "id": "r9",
+        "text": "输出水价金额",
+        "role": "output"
+      },
+      {
+        "id": "r10",
+        "text": "输出污价单价",
+        "role": "output"
+      },
+      {
+        "id": "r11",
+        "text": "输出污价金额",
+        "role": "output"
+      },
+      {
+        "id": "r12",
+        "text": "输出水资源税单价",
+        "role": "output"
+      },
+      {
+        "id": "r13",
+        "text": "输出水资源税金额",
+        "role": "output"
+      },
+      {
+        "id": "r14",
+        "text": "输出本月水费",
+        "role": "output"
+      },
+      {
+        "id": "r15",
+        "text": "输出可用余额",
+        "role": "output"
+      },
+      {
+        "id": "r16",
+        "text": "输出抄表员",
+        "role": "output"
+      }
+    ],
+    "bindings": [
+      {
+        "requirement": "r1",
+        "field": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.client_no",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_cpd_copy_data.client_no"
+        ],
+        "reason": "按户号生成通知单，入口为应抄记录的户号；问题未给具体户号，作为待填参数。"
+      },
+      {
+        "requirement": "r1",
+        "field": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark"
+        ],
+        "reason": "报表口径取已计费抄表记录（copy_mark=4），字典定义明确 4=已计费，属当前报表口径。"
+      },
+      {
+        "requirement": "r2",
+        "field": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.this_copy_date",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_cpd_copy_data.this_copy_date"
+        ],
+        "reason": "打印日期取当前日期，但主查询按本期抄表日排序以确定首末记录，需绑定该排序字段。"
+      },
+      {
+        "requirement": "r3",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_info.client_name",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_info.client_name"
+        ],
+        "reason": "报表输出用户名取费用信息户名（取第一条）。"
+      },
+      {
+        "requirement": "r4",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_info.client_address",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_info.client_address"
+        ],
+        "reason": "报表输出地址取费用信息地址（取最后一条）。"
+      },
+      {
+        "requirement": "r5",
+        "field": "D.db_yzl2_tenant_851315.tb_water_info.prevto",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_water_info.prevto"
+        ],
+        "reason": "上月底数取用水信息上期行至（首条）。"
+      },
+      {
+        "requirement": "r6",
+        "field": "D.db_yzl2_tenant_851315.tb_water_info.thisto",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_water_info.thisto"
+        ],
+        "reason": "本月底数取用水信息本期行至（末条）。"
+      },
+      {
+        "requirement": "r7",
+        "field": "D.db_yzl2_tenant_851315.tb_water_info.charge_water",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_water_info.charge_water"
+        ],
+        "reason": "本月用水量按脚本累加实收水量。"
+      },
+      {
+        "requirement": "r8",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_detail.item_price",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_detail.item_price"
+        ],
+        "reason": "水价单价取费用组成明细 item_no=1 的组成单价。"
+      },
+      {
+        "requirement": "r9",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_detail.money",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_detail.money"
+        ],
+        "reason": "水价金额按 item_no=1 的 money+bill_latefee-charge_money 汇总。"
+      },
+      {
+        "requirement": "r9",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_detail.bill_latefee",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_detail.bill_latefee"
+        ],
+        "reason": "金额计算需加滞纳金。"
+      },
+      {
+        "requirement": "r9",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_detail.charge_money",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_detail.charge_money"
+        ],
+        "reason": "金额计算需减结算金额。"
+      },
+      {
+        "requirement": "r10",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_detail.item_price",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_detail.item_price"
+        ],
+        "reason": "污价单价取 item_no=2 的组成单价。"
+      },
+      {
+        "requirement": "r11",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_detail.money",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_detail.money"
+        ],
+        "reason": "污价金额按 item_no=2 汇总。"
+      },
+      {
+        "requirement": "r12",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_detail.item_price",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_detail.item_price"
+        ],
+        "reason": "水资源税单价取 item_no=3 的组成单价。"
+      },
+      {
+        "requirement": "r13",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_detail.money",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_detail.money"
+        ],
+        "reason": "水资源税金额按 item_no=3 汇总。"
+      },
+      {
+        "requirement": "r14",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_info.bill_money",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_info.bill_money"
+        ],
+        "reason": "本月水费按未关联缴费流水时取账单金额加滞纳金。"
+      },
+      {
+        "requirement": "r14",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_info.bill_latefee",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_info.bill_latefee"
+        ],
+        "reason": "本月水费计算需加滞纳金。"
+      },
+      {
+        "requirement": "r14",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_info.jr_serialid",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_info.jr_serialid"
+        ],
+        "reason": "判断是否已关联缴费流水，决定本月水费是否计 0。"
+      },
+      {
+        "requirement": "r15",
+        "field": "D.db_yzl2_tenant_851315.tb_arc_customer_info.balance",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_arc_customer_info.balance"
+        ],
+        "reason": "可用余额由余额服务提供，物理来源为预收款账户余额；报表原 SQL 也读该账户余额。"
+      },
+      {
+        "requirement": "r16",
+        "field": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_user",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_user"
+        ],
+        "reason": "抄表员取应抄记录抄表员，脚本映射姓名。"
+      },
+      {
+        "requirement": "r16",
+        "field": "D.db_user_center.tb_sys_user.id",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_user_center.tb_sys_user.id"
+        ],
+        "reason": "抄表员姓名映射关联键。"
+      },
+      {
+        "requirement": "r16",
+        "field": "D.db_user_center.tb_sys_user.real_name",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_user_center.tb_sys_user.real_name"
+        ],
+        "reason": "抄表员姓名取用户真实姓名。"
+      }
+    ],
+    "values": [
+      {
+        "field": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark",
+        "value": "4",
+        "origin": "dictionary",
+        "evidence": "node:2757",
+        "reason": "抄表标识 4=已计费，报表口径取已计费记录。"
+      }
+    ],
+    "relations": [
+      "R.source.db_yzl2_tenant_851315.R0272",
+      "R.source.db_yzl2_tenant_851315.R0156",
+      "R.source.db_yzl2_tenant_851315.R0218",
+      "R.source.db_yzl2_tenant_851315.R0198",
+      "R.source.db_yzl2_tenant_851315.R0027"
+    ],
+    "operations": {
+      "grain": "单户一张通知单，多个抄表/费用记录在脚本中按户组装",
+      "aggregation": "费用组成明细按 fee_id 分组，对 item_no=1/2/3 分别汇总单价与金额（money+bill_latefee-charge_money）；用水量、本月水费在脚本中累加",
+      "time": "打印日期取当前日期；主查询按本期抄表日升序，首条取上月底数/用户/地址，末条取本月底数",
+      "exclusions": "仅取 copy_mark=4 的已计费抄表记录；本月水费在 jr_serialid 非空时计 0",
+      "notes": "户号为待填参数；可用余额由余额服务提供，物理来源为预收款账户余额；单据编号由编码服务 ruleNo=SFTZ_NO 生成，非物理列。"
+    },
+    "coverage": [
+      {
+        "requirement": "r1",
+        "covered": true,
+        "reason": "以应抄记录户号+copy_mark=4 定位，单户组装。"
+      },
+      {
+        "requirement": "r2",
+        "covered": true,
+        "reason": "打印日期取当前日期，排序字段已绑定。"
+      },
+      {
+        "requirement": "r3",
+        "covered": true,
+        "reason": "费用信息户名。"
+      },
+      {
+        "requirement": "r4",
+        "covered": true,
+        "reason": "费用信息地址。"
+      },
+      {
+        "requirement": "r5",
+        "covered": true,
+        "reason": "用水信息上期行至。"
+      },
+      {
+        "requirement": "r6",
+        "covered": true,
+        "reason": "用水信息本期行至。"
+      },
+      {
+        "requirement": "r7",
+        "covered": true,
+        "reason": "实收水量累加。"
+      },
+      {
+        "requirement": "r8",
+        "covered": true,
+        "reason": "item_no=1 组成单价。"
+      },
+      {
+        "requirement": "r9",
+        "covered": true,
+        "reason": "item_no=1 金额汇总。"
+      },
+      {
+        "requirement": "r10",
+        "covered": true,
+        "reason": "item_no=2 组成单价。"
+      },
+      {
+        "requirement": "r11",
+        "covered": true,
+        "reason": "item_no=2 金额汇总。"
+      },
+      {
+        "requirement": "r12",
+        "covered": true,
+        "reason": "item_no=3 组成单价。"
+      },
+      {
+        "requirement": "r13",
+        "covered": true,
+        "reason": "item_no=3 金额汇总。"
+      },
+      {
+        "requirement": "r14",
+        "covered": true,
+        "reason": "账单金额+滞纳金，按缴费流水判断。"
+      },
+      {
+        "requirement": "r15",
+        "covered": true,
+        "reason": "预收款账户余额。"
+      },
+      {
+        "requirement": "r16",
+        "covered": true,
+        "reason": "抄表员映射用户真实姓名。"
+      }
+    ],
+    "unresolved": [
+      "字典编码缺少同字段的样本依据：D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark；提交引用=node:2757；已读取的同字段同值样本引用=[]。不能用字段定义节点替代样本节点；若列表为空需继续核对，不能编造取值。",
+      "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0272；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0272；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_client_info.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+      "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0156；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0156；缺少=[\"D.db_yzl2_tenant_851315.tb_cpd_copy_data.fee_id\",\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+      "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0218；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0218；缺少=[\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\",\"D.db_yzl2_tenant_851315.tb_water_info.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+      "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0198；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0198；缺少=[\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\",\"D.db_yzl2_tenant_851315.tb_fee_detail.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+      "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0027；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0027；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_customer_info.customer_no\",\"D.db_yzl2_tenant_851315.tb_arc_client_info.customer_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。"
+    ],
+    "clarifications": [],
+    "trace": {
+      "promptVersion": "sql-grounding-1.3.11",
+      "parsedRequirements": [
+        {
+          "id": "r1",
+          "text": "按户号生成一张水费通知单（单户一张，多个抄表/费用记录在脚本中组装）",
+          "role": "scope"
+        },
+        {
+          "id": "r2",
+          "text": "输出打印日期",
+          "role": "output"
+        },
+        {
+          "id": "r3",
+          "text": "输出用户（用户名）",
+          "role": "output"
+        },
+        {
+          "id": "r4",
+          "text": "输出地址",
+          "role": "output"
+        },
+        {
+          "id": "r5",
+          "text": "输出上月底数",
+          "role": "output"
+        },
+        {
+          "id": "r6",
+          "text": "输出本月底数",
+          "role": "output"
+        },
+        {
+          "id": "r7",
+          "text": "输出本月用水量",
+          "role": "output"
+        },
+        {
+          "id": "r8",
+          "text": "输出水价单价",
+          "role": "output"
+        },
+        {
+          "id": "r9",
+          "text": "输出水价金额",
+          "role": "output"
+        },
+        {
+          "id": "r10",
+          "text": "输出污价单价",
+          "role": "output"
+        },
+        {
+          "id": "r11",
+          "text": "输出污价金额",
+          "role": "output"
+        },
+        {
+          "id": "r12",
+          "text": "输出水资源税单价",
+          "role": "output"
+        },
+        {
+          "id": "r13",
+          "text": "输出水资源税金额",
+          "role": "output"
+        },
+        {
+          "id": "r14",
+          "text": "输出本月水费",
+          "role": "output"
+        },
+        {
+          "id": "r15",
+          "text": "输出可用余额",
+          "role": "output"
+        },
+        {
+          "id": "r16",
+          "text": "输出抄表员",
+          "role": "output"
+        }
+      ],
+      "requirementRoleAudit": {
+        "roles": [
+          {
+            "id": "r1",
+            "role": "scope",
+            "reason": "按户号生成单户一张通知单，属于来源记录范围与粒度约定，未排除具体记录。"
+          },
+          {
+            "id": "r2",
+            "role": "output",
+            "reason": "打印日期为输出字段。"
+          },
+          {
+            "id": "r3",
+            "role": "output",
+            "reason": "用户名为输出字段。"
+          },
+          {
+            "id": "r4",
+            "role": "output",
+            "reason": "地址为输出字段。"
+          },
+          {
+            "id": "r5",
+            "role": "output",
+            "reason": "上月底数为输出字段。"
+          },
+          {
+            "id": "r6",
+            "role": "output",
+            "reason": "本月底数为输出字段。"
+          },
+          {
+            "id": "r7",
+            "role": "output",
+            "reason": "本月用水量为输出字段。"
+          },
+          {
+            "id": "r8",
+            "role": "output",
+            "reason": "水价单价为输出字段。"
+          },
+          {
+            "id": "r9",
+            "role": "output",
+            "reason": "水价金额为输出字段。"
+          },
+          {
+            "id": "r10",
+            "role": "output",
+            "reason": "污价单价为输出字段。"
+          },
+          {
+            "id": "r11",
+            "role": "output",
+            "reason": "污价金额为输出字段。"
+          },
+          {
+            "id": "r12",
+            "role": "output",
+            "reason": "水资源税单价为输出字段。"
+          },
+          {
+            "id": "r13",
+            "role": "output",
+            "reason": "水资源税金额为输出字段。"
+          },
+          {
+            "id": "r14",
+            "role": "output",
+            "reason": "本月水费为输出字段。"
+          },
+          {
+            "id": "r15",
+            "role": "output",
+            "reason": "可用余额为输出字段。"
+          },
+          {
+            "id": "r16",
+            "role": "output",
+            "reason": "抄表员为输出字段。"
+          }
+        ]
+      },
+      "vector": {
+        "fields": [
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.used_water",
+            "kind": "field",
+            "score": 0.48261139938547737
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.fee_id",
+            "kind": "field",
+            "score": 0.5127406533647358
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_invoice_print_record.created_date",
+            "kind": "field",
+            "score": 0.5141000982463944
+          },
+          {
+            "id": "D.db_user_center.tb_sys_user.username",
+            "kind": "field",
+            "score": 0.5524973493737856
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_consumer_info.invoice_address",
+            "kind": "field",
+            "score": 0.4477043485642873
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data_eday.prevto",
+            "kind": "field",
+            "score": 0.48526484232639516
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data_eday.thisto",
+            "kind": "field",
+            "score": 0.4564285453417207
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.mixed_water_price",
+            "kind": "field",
+            "score": 0.5118366202409492
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_fee_detail.item_price",
+            "kind": "field",
+            "score": 0.48522846620866156
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_out",
+            "kind": "field",
+            "score": 0.4777686567760785
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.tax_type",
+            "kind": "field",
+            "score": 0.4961734240305704
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_water_detail.money",
+            "kind": "field",
+            "score": 0.47180562105081764
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.curr_balance",
+            "kind": "field",
+            "score": 0.5177591294431519
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_user",
+            "kind": "field",
+            "score": 0.5160193207418189
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.used_water",
+            "kind": "field",
+            "score": 0.4737445217731321
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.gener_water",
+            "kind": "field",
+            "score": 0.5066577374867829
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_invoice_print_detail.created_date",
+            "kind": "field",
+            "score": 0.5067544196119195
+          },
+          {
+            "id": "D.db_user_center.tb_sys_user.real_name",
+            "kind": "field",
+            "score": 0.5108811427485395
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.address_full",
+            "kind": "field",
+            "score": 0.4418895992534872
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.prevto",
+            "kind": "field",
+            "score": 0.47978338954680866
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_water_info.used_water",
+            "kind": "field",
+            "score": 0.5055996122657418
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.price",
+            "kind": "field",
+            "score": 0.5022707157744887
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_invoice_print_detail.price_id",
+            "kind": "field",
+            "score": 0.47477028936021876
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_trans_money_out",
+            "kind": "field",
+            "score": 0.47706983734211783
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_water_detail.otherrate",
+            "kind": "field",
+            "score": 0.4838945250253674
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_fee_info.chgwater",
+            "kind": "field",
+            "score": 0.46901169352254246
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.planned_water",
+            "kind": "field",
+            "score": 0.47868805463071534
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_curr_balance",
+            "kind": "field",
+            "score": 0.5167573679190979
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_method",
+            "kind": "field",
+            "score": 0.5158532101423504
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.is_check",
+            "kind": "field",
+            "score": 0.5021204438673811
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.input_date",
+            "kind": "field",
+            "score": 0.49528022392921783
+          },
+          {
+            "id": "D.db_user_center.tb_sys_user.user_id",
+            "kind": "field",
+            "score": 0.5094142070572494
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.address_no",
+            "kind": "field",
+            "score": 0.4395732265409955
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.last_balance",
+            "kind": "field",
+            "score": 0.46727913848443897
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.thisto",
+            "kind": "field",
+            "score": 0.44261272146386954
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data_eday.used_water",
+            "kind": "field",
+            "score": 0.502509481325964
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_price.water_fixed",
+            "kind": "field",
+            "score": 0.4997312079393592
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_fee_detail.price_id",
+            "kind": "field",
+            "score": 0.46910123031651474
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_invoice_print_detail.money",
+            "kind": "field",
+            "score": 0.4685617547783162
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_water_info.charge_water",
+            "kind": "field",
+            "score": 0.46826494957694764
+          }
+        ],
+        "facts": [],
+        "scanned": 1102,
+        "manifest": {
+          "identity": {
+            "provider": "zhipu",
+            "endpoint": "https://open.bigmodel.cn/api/paas/v4/embeddings",
+            "requestedModel": "embedding-3",
+            "returnedModel": "embedding-3",
+            "dimensions": 2048,
+            "normalization": "l2-float32-v1",
+            "textVersion": "source-context-byte-bound-v1",
+            "catalogVersion": "sql-catalog-1.3.0"
+          },
+          "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+          "catalogHash": "edc8a9e663b6e1ba5397b29e8bfefd600df7823e9386ed8383059d70d27da27b",
+          "rows": 1102,
+          "createdAt": "2026-11-25T08:38:52.434Z",
+          "usage": [
+            {
+              "prompt_tokens": 2180,
+              "total_tokens": 2180
+            },
+            {
+              "prompt_tokens": 2101,
+              "total_tokens": 2101
+            },
+            {
+              "prompt_tokens": 2280,
+              "total_tokens": 2280
+            },
+            {
+              "prompt_tokens": 2266,
+              "total_tokens": 2266
+            },
+            {
+              "prompt_tokens": 2132,
+              "total_tokens": 2132
+            },
+            {
+              "prompt_tokens": 2260,
+              "total_tokens": 2260
+            },
+            {
+              "prompt_tokens": 2235,
+              "total_tokens": 2235
+            },
+            {
+              "prompt_tokens": 2420,
+              "total_tokens": 2420
+            },
+            {
+              "prompt_tokens": 2181,
+              "total_tokens": 2181
+            },
+            {
+              "prompt_tokens": 2125,
+              "total_tokens": 2125
+            },
+            {
+              "prompt_tokens": 2244,
+              "total_tokens": 2244
+            },
+            {
+              "prompt_tokens": 2312,
+              "total_tokens": 2312
+            },
+            {
+              "prompt_tokens": 2241,
+              "total_tokens": 2241
+            },
+            {
+              "prompt_tokens": 2154,
+              "total_tokens": 2154
+            },
+            {
+              "prompt_tokens": 2205,
+              "total_tokens": 2205
+            },
+            {
+              "prompt_tokens": 2328,
+              "total_tokens": 2328
+            },
+            {
+              "prompt_tokens": 2158,
+              "total_tokens": 2158
+            },
+            {
+              "prompt_tokens": 2141,
+              "total_tokens": 2141
+            },
+            {
+              "prompt_tokens": 2160,
+              "total_tokens": 2160
+            },
+            {
+              "prompt_tokens": 2340,
+              "total_tokens": 2340
+            },
+            {
+              "prompt_tokens": 2315,
+              "total_tokens": 2315
+            },
+            {
+              "prompt_tokens": 2366,
+              "total_tokens": 2366
+            },
+            {
+              "prompt_tokens": 2155,
+              "total_tokens": 2155
+            },
+            {
+              "prompt_tokens": 2217,
+              "total_tokens": 2217
+            },
+            {
+              "prompt_tokens": 2319,
+              "total_tokens": 2319
+            },
+            {
+              "prompt_tokens": 2252,
+              "total_tokens": 2252
+            },
+            {
+              "prompt_tokens": 2100,
+              "total_tokens": 2100
+            },
+            {
+              "prompt_tokens": 2189,
+              "total_tokens": 2189
+            },
+            {
+              "prompt_tokens": 2221,
+              "total_tokens": 2221
+            },
+            {
+              "prompt_tokens": 2259,
+              "total_tokens": 2259
+            },
+            {
+              "prompt_tokens": 2089,
+              "total_tokens": 2089
+            },
+            {
+              "prompt_tokens": 2163,
+              "total_tokens": 2163
+            },
+            {
+              "prompt_tokens": 2262,
+              "total_tokens": 2262
+            },
+            {
+              "prompt_tokens": 884,
+              "total_tokens": 884
+            },
+            {
+              "prompt_tokens": 2120,
+              "total_tokens": 2120
+            }
+          ]
+        }
+      },
+      "tableReviews": [
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_book",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_cpd_book.copy_user"
+          ],
+          "reason": "表册信息含抄表员字段，可作为抄表员输出的补充来源；但通知单按户号取数，主抄表员更可能来自应抄记录或用水信息。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+          "relevant": false,
+          "fields": [],
+          "reason": "换表任务表，与单户水费通知单的打印日期、底数、单价金额、余额、抄表员无直接输出关系；换表水量已在应抄/用水信息中体现。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_cpd_copy_data.client_no",
+            "D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_user",
+            "D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mon",
+            "D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark",
+            "D.db_yzl2_tenant_851315.tb_cpd_copy_data.this_copy_date",
+            "D.db_yzl2_tenant_851315.tb_cpd_copy_data.prevto",
+            "D.db_yzl2_tenant_851315.tb_cpd_copy_data.thisto",
+            "D.db_yzl2_tenant_851315.tb_cpd_copy_data.used_water",
+            "D.db_yzl2_tenant_851315.tb_cpd_copy_data.fee_id"
+          ],
+          "reason": "应抄记录按户号提供上月底数(prevto)、本月底数(thisto)、本月用水量(used_water)、抄表员(copy_user)、本期抄表日及关联费用fee_id，是通知单底数与抄表员的核心来源；copy_mark=4为已计费口径。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data_eday",
+          "relevant": false,
+          "fields": [],
+          "reason": "日结应抄记录为日结快照，当前报表按实时应抄记录取数，非本通知单主来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_remove_meter",
+          "relevant": false,
+          "fields": [],
+          "reason": "拆表任务表，与单户水费通知单输出无直接关系。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_step_water_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "阶梯明细用于阶梯水价计算，通知单只输出三项单价与金额，不涉及阶梯明细展示。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_daily_chg",
+          "relevant": false,
+          "fields": [],
+          "reason": "缴费流水账为交易级汇总，通知单的可用余额来自余额服务/账户余额，非本表直接输出。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "缴费流水明细账含本期余额，但通知单可用余额由余额服务提供，且本表为缴费交易明细，非通知单主来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_fee_detail",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_fee_detail.fee_id",
+            "D.db_yzl2_tenant_851315.tb_fee_detail.item_no",
+            "D.db_yzl2_tenant_851315.tb_fee_detail.item_name",
+            "D.db_yzl2_tenant_851315.tb_fee_detail.item_price",
+            "D.db_yzl2_tenant_851315.tb_fee_detail.money",
+            "D.db_yzl2_tenant_851315.tb_fee_detail.charge_money",
+            "D.db_yzl2_tenant_851315.tb_fee_detail.bill_latefee"
+          ],
+          "reason": "费用组成明细按fee_id分组，item_no=1/2/3对应水价/污价/水资源税的单价(item_price)与金额(money)，是三项单价与金额的直接来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_fee_info",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_fee_info.fee_id",
+            "D.db_yzl2_tenant_851315.tb_fee_info.client_no",
+            "D.db_yzl2_tenant_851315.tb_fee_info.client_name",
+            "D.db_yzl2_tenant_851315.tb_fee_info.client_address",
+            "D.db_yzl2_tenant_851315.tb_fee_info.bill_money",
+            "D.db_yzl2_tenant_851315.tb_fee_info.bill_latefee",
+            "D.db_yzl2_tenant_851315.tb_fee_info.copy_date",
+            "D.db_yzl2_tenant_851315.tb_fee_info.feemon"
+          ],
+          "reason": "费用信息按户号提供用户名(client_name)、地址(client_address)、本月水费(bill_money)、滞纳金、抄表日期及费用月份，是通知单用户、地址、本月水费的核心来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_fee_info_eday",
+          "relevant": false,
+          "fields": [],
+          "reason": "日结每日费用信息为日结快照，非当前通知单实时取数来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_invoice_print_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "票据打印详情为发票打印组成，通知单为水费通知单而非发票，非本需求来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_invoice_print_record",
+          "relevant": false,
+          "fields": [],
+          "reason": "票据打印记录为发票记录，与通知单打印日期、单据编号无直接关系。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "预收款明细含余额，但通知单可用余额由余额服务提供，本表为预收款收支明细，非主来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_account_type",
+          "relevant": false,
+          "fields": [],
+          "reason": "帐户类型字典，与通知单输出字段无直接关系。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_change_type",
+          "relevant": false,
+          "fields": [],
+          "reason": "换表类型字典，与通知单无直接关系。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_dict_value",
+          "relevant": false,
+          "fields": [],
+          "reason": "数据字典赋值表，可能用于状态码翻译，但通知单输出字段不依赖字典翻译。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_user_state_define",
+          "relevant": false,
+          "fields": [],
+          "reason": "用户状态定义字典，与通知单输出字段无直接关系。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_water_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "用水信息组成含组成金额，但三项单价与金额已由费用组成明细提供，本表为用水类别维度明细，非通知单直接来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_water_info",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_water_info.fee_id",
+            "D.db_yzl2_tenant_851315.tb_water_info.client_no",
+            "D.db_yzl2_tenant_851315.tb_water_info.prevto",
+            "D.db_yzl2_tenant_851315.tb_water_info.thisto",
+            "D.db_yzl2_tenant_851315.tb_water_info.used_water",
+            "D.db_yzl2_tenant_851315.tb_water_info.copy_user",
+            "D.db_yzl2_tenant_851315.tb_water_info.this_copy_date"
+          ],
+          "reason": "用水信息按fee_id/户号提供上期行至、本期行至、实用水量、抄表员及本期抄表日，是通知单底数、用水量与抄表员的直接来源。"
+        },
+        {
+          "id": "D.db_user_center.tb_sys_org",
+          "relevant": false,
+          "fields": [],
+          "reason": "分公司组织表，通知单输出不涉及组织名称/地址，抄表员来自用户表而非组织表。"
+        },
+        {
+          "id": "D.db_user_center.tb_sys_user",
+          "relevant": true,
+          "fields": [
+            "D.db_user_center.tb_sys_user.id",
+            "D.db_user_center.tb_sys_user.real_name",
+            "D.db_user_center.tb_sys_user.username"
+          ],
+          "reason": "抄表员（r16）需从用户表取真实姓名/账号；需与抄表记录中的抄表员标识关联，但目录中未见抄表记录表，关联键待核验。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_fee_makeup_define",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_alg_fee_makeup_define.fee_type",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_makeup_define.item_no",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_makeup_define.item_name",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_makeup_define.water_model"
+          ],
+          "reason": "费用组成定义，用于识别水价/污价/水资源税三项费用类型及item_no=1/2/3的组成口径，支撑r8-r13的单价与金额分类。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_no",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.fee_type",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.begin_date",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.end_date",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.price",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.fee_item_group_no",
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.ltdno"
+          ],
+          "reason": "水费单价表，提供水价/污价/水资源税三项单价（r8/r10/r12）及按用水类别、生效期间匹配的单价来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+          "relevant": false,
+          "fields": [],
+          "reason": "阶梯水价定义，通知单只要求三项单价与金额，未要求阶梯明细；若单价需按阶梯展开则需补充，但当前需求未指定。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_water_type",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_alg_water_type.fee_item_group_no",
+            "D.db_yzl2_tenant_851315.tb_alg_water_type.fee_item_group_name"
+          ],
+          "reason": "用水属性表，用于将用户用水性质与单价表fee_item_group_no对应，辅助确定三项单价适用范围。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.client_name",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.address",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.address_full",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.customer_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.consumer_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.prevto",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.thisto",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.used_water",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.fee_algorithm_id",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.water_model",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.ltdno"
+          ],
+          "reason": "用户水卡主表，提供户号、户名（r3）、地址（r4）、上月底数/本月底数（r5/r6）、本月用水量（r7）及水费算法关联；单户一张的粒度来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+          "relevant": false,
+          "fields": [],
+          "reason": "销户用户水卡，通知单针对在册用户，销户表非当前主来源；若需覆盖销户户号可作补充，但需求未指定。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_client_price",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_arc_client_price.client_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_price.algorithm_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_price.fee_item_group_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_price.major_port",
+            "D.db_yzl2_tenant_851315.tb_arc_client_price.water_ratio"
+          ],
+          "reason": "用户子表，提供户号对应的用水类别/用水属性，用于匹配三项单价（r8/r10/r12）的适用范围。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_consumer_info",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_arc_consumer_info.consumer_no",
+            "D.db_yzl2_tenant_851315.tb_arc_consumer_info.cert_name",
+            "D.db_yzl2_tenant_851315.tb_arc_consumer_info.cert_address",
+            "D.db_yzl2_tenant_851315.tb_arc_consumer_info.account_name"
+          ],
+          "reason": "用户开户信息，可作为用户名称/地址的补充来源（r3/r4），与用户水卡通过consumer_no关联。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_customer_info",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_arc_customer_info.customer_no",
+            "D.db_yzl2_tenant_851315.tb_arc_customer_info.balance",
+            "D.db_yzl2_tenant_851315.tb_arc_customer_info.frozen_balance",
+            "D.db_yzl2_tenant_851315.tb_arc_customer_info.bonus_balance"
+          ],
+          "reason": "预收款账户表，提供可用余额（r15）；可用余额口径（balance是否扣冻结/含赠送）需按业务确认，open_items已提示两个余额来源需区别。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_free_client",
+          "relevant": false,
+          "fields": [],
+          "reason": "免收信息，通知单未要求免收水量/金额，非当前输出字段来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_preferential_client",
+          "relevant": false,
+          "fields": [],
+          "reason": "优惠用户，通知单未要求优惠水量/比例，非当前输出字段来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_base_factory",
+          "relevant": false,
+          "fields": [],
+          "reason": "厂家信息，与水费通知单输出无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_base_meter",
+          "relevant": false,
+          "fields": [],
+          "reason": "水表档案，通知单底数来自抄表/用户水卡，非水表档案；无直接输出字段。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_base_meter_type",
+          "relevant": false,
+          "fields": [],
+          "reason": "水表标识表，与水费通知单输出无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_card_client",
+          "relevant": false,
+          "fields": [],
+          "reason": "智能表用户档案，通知单为普通水费通知，未要求卡信息。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_card_record",
+          "relevant": false,
+          "fields": [],
+          "reason": "智能表操作记录，非水费通知单主来源；其阶梯单价/金额字段不替代三项单价口径。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_check_client",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_check_client.client_no",
+            "D.db_yzl2_tenant_851315.tb_check_client.cpd_currto",
+            "D.db_yzl2_tenant_851315.tb_check_client.cpd_lastto",
+            "D.db_yzl2_tenant_851315.tb_check_client.cpd_water_vol",
+            "D.db_yzl2_tenant_851315.tb_check_client.cpd_date_curr",
+            "D.db_yzl2_tenant_851315.tb_check_client.cpd_date_last",
+            "D.db_yzl2_tenant_851315.tb_check_client.bill_no",
+            "D.db_yzl2_tenant_851315.tb_check_client.customer_no"
+          ],
+          "reason": "用户数据检查表含本期/上期行度、实用水量、抄表日期与账单编号，可作为底数/用水量（r5-r7）及单据编号的补充来源；与用户水卡按client_no关联。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_area",
+          "relevant": false,
+          "fields": [],
+          "reason": "区域信息，通知单未要求区域名称/地址，非输出字段来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tmp_donation_info",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tmp_donation_info.client_no",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.consumer_no",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.curr_balance",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.last_balance",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.trans_date",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.settle_date",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.fee_id",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.fee_type",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.pregathering_type",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.trans_money_in",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.trans_money_out",
+            "D.db_yzl2_tenant_851315.tmp_donation_info.charge_worker"
+          ],
+          "reason": "预收款流水表，按户号(client_no/consumer_no)关联，可提供可用余额(curr_balance/last_balance)及收费员；但本表为预收款收支流水，非水费账单主表，且charge_worker为收费员而非抄表员，余额口径需与账户balance区分，属可能的补充来源而非主来源。"
+        }
+      ],
+      "tableReviewRepairs": [],
+      "reads": [
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0156"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0156",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_cpd_copy_data",
+              "target": "D.db_yzl2_tenant_851315.tb_fee_info",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_cpd_copy_data.fee_id",
+                  "D.db_yzl2_tenant_851315.tb_fee_info.fee_id"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno、region_no 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0156",
+                "name": "R0156",
+                "definition": "应抄记录生成对应费用",
+                "source_type": "D.db_yzl2_tenant_851315.tb_cpd_copy_data",
+                "target_type": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "cardinality": "1:1",
+                "join": {
+                  "source_properties": [
+                    "fee_id"
+                  ],
+                  "target_properties": [
+                    "fee_id"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno、region_no 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0156",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_cpd_copy_data",
+                "target_uid": "db_yzl2_tenant_851315::tb_fee_info",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0156"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0156#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno、region_no 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0156"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0218"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0218",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_fee_info",
+              "target": "D.db_yzl2_tenant_851315.tb_water_info",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_fee_info.fee_id",
+                  "D.db_yzl2_tenant_851315.tb_water_info.fee_id"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0218",
+                "name": "R0218",
+                "definition": "费用关联用水信息",
+                "source_type": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_water_info",
+                "cardinality": "1:1",
+                "join": {
+                  "source_properties": [
+                    "fee_id"
+                  ],
+                  "target_properties": [
+                    "fee_id"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0218",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_fee_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_water_info",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0218"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0218#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0218"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0280"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0280",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+              "target": "D.db_yzl2_tenant_851315.tb_fee_info",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+                  "D.db_yzl2_tenant_851315.tb_fee_info.client_no"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno、region_no 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0280",
+                "name": "R0280",
+                "definition": "一个户号对应其费用信息",
+                "source_type": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "client_no"
+                  ],
+                  "target_properties": [
+                    "client_no"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno、region_no 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0280",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_arc_client_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_fee_info",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0280"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0280#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno、region_no 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0280"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0272"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0272",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+              "target": "D.db_yzl2_tenant_851315.tb_cpd_copy_data",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+                  "D.db_yzl2_tenant_851315.tb_cpd_copy_data.client_no"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno、region_no 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0272",
+                "name": "R0272",
+                "definition": "一个户号对应其应抄记录",
+                "source_type": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_cpd_copy_data",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "client_no"
+                  ],
+                  "target_properties": [
+                    "client_no"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno、region_no 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本观察基数与原业务基数不同，需核验。",
+                "uid": "db_yzl2_tenant_851315::R0272",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_arc_client_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_cpd_copy_data",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0272"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0272#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno、region_no 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0272"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0083"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0083",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_arc_consumer_info",
+              "target": "D.db_yzl2_tenant_851315.tb_fee_info",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_arc_consumer_info.consumer_no",
+                  "D.db_yzl2_tenant_851315.tb_fee_info.consumer_no"
+                ]
+              ],
+              "usable": true,
+              "issues": [],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0083",
+                "name": "R0083",
+                "definition": "该用户编号对应的费用记录",
+                "source_type": "D.db_yzl2_tenant_851315.tb_arc_consumer_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "consumer_no"
+                  ],
+                  "target_properties": [
+                    "consumer_no"
+                  ],
+                  "scope_note": null
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围未确定，需确认是否应增加租户、区域等连接条件。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0083",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_arc_consumer_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_fee_info",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0083"
+              }
+            },
+            "requiredConditions": []
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0198"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0198",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_fee_info",
+              "target": "D.db_yzl2_tenant_851315.tb_fee_detail",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_fee_info.fee_id",
+                  "D.db_yzl2_tenant_851315.tb_fee_detail.fee_id"
+                ]
+              ],
+              "usable": true,
+              "issues": [],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0198",
+                "name": "R0198",
+                "definition": "费用组成明细关联对应费用",
+                "source_type": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_fee_detail",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "fee_id"
+                  ],
+                  "target_properties": [
+                    "fee_id"
+                  ],
+                  "scope_note": null
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围未确定，需确认是否应增加租户、区域等连接条件。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0198",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_fee_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_fee_detail",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0198"
+              }
+            },
+            "requiredConditions": []
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0352"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0352",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_arc_customer_info",
+              "target": "D.db_yzl2_tenant_851315.tb_fee_info",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_arc_customer_info.customer_no",
+                  "D.db_yzl2_tenant_851315.tb_fee_info.customer_no"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno、region_no 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0352",
+                "name": "R0352",
+                "definition": "预收款账户对应费用信息",
+                "source_type": "D.db_yzl2_tenant_851315.tb_arc_customer_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "customer_no"
+                  ],
+                  "target_properties": [
+                    "customer_no"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno、region_no 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0352",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_arc_customer_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_fee_info",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0352"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0352#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno、region_no 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0352"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0291"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0291",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+              "target": "D.db_yzl2_tenant_851315.tb_water_info",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+                  "D.db_yzl2_tenant_851315.tb_water_info.client_no"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno、sewage_area 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0291",
+                "name": "R0291",
+                "definition": "用户水卡对应各期用水信息",
+                "source_type": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_water_info",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "client_no"
+                  ],
+                  "target_properties": [
+                    "client_no"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno、sewage_area 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0291",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_arc_client_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_water_info",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0291"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0291#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno、sewage_area 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0291"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0217"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0217",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_fee_info",
+              "target": "D.db_yzl2_tenant_851315.tb_water_detail",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_fee_info.fee_id",
+                  "D.db_yzl2_tenant_851315.tb_water_detail.fee_id"
+                ]
+              ],
+              "usable": true,
+              "issues": [],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0217",
+                "name": "R0217",
+                "definition": "费用关联用水信息组成",
+                "source_type": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_water_detail",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "fee_id"
+                  ],
+                  "target_properties": [
+                    "fee_id"
+                  ],
+                  "scope_note": null
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围未确定，需确认是否应增加租户、区域等连接条件。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0217",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_fee_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_water_detail",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0217"
+              }
+            },
+            "requiredConditions": []
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0536"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0536",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_fee_info",
+              "target": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_fee_info.fee_id",
+                  "D.db_yzl2_tenant_851315.tb_pregathering_detail.fee_id"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 chgregion、ltdno 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0536",
+                "name": "R0536",
+                "definition": "费用单关联的预收款收支明细",
+                "source_type": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "fee_id"
+                  ],
+                  "target_properties": [
+                    "fee_id"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 chgregion、ltdno 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0536",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_fee_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_pregathering_detail",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0536"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0536#scope",
+                "quote": "机械提名（待核验）：建议按 chgregion、ltdno 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0536"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "values",
+            "id": "D.db_yzl2_tenant_851315.tb_fee_detail.item_no",
+            "fields": [
+              "D.db_yzl2_tenant_851315.tb_fee_detail.item_name"
+            ]
+          },
+          "result": {
+            "field": "D.db_yzl2_tenant_851315.tb_fee_detail.item_no",
+            "samples": [
+              {
+                "id": "node:4920",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4921",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4922",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4923",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4924",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4925",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4926",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4927",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4928",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4929",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4930",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4931",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4932",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4933",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4934",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4935",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4936",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4937",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4938",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              },
+              {
+                "id": "node:4939",
+                "properties": {
+                  "item_no": "1",
+                  "item_name": "基本水费"
+                }
+              }
+            ],
+            "truncated": true,
+            "snapshotOnly": true,
+            "notice": "来源是导入图谱快照；精确取值在全快照筛选后限量返回，缺少样本不表示业务数据库没有记录。来源行偏移不是主键。"
+          }
+        },
+        {
+          "request": {
+            "kind": "values",
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark"
+          },
+          "result": {
+            "field": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark",
+            "samples": [
+              {
+                "id": "node:8836",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8837",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8838",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8839",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8840",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8841",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8842",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8843",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8844",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8845",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8846",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8847",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8848",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8849",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8850",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8851",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8852",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8853",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8854",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              },
+              {
+                "id": "node:8855",
+                "properties": {
+                  "copy_mark": "0"
+                }
+              }
+            ],
+            "truncated": true,
+            "snapshotOnly": true,
+            "notice": "来源是导入图谱快照；精确取值在全快照筛选后限量返回，缺少样本不表示业务数据库没有记录。来源行偏移不是主键。"
+          }
+        }
+      ],
+      "reviewedTables": 41,
+      "bindingRepairs": [
+        {
+          "round": 3,
+          "errors": [
+            "字典编码缺少同字段的样本依据：D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark；提交引用=node:2757；已读取的同字段同值样本引用=[]。不能用字段定义节点替代样本节点；若列表为空需继续核对，不能编造取值。",
+            "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0272；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0272；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_client_info.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+            "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0156；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0156；缺少=[\"D.db_yzl2_tenant_851315.tb_cpd_copy_data.fee_id\",\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+            "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0218；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0218；缺少=[\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\",\"D.db_yzl2_tenant_851315.tb_water_info.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+            "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0198；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0198；缺少=[\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\",\"D.db_yzl2_tenant_851315.tb_fee_detail.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+            "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0027；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0027；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_customer_info.customer_no\",\"D.db_yzl2_tenant_851315.tb_arc_client_info.customer_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。"
+          ]
+        }
+      ],
+      "bindingValidation": {
+        "passed": false,
+        "errors": [
+          "字典编码缺少同字段的样本依据：D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark；提交引用=node:2757；已读取的同字段同值样本引用=[]。不能用字段定义节点替代样本节点；若列表为空需继续核对，不能编造取值。",
+          "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0272；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0272；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_client_info.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+          "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0156；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0156；缺少=[\"D.db_yzl2_tenant_851315.tb_cpd_copy_data.fee_id\",\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+          "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0218；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0218；缺少=[\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\",\"D.db_yzl2_tenant_851315.tb_water_info.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+          "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0198；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0198；缺少=[\"D.db_yzl2_tenant_851315.tb_fee_info.fee_id\",\"D.db_yzl2_tenant_851315.tb_fee_detail.fee_id\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+          "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0027；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0027；缺少=[\"D.db_yzl2_tenant_851315.tb_arc_customer_info.customer_no\",\"D.db_yzl2_tenant_851315.tb_arc_client_info.customer_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。"
+        ],
+        "checkedFields": 23
+      },
+      "reportPrep": {
+        "requestId": "747bd752-ce60-4d6d-93e1-ee5173986ea9",
+        "contextHash": "cc2130d310967f2a0b518e35ee3f4d0221eaef75520bdb4dfe29d758f24aaebd",
+        "openItems": [
+          "还原整张通知单依赖两个服务输入与脚本聚合。原 SQL 也读了账户 balance，两个余额来源需按输出字段区别。"
+        ]
+      }
+    },
+    "status": "insufficient_evidence",
+    "relationBindings": []
+  },
+  "createdAt": "2026-11-25T10:29:04.852Z",
+  "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+  "session": "06daa36a-a33f-4b3c-b8f3-05cc756d397b",
+  "question": "按户号生成一张水费通知单：打印日期、用户与地址、上月底数/本月底数、本月用水量、水价/污价/水资源税三项单价与金额、本月水费、可用余额和抄表员，并带一个按编码规则生成的单据编号。",
+  "versions": {
+    "catalog": "sql-catalog-1.3.0",
+    "prompt": "sql-grounding-1.3.11",
+    "node": "v22.20.0"
+  },
+  "executed": false,
+  "requestId": "747bd752-ce60-4d6d-93e1-ee5173986ea9"
+}

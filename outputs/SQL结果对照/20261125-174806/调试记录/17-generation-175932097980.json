@@ -1,0 +1,37 @@
+{
+  "generationMode": "reviewed_report",
+  "caseId": "17",
+  "generationVersion": "reviewed-report-1",
+  "sourceHash": "8a32e9a3b3f05ef2a655a8674e8f76e68fad7d1d606b1ab4da8c2b29941442a3",
+  "model": "deepseek-flash",
+  "unavailableParameters": [
+    {
+      "name": "hm",
+      "field": "db_yzl2_tenant_851315.tb_card_record.client_name"
+    },
+    {
+      "name": "kh",
+      "field": "db_yzl2_tenant_851315.tb_arc_client_info.card_no"
+    }
+  ],
+  "openItems": [
+    "图谱侧需在本请求规定的两个库中返回匹配端点及其证据，尚无已匹配节点 ID。",
+    "30 元、类型码 3 和低保排除有本报表 SQL 依据。公司的通用政策及有效期仍待业务确认。",
+    "一个户号可能连接多个水价条目，业务事件唯一性仍需核定。旧卡号展示列与卡号筛选列、户名展示列与户名筛选列分别保留。"
+  ],
+  "status": "insufficient_evidence",
+  "questions": [],
+  "message": "模型生成结果未通过报表结构校验：保持来源文档的全部主查询 JOIN 别名、连接类型及每个 ON 条件。",
+  "id": "16950f39-ed77-4aa7-b50e-6edc0bbca1d2",
+  "createdAt": "2026-11-25T09:59:32.063Z",
+  "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+  "session": "06daa36a-a33f-4b3c-b8f3-05cc756d397b",
+  "question": "按日期区间列出每一次补卡业务：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+  "versions": {
+    "catalog": "sql-catalog-1.3.0",
+    "prompt": "sql-grounding-1.3.11",
+    "node": "v22.20.0"
+  },
+  "executed": false,
+  "requestId": "cba9e583-44f2-4272-bcd6-8429ecb8929c"
+}

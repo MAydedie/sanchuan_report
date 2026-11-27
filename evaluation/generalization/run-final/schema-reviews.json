@@ -1,0 +1,154 @@
+{
+  "10": {
+    "R1": {
+      "credit": 0.5,
+      "evidence": "正确键，DDL推断，内连未定"
+    },
+    "R2": {
+      "credit": 0.5,
+      "evidence": "book_no对齐，未定inner"
+    },
+    "R3": {
+      "credit": 0.5,
+      "evidence": "area_no对齐，未定inner"
+    },
+    "R4": {
+      "credit": 0,
+      "evidence": "未选组织关系"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "按户无NOW"
+    },
+    "C2": {
+      "credit": 0.5,
+      "evidence": "可选筛选，水厂错用片区字段"
+    },
+    "C3": {
+      "credit": 1,
+      "evidence": "balance为投影字段"
+    },
+    "C4": {
+      "credit": 0.5,
+      "evidence": "明确balance-frozen_balance，但NULL口径悬置"
+    },
+    "C5": {
+      "credit": 0,
+      "evidence": "没有求两项和的运算步骤"
+    },
+    "extras": {},
+    "prediction_sha256": "c1190488a0d3fe7721de3c159942ba558ff44130c89c70379c16f2105b41593c"
+  },
+  "12": {
+    "R1": {
+      "credit": 0,
+      "evidence": "无档案边"
+    },
+    "R2": {
+      "credit": 0,
+      "evidence": "缺客户价格"
+    },
+    "R3": {
+      "credit": 0,
+      "evidence": "虽选费用单价表却无价格有效边"
+    },
+    "R4": {
+      "credit": 0.5,
+      "evidence": "有拆表任务关系但物理键未定"
+    },
+    "R5": {
+      "credit": 0.5,
+      "evidence": "project有施工人字段，缺人员姓名边"
+    },
+    "R6": {
+      "credit": 0.5,
+      "evidence": "申请人request_worker在derive中，但无人员边"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "approve_date参与filter但缺边界/最终字段确认"
+    },
+    "C2": {
+      "credit": 0.5,
+      "evidence": "实际换表有filter与meter_change_date，但无确定非空判定"
+    },
+    "C3": {
+      "credit": 0.5,
+      "evidence": "newto与拆表oldto，原表读数缺"
+    },
+    "C4": {
+      "credit": 0,
+      "evidence": "缺负数分支"
+    },
+    "C5": {
+      "credit": 0,
+      "evidence": "缺正数分支"
+    },
+    "C6": {
+      "credit": 1,
+      "evidence": "工单明细，无汇总"
+    },
+    "extras": {
+      "calculations": [
+        "按工单id额外去重、可能折叠连接展开的行。"
+      ]
+    },
+    "prediction_sha256": "601929fb2466058735ec8d8c88c679183575ba0538f489fcbc48a3f20d081180"
+  },
+  "18": {
+    "R1": {
+      "credit": 0.5,
+      "evidence": "账单→阶梯明细fee_id，但非历史用水明细、缺ltdno/inner"
+    },
+    "R2": {
+      "credit": 0,
+      "evidence": "无用水信息"
+    },
+    "R3": {
+      "credit": 0,
+      "evidence": "无阶梯定义连接"
+    },
+    "R4": {
+      "credit": 0,
+      "evidence": "客户档案误选客户基本信息并以consumer_no连接"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "账单日期与抄表日期两种候选，边界未定"
+    },
+    "C2": {
+      "credit": 0.5,
+      "evidence": "project提出以客户编号限定，未落到参数filter"
+    },
+    "C3": {
+      "credit": 0.5,
+      "evidence": "按fee_id和client_no分组，其他键不全"
+    },
+    "C4": {
+      "credit": 0,
+      "evidence": "无命中后NULL按1"
+    },
+    "C5": {
+      "credit": 0.5,
+      "evidence": "按档位条件汇总字段是water_num，缺原规则及NULL"
+    },
+    "C6": {
+      "credit": 0,
+      "evidence": "无分档金额"
+    },
+    "C7": {
+      "credit": 0,
+      "evidence": "无小计运算"
+    },
+    "C8": {
+      "credit": 0,
+      "evidence": "无区间合计步骤"
+    },
+    "extras": {
+      "calculations": [
+        "额外排除冲红／按账单状态筛选"
+      ]
+    },
+    "prediction_sha256": "97690d8bbd0620a7278ac2297e88bd1cc0655e0fe9a2da9c09b3b9d83a7ad934"
+  }
+}

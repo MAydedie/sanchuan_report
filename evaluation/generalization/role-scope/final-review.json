@@ -1,0 +1,211 @@
+{
+  "10": {
+    "R1": {
+      "credit": 0.5,
+      "evidence": "customer_no关系正确但LEFT。"
+    },
+    "R2": {
+      "credit": 0.5,
+      "evidence": "book_no/ltdno找表册，LEFT。"
+    },
+    "R3": {
+      "credit": 0.5,
+      "evidence": "area_no找片区，LEFT。"
+    },
+    "R4": {
+      "credit": 0.5,
+      "evidence": "户档ltdno到组织名列入role_lookups，映射键和INNER待核。"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "每户当前余额但未给当前时间展示。"
+    },
+    "C2": {
+      "credit": 1,
+      "evidence": "两个可选参数均落入filter。"
+    },
+    "C3": {
+      "credit": 1,
+      "evidence": "账户balance投影。"
+    },
+    "C4": {
+      "credit": 1,
+      "evidence": "表达式balance−frozen_balance，未替零。"
+    },
+    "C5": {
+      "credit": 0,
+      "evidence": "有效步骤到filter为止，两项分别求和因字段校验降级或缺失。"
+    },
+    "prediction_sha256": "aa600b14295ac713b8fe8708fedba64cb5a9c090e6fa46ea2b00b8ca1b641393"
+  },
+  "12": {
+    "R1": {
+      "credit": 0,
+      "evidence": "未选客户档案。"
+    },
+    "R2": {
+      "credit": 0,
+      "evidence": "未选客户价格。"
+    },
+    "R3": {
+      "credit": 0,
+      "evidence": "只投影水价档案，客户价格有效路径缺。"
+    },
+    "R4": {
+      "credit": 0.5,
+      "evidence": "remove_id到拆表id正确，未给LEFT。"
+    },
+    "R5": {
+      "credit": 0.5,
+      "evidence": "选择construction_worker_id到人员姓名，图边待核。"
+    },
+    "R6": {
+      "credit": 0.5,
+      "evidence": "主工单request_worker和拆表apply_owner同时作为申请人，未证实主单到用户的LEFT。"
+    },
+    "C1": {
+      "credit": 0,
+      "evidence": "approve_date还是meter_change_date作为期间仍待核，没有日期限制步骤。"
+    },
+    "C2": {
+      "credit": 0.5,
+      "evidence": "以换表动作和日期筛实际工单，但无明确meter_change_date非空。"
+    },
+    "C3": {
+      "credit": 0.5,
+      "evidence": "换表和拆表oldto可辨，缺新表newto。"
+    },
+    "C4": {
+      "credit": 0,
+      "evidence": "投影旧余额但无负值分支。"
+    },
+    "C5": {
+      "credit": 0,
+      "evidence": "投影旧余额但无正值分支。"
+    },
+    "C6": {
+      "credit": 1,
+      "evidence": "按换表工单一行，无总计。"
+    },
+    "prediction_sha256": "6c2ce3ad05cb8a45d27abd8ec48b326ff4651964a47e217b45058c3eadf1cf71"
+  },
+  "18": {
+    "R1": {
+      "credit": 1,
+      "evidence": "fee_id和ltdno内连用量。"
+    },
+    "R2": {
+      "credit": 0,
+      "evidence": "缺用水信息。"
+    },
+    "R3": {
+      "credit": 0,
+      "evidence": "未选阶梯定义，字段规则未通过。"
+    },
+    "R4": {
+      "credit": 0.5,
+      "evidence": "账单到客户档案按户号，但缺完整键及LEFT。"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "fee_date筛选但端点未定。"
+    },
+    "C2": {
+      "credit": 0.5,
+      "evidence": "有单户filter，在户号与姓名之间仍待核。"
+    },
+    "C3": {
+      "credit": 0.5,
+      "evidence": "按fee_id、户号分组，缺地址与表号。"
+    },
+    "C4": {
+      "credit": 0,
+      "evidence": "未给命中算法后NULL阶梯归到1。"
+    },
+    "C5": {
+      "credit": 0.5,
+      "evidence": "conditional_sum绑定charge_water，缺档位映射及空值补零。"
+    },
+    "C6": {
+      "credit": 0.5,
+      "evidence": "conditional_sum绑定item1_money，缺各档与空值依据。"
+    },
+    "C7": {
+      "credit": 0.5,
+      "evidence": "将item1_money算单期小计，未落实仅三档。"
+    },
+    "C8": {
+      "credit": 0,
+      "evidence": "只有输出描述提及区间总计，未下发区间汇总步骤。"
+    },
+    "prediction_sha256": "bcc4f55b4d782808ee6e39eaaad5cb7c86b8d31ae26fbd344795854225855d56"
+  },
+  "A": {
+    "checks": [
+      [
+        1,
+        "按review_date筛，每个任务一行。"
+      ],
+      [
+        1,
+        "role_lookups将deliver_by单独指向人员中心实名。"
+      ],
+      [
+        1,
+        "review_by到人员表id为独立候选，标出最终审批阶段仍待证。"
+      ]
+    ],
+    "prediction_sha256": "394a44411428f6e45025e9ddacc265d1e4e700c6bf491657182dd1e5e1b73ce5"
+  },
+  "B": {
+    "checks": [
+      [
+        1,
+        "bill_settle_date时间窗口。"
+      ],
+      [
+        1,
+        "按bill_settle_worker分组，每位结算员一行。"
+      ],
+      [
+        0.5,
+        "average绑定bill_money_received。但先执行空金额filter，全空组可能被剔除。"
+      ]
+    ],
+    "prediction_sha256": "05b975934ac84f04cf92605de2b0322587e785b01c80cfdaae4679e0ad35a35c"
+  },
+  "C": {
+    "checks": [
+      [
+        1,
+        "按back_time−dispatch_time算耗时。"
+      ],
+      [
+        1,
+        "阈值参数与非工作时间扣除都留待确认。"
+      ],
+      [
+        1,
+        "逐工单，超时判定等待阈值，未预设具体时长。"
+      ]
+    ],
+    "prediction_sha256": "b593ebc6df03debcd2f863641e17d53d84529983058416557a283ce503efd8e5"
+  },
+  "D": {
+    "checks": [
+      [
+        1,
+        "tb_cpd_copy_data.this_copy_date限期。"
+      ],
+      [
+        0.5,
+        "从ltdno找组织name的角色被交付，具体目的键未确定。"
+      ],
+      [
+        0.5,
+        "终层纠正为按ltdno，但前置distinct仍按name+client_no，同名单位的重复户号可能提前合并。"
+      ]
+    ],
+    "prediction_sha256": "123da5c982b8ada6b48b1231b41df1322b76651bf8d940f58872b905a696d335"
+  }
+}

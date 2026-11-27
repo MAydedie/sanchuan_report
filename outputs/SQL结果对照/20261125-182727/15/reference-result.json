@@ -1,0 +1,20 @@
+{
+  "case": "15",
+  "title": "缴费记录单户-赤峰",
+  "reference": "D:\\三川\\许哥需求澄清\\sanchuan_demo_re\\sanchuan_demo_re\\赤峰-19报表_V1.0\\15_缴费记录单户-赤峰.md",
+  "source_sha256": "b16c6fc4c9f8e70d420f171dd9fa5de68774512406a056d18b7b857bcb36a19c",
+  "scope": "完整取数 SQL（全部页）",
+  "parameters": {
+    "st_date": "2017-08-20",
+    "end_date": "2017-08-20 23:59:59",
+    "hh": "本机所选卡表流水户号"
+  },
+  "modes": {
+    "default": {
+      "rows": 1
+    }
+  },
+  "status": "ok",
+  "rows": 1,
+  "mode": "default"
+}

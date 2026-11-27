@@ -1,0 +1,19 @@
+{
+  "direct_select_rows": 1,
+  "textual_total_rows": 1,
+  "non_total_rows": 0,
+  "distinct_raw_rows": 1,
+  "column_names_if_nonempty": [
+    "时间",
+    "户号",
+    "户名",
+    "地址",
+    "表号",
+    "水厂",
+    "片区",
+    "表册",
+    "可用余额",
+    "账户余额"
+  ],
+  "row_multiset_sha256": "8a201c5498d885c1ee1da1122343befd96c469f147fb52994b5992c228c528a4"
+}

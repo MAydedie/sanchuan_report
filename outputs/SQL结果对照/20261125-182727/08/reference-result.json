@@ -1,0 +1,22 @@
+{
+  "case": "08",
+  "title": "合开发表统计汇总表-赤峰",
+  "reference": "D:\\三川\\许哥需求澄清\\sanchuan_demo_re\\sanchuan_demo_re\\赤峰-19报表_V1.0\\08_合开发表统计汇总表-赤峰.md",
+  "source_sha256": "f7dbbbf42acef52736257aadde36ffca004c845e48bef99731e9d701e6d06dd0",
+  "scope": "完整取数 SQL（全部页）",
+  "parameters": {
+    "st_date": "2026-06-01",
+    "end_date": "2026-06-01 23:59:59"
+  },
+  "modes": {
+    "default": {
+      "error": "MySQL 1055，Expression #3 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'db_yzl2_tenant_851315.t.created_date' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by\r"
+    },
+    "legacy_group": {
+      "rows": 0
+    }
+  },
+  "status": "ok",
+  "rows": 0,
+  "mode": "legacy_group"
+}

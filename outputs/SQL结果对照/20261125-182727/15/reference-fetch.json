@@ -1,0 +1,19 @@
+{
+  "direct_select_rows": 1,
+  "textual_total_rows": 1,
+  "non_total_rows": 0,
+  "distinct_raw_rows": 1,
+  "column_names_if_nonempty": [
+    "序号",
+    "水表类型",
+    "流水号",
+    "表身号",
+    "缴费类型",
+    "结算方式",
+    "缴费日期",
+    "上期余额",
+    "本期余额",
+    "实收金额"
+  ],
+  "row_multiset_sha256": "b88e6f3ccd42484008c1a6dd1dd2e114523a26eb96adabdc6ce5fbea9acd56d8"
+}

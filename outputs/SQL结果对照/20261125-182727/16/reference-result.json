@@ -1,0 +1,19 @@
+{
+  "case": "16",
+  "title": "缴费记录大表-赤峰",
+  "reference": "D:\\三川\\许哥需求澄清\\sanchuan_demo_re\\sanchuan_demo_re\\赤峰-19报表_V1.0\\16_缴费记录大表-赤峰.md",
+  "source_sha256": "9a1e5795964fb4fc922754ba9cc8ad2f4bc04666a3ea20c5558603645d8a7d24",
+  "scope": "完整取数 SQL（全部页）",
+  "parameters": {
+    "st_date": "2026-06-01",
+    "end_date": "2026-06-01 23:59:59"
+  },
+  "modes": {
+    "default": {
+      "rows": 1
+    }
+  },
+  "status": "ok",
+  "rows": 1,
+  "mode": "default"
+}

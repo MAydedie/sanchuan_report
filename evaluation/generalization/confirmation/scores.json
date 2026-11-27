@@ -1,0 +1,31 @@
+{
+  "frozen_inputs_sha256": "16cc3d6dccbe8514f345e6309eeb7fbc55c4cd6999e2fca523973c0683fe8175",
+  "rubric": "每题3项，每项0或1，无半分，四题等权。",
+  "arms": {
+    "baseline": {
+      "earned": 4,
+      "possible": 12,
+      "percent": 33.333333333333336,
+      "case_points_out_of_3": {
+        "T1": 0,
+        "T2": 0,
+        "T3": 2,
+        "T4": 2
+      },
+      "prediction_sha256": "ecec9c3303895b22d227593a88af24ee13d43494a9a1ff528e64f95a750eb8ce"
+    },
+    "rules": {
+      "earned": 10,
+      "possible": 12,
+      "percent": 83.33333333333333,
+      "case_points_out_of_3": {
+        "T1": 2,
+        "T2": 2,
+        "T3": 3,
+        "T4": 3
+      },
+      "prediction_sha256": "9c2233a9e4e270ae4f44a6d242c6c3578c140669ade16fd449bfc93e7e775f59"
+    }
+  },
+  "limits": "4条新措辞，每个输入每种服务只采样一次；比较两完整路径而非单一规则的净效应。第4题评估拒绝确定口径的能力，之前研究过类似缺数据主题。第3题的提出和判分关注业务粒度，不能证明下游生成SQL正确。"
+}

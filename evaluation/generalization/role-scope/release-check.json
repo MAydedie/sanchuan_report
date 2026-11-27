@@ -1,0 +1,61 @@
+{
+  "endpoint": "http://127.0.0.1:8791",
+  "reviewed_cases": 11,
+  "perfect": 11,
+  "macro": {
+    "databases": 100.0,
+    "tables": 100.0,
+    "relations": 100.0,
+    "calculations": 100.0
+  },
+  "case_fingerprints": {
+    "02": "dcac2f60897d4771cda6378ad6afcaf0d5262404419f972dce0357d291d44849",
+    "03": "1ed739a82c5de4e9656368be63e79e0baa4a63843d21d2badc425a6e5fcbc945",
+    "04": "a91f3b065d4bd2efee5aecc6c708851251dc06bd7c737c703d643c218992e311",
+    "05": "63cd795cbef4fbf0f08eaf1a4b982b3bb1fb85d0f9291c7c27cffa8c57d51fb2",
+    "06": "838fd8e021c4743c0c121dbc74fedd1cc769761700374199a093409bd5c8ef98",
+    "08": "0d6ede44147465d16297f8c39add244640038673e7ec9c3e6b19adb9f80e1433",
+    "11": "070b0548afcd2c531e927d71d0640db5ad4299702e2df655d58999cb2f0fc847",
+    "14": "d6f6dfe5e04c55445ea90987b9a6aeb80faa3b92be1fbf21a72e02b0266bdec6",
+    "15": "aeab16eb51771f7ba72837ee8d69a6a42618a63539d1b33116e2978206f0cec9",
+    "16": "2816f33e30820dd5b6fe12c5ddeb4fafe1c6c3492528ee9fbe8eb9f65b2c897b",
+    "17": "8a68e2c2821eb130e271717d98a2bb1a1ad2a076e99dbfad11eaf46e99d80735"
+  },
+  "clarification_invalid": {
+    "selected": "original",
+    "reason": "clarification_unavailable",
+    "clarification_source": "none",
+    "provisional": false
+  },
+  "role_lookup": {
+    "role": "经办人",
+    "entity": "person",
+    "quote": "经手人",
+    "target": "db_user_center.tb_sys_user",
+    "target_unique": true,
+    "display_column": "real_name",
+    "source_columns": [
+      "created_by"
+    ],
+    "local_display_columns": [],
+    "basis": "reviewed_role_relation",
+    "key_pairs": [
+      [
+        "created_by",
+        "id"
+      ]
+    ],
+    "needs_lookup": true,
+    "unresolved": [],
+    "rule_id": "relation-40d4d7d925b714"
+  },
+  "source_sha256": {
+    "services/rule_engine.py": "528df20d4bf1e646d2db29c6aa371f74fed5bd30a18ea2489f892ab13721a7e4",
+    "services/rule_retrieval.py": "989835185bdfaba7b8b2ec96ce75ed6be070b42a326aa40b2246b32aa3dc2433",
+    "services/calculation_scope.py": "46590d8ff68badc95788cbd747b41d88c45de040850ccf844c139786f0d65dc2",
+    "services/role_evidence.py": "117bfbce8c3c61fbb77a9afa74e4467496ae92d0d43ba9484d4b544599dea155",
+    "services/role_handoff.py": "80e466044733729cb833d93bc2393e6c2c810fa4644be946fcea0603e3e07db6",
+    "services/plan_connections.py": "c2c07d77048918edd1b7a9652577adc9658bf1dfad8555bb2751232b24577c08",
+    "services/relationship_evidence.py": "5d545953cc0506cc5bb768150e92c750a3c2af23f6aa310a9c97c012a9f1fc43"
+  }
+}

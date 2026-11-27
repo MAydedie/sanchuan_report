@@ -1,0 +1,3197 @@
+{
+  "id": "4c731471-0db5-4828-ad10-aea07fde8a8f",
+  "status": "needs_clarification",
+  "message": "水表段 tb_daily_chg 与 tb_pregathering_detail 按 jr_serialid+charge_way 的关联关系在图谱中缺失，无法确认关联唯一性，存在一对多放大风险；水表段结算方式 tb_alg_fee_price.algorithm_name 的取数链路（tb_daily_chg→tb_arc_client_info→tb_arc_client_price→tb_alg_fee_price）未在图谱中闭合；卡表段 chargeWay 字典关联键（dict_no='chargeWay' 与 dict_value_actual=bill_charge_way）未在图谱中确认；取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_daily_chg.deal_type；取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count；关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0268；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0268；缺少=[\"D.db_yzl2_tenant_851315.tb_card_record.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。；关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0287；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0287；缺少=[\"D.db_yzl2_tenant_851315.tb_pregathering_detail.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。；关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0413；关联条件需要定位模块补齐：R.source.db_yzl2_tenant_851315.R0413；需求未完整覆盖：查询限定在指定日期区间内，两段均按缴费日期（created_date）落在该区间筛选；需求未完整覆盖：输出实收总计：明细合并后对实收金额求和并保留两位小数；需求未完整覆盖：水表段以 tb_daily_chg 为主表，按 jr_serialid 与 charge_way 双键左关联 tb_pregathering_detail 取得上期/本期余额；需求未完整覆盖：结算方式：水表段取水价名称 tb_alg_fee_price.algorithm_name，卡表段取 chargeWay 字典 tb_sys_dict_value.dict_value_display",
+  "questions": [
+    "水表预存段的结算方式（水价名称）与卡表充值段的结算方式（chargeWay 字典显示值）分别取数，请确认两段结算方式是否都需输出，以及水表段水价名称按客户当前水价还是按缴费时点水价取值。"
+  ],
+  "evidence": {
+    "version": "sql-grounding-1.3.11",
+    "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+    "question": "查询单户/单表在指定日期区间内的缴费流水：水表预存与卡表充值两段的流水号、表身号、缴费日期、上期/本期余额与实收金额，并给出实收总计。",
+    "requirements": [
+      {
+        "id": "r1",
+        "text": "查询结果需包含水表预存段与卡表充值段两类缴费流水明细",
+        "role": "scope"
+      },
+      {
+        "id": "r2",
+        "text": "查询限定在指定日期区间内，两段均按缴费日期（created_date）落在该区间筛选",
+        "role": "time"
+      },
+      {
+        "id": "r3",
+        "text": "查询限定为单户/单表，即按户号、表身号（水卡号）等定位到单个客户/单只表",
+        "role": "filter"
+      },
+      {
+        "id": "r4",
+        "text": "输出流水号：水表段取 tb_daily_chg.jr_serialid，卡表段取 tb_card_record.trade_no",
+        "role": "output"
+      },
+      {
+        "id": "r5",
+        "text": "输出表身号：两段均取客户档案 tb_arc_client_info.meter_no",
+        "role": "output"
+      },
+      {
+        "id": "r6",
+        "text": "输出缴费日期：两段均取 created_date",
+        "role": "output"
+      },
+      {
+        "id": "r7",
+        "text": "输出上期余额：水表段取 tb_pregathering_detail.last_balance，卡表段取 tb_fee_info.jr_last_balance",
+        "role": "output"
+      },
+      {
+        "id": "r8",
+        "text": "输出本期余额：水表段取 tb_pregathering_detail.curr_balance，卡表段取 tb_fee_info.jr_curr_balance",
+        "role": "output"
+      },
+      {
+        "id": "r9",
+        "text": "输出实收金额：水表段取 tb_daily_chg.jr_trans_money_in，卡表段取 tb_card_record.amount",
+        "role": "output"
+      },
+      {
+        "id": "r10",
+        "text": "输出实收总计：明细合并后对实收金额求和并保留两位小数",
+        "role": "output"
+      },
+      {
+        "id": "r11",
+        "text": "水表段以 tb_daily_chg 为主表，按 jr_serialid 与 charge_way 双键左关联 tb_pregathering_detail 取得上期/本期余额",
+        "role": "scope"
+      },
+      {
+        "id": "r12",
+        "text": "卡表段以 tb_card_record 为主表，按 fee_id 左关联 tb_fee_info 取得上期/本期余额",
+        "role": "scope"
+      },
+      {
+        "id": "r13",
+        "text": "卡表段要求 buy_date 非空",
+        "role": "filter"
+      },
+      {
+        "id": "r14",
+        "text": "两段结果按 union all 合并为明细，不做去重",
+        "role": "scope"
+      },
+      {
+        "id": "r15",
+        "text": "水表段需排除 deal_type 为 5 且 jr_paybill_count 为 0 的记录",
+        "role": "filter"
+      },
+      {
+        "id": "r16",
+        "text": "结算方式：水表段取水价名称 tb_alg_fee_price.algorithm_name，卡表段取 chargeWay 字典 tb_sys_dict_value.dict_value_display",
+        "role": "output"
+      }
+    ],
+    "bindings": [
+      {
+        "requirement": "r4",
+        "field": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_serialid",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_serialid"
+        ],
+        "reason": "水表段流水号，来源列定义即交易流水号"
+      },
+      {
+        "requirement": "r4",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.trade_no",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.trade_no"
+        ],
+        "reason": "卡表段流水号，来源列定义即第三方交易流水号"
+      },
+      {
+        "requirement": "r5",
+        "field": "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_no",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_arc_client_info.meter_no"
+        ],
+        "reason": "两段表身号统一取客户档案表身号；tb_card_record.meter_no 为同名候选但需求明确指定客户档案"
+      },
+      {
+        "requirement": "r6",
+        "field": "D.db_yzl2_tenant_851315.tb_daily_chg.created_date",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_daily_chg.created_date"
+        ],
+        "reason": "水表段缴费日期与时间筛选字段"
+      },
+      {
+        "requirement": "r6",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.created_date",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.created_date"
+        ],
+        "reason": "卡表段缴费日期与时间筛选字段；未采用 buy_date 作时间口径，buy_date 仅用于非空过滤"
+      },
+      {
+        "requirement": "r7",
+        "field": "D.db_yzl2_tenant_851315.tb_pregathering_detail.last_balance",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_pregathering_detail.last_balance"
+        ],
+        "reason": "水表段上期余额；排除 tb_daily_chg_detail.jr_last_balance（另一明细表）"
+      },
+      {
+        "requirement": "r7",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_info.jr_last_balance",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_info.jr_last_balance"
+        ],
+        "reason": "卡表段上期余额"
+      },
+      {
+        "requirement": "r8",
+        "field": "D.db_yzl2_tenant_851315.tb_pregathering_detail.curr_balance",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_pregathering_detail.curr_balance"
+        ],
+        "reason": "水表段本期余额"
+      },
+      {
+        "requirement": "r8",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_info.jr_curr_balance",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_info.jr_curr_balance"
+        ],
+        "reason": "卡表段本期余额"
+      },
+      {
+        "requirement": "r9",
+        "field": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_in",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_in"
+        ],
+        "reason": "水表段实收金额（收入）；排除 jr_trans_money_out 支出"
+      },
+      {
+        "requirement": "r9",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.amount",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.amount"
+        ],
+        "reason": "卡表段实收金额；排除 buy_money 购买金额"
+      },
+      {
+        "requirement": "r11",
+        "field": "D.db_yzl2_tenant_851315.tb_daily_chg.charge_way",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_daily_chg.charge_way"
+        ],
+        "reason": "水表段双键关联之一"
+      },
+      {
+        "requirement": "r11",
+        "field": "D.db_yzl2_tenant_851315.tb_pregathering_detail.jr_serialid",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_pregathering_detail.jr_serialid"
+        ],
+        "reason": "水表段双键关联之一（缴费批次）"
+      },
+      {
+        "requirement": "r11",
+        "field": "D.db_yzl2_tenant_851315.tb_pregathering_detail.charge_way",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_pregathering_detail.charge_way"
+        ],
+        "reason": "水表段双键关联之一（销账方式）"
+      },
+      {
+        "requirement": "r12",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.fee_id",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.fee_id"
+        ],
+        "reason": "卡表段关联键"
+      },
+      {
+        "requirement": "r12",
+        "field": "D.db_yzl2_tenant_851315.tb_fee_info.fee_id",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_fee_info.fee_id"
+        ],
+        "reason": "卡表段关联键"
+      },
+      {
+        "requirement": "r13",
+        "field": "D.db_yzl2_tenant_851315.tb_card_record.buy_date",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_card_record.buy_date"
+        ],
+        "reason": "卡表段 buy_date 非空过滤"
+      },
+      {
+        "requirement": "r15",
+        "field": "D.db_yzl2_tenant_851315.tb_daily_chg.deal_type",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_daily_chg.deal_type"
+        ],
+        "reason": "排除 deal_type=5（转余额）"
+      },
+      {
+        "requirement": "r15",
+        "field": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+        "status": "explicit",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count"
+        ],
+        "reason": "排除 jr_paybill_count=0"
+      },
+      {
+        "requirement": "r16",
+        "field": "D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_name",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_name"
+        ],
+        "reason": "水表段结算方式取水价名称；但 tb_daily_chg 到 tb_alg_fee_price 无直接来源关系，需经 tb_arc_client_info→tb_arc_client_price→tb_alg_fee_price，该链路未在图谱中闭合"
+      },
+      {
+        "requirement": "r16",
+        "field": "D.db_yzl2_tenant_851315.tb_sys_dict_value.dict_value_display",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_sys_dict_value.dict_value_display"
+        ],
+        "reason": "卡表段 chargeWay 字典显示值；字典关联键（dict_no='chargeWay' 与 dict_value_actual=bill_charge_way）未在图谱中确认"
+      },
+      {
+        "requirement": "r3",
+        "field": "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_arc_client_info.client_no"
+        ],
+        "reason": "单户定位键；具体取值由执行人员填写参数"
+      },
+      {
+        "requirement": "r3",
+        "field": "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_no",
+        "status": "source_supported",
+        "evidence": [
+          "property:D.db_yzl2_tenant_851315.tb_arc_client_info.meter_no"
+        ],
+        "reason": "单表定位键（表身号/水卡号）；具体取值由执行人员填写参数"
+      }
+    ],
+    "values": [
+      {
+        "field": "D.db_yzl2_tenant_851315.tb_daily_chg.deal_type",
+        "value": "5",
+        "origin": "question",
+        "quote": "排除 deal_type 为 5",
+        "reason": "排除转余额业务类型"
+      },
+      {
+        "field": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+        "value": "0",
+        "origin": "question",
+        "quote": "jr_paybill_count 为 0",
+        "reason": "排除销账账单数为0的记录"
+      }
+    ],
+    "relations": [
+      "R.source.db_yzl2_tenant_851315.R0268",
+      "R.source.db_yzl2_tenant_851315.R0287",
+      "R.source.db_yzl2_tenant_851315.R0413"
+    ],
+    "operations": {
+      "grain": "两类单户/单表缴费流水明细（水表预存段 + 卡表充值段，union all 不去重），另附实收总计行",
+      "aggregation": "实收总计 = ROUND(SUM(实收金额),2)，实收金额水表段取 jr_trans_money_in、卡表段取 amount",
+      "time": "两段均按 created_date 落在指定日期区间筛选；卡表段另要求 buy_date 非空（仅过滤，不作时间口径）",
+      "exclusions": "水表段排除 deal_type=5 且 jr_paybill_count=0；卡表段排除 buy_date 为空的记录；两段 union all 不去重",
+      "notes": "水表段 tb_daily_chg 与 tb_pregathering_detail 按 jr_serialid+charge_way 左关联，图谱无该来源关系，需生成模块按完整双键预聚合或 EXISTS 防止一对多放大；卡表段 tb_card_record 与 tb_fee_info 按 fee_id 左关联（R0413，1:N，需按 fee_id 预聚合）；表身号统一取 tb_arc_client_info.meter_no，需经 client_no 关联（R0268/R0287，均带 ltdno 范围待核验）；水表段结算方式需经 tb_arc_client_info→tb_arc_client_price→tb_alg_fee_price 链路，图谱未闭合；卡表段字典关联键未确认；单户/单表定位参数（户号、表身号等）由执行人员填写"
+    },
+    "coverage": [
+      {
+        "requirement": "r1",
+        "covered": true,
+        "reason": "两段来源表与 union all 已定位"
+      },
+      {
+        "requirement": "r2",
+        "covered": true,
+        "reason": "两段 created_date 已绑定，区间参数待填写"
+      },
+      {
+        "requirement": "r3",
+        "covered": true,
+        "reason": "户号/表身号定位字段已绑定，取值参数待填写"
+      },
+      {
+        "requirement": "r4",
+        "covered": true,
+        "reason": "两段流水号字段已定位"
+      },
+      {
+        "requirement": "r5",
+        "covered": true,
+        "reason": "表身号统一取 tb_arc_client_info.meter_no"
+      },
+      {
+        "requirement": "r6",
+        "covered": true,
+        "reason": "两段 created_date 已定位"
+      },
+      {
+        "requirement": "r7",
+        "covered": true,
+        "reason": "两段上期余额字段已定位"
+      },
+      {
+        "requirement": "r8",
+        "covered": true,
+        "reason": "两段本期余额字段已定位"
+      },
+      {
+        "requirement": "r9",
+        "covered": true,
+        "reason": "两段实收金额字段已定位"
+      },
+      {
+        "requirement": "r10",
+        "covered": true,
+        "reason": "总计聚合口径已说明"
+      },
+      {
+        "requirement": "r11",
+        "covered": false,
+        "reason": "tb_daily_chg 与 tb_pregathering_detail 按 jr_serialid+charge_way 的来源关系在图谱中不存在，仅字段存在，关联唯一性无法证明"
+      },
+      {
+        "requirement": "r12",
+        "covered": true,
+        "reason": "R0413 提供 fee_id 关联，需按 fee_id 预聚合防放大"
+      },
+      {
+        "requirement": "r13",
+        "covered": true,
+        "reason": "buy_date 非空过滤已绑定"
+      },
+      {
+        "requirement": "r14",
+        "covered": true,
+        "reason": "union all 不去重已说明"
+      },
+      {
+        "requirement": "r15",
+        "covered": true,
+        "reason": "deal_type=5 与 jr_paybill_count=0 排除条件已绑定"
+      },
+      {
+        "requirement": "r16",
+        "covered": false,
+        "reason": "水表段水价名称链路与卡表段字典关联键均未在图谱中闭合"
+      }
+    ],
+    "unresolved": [
+      "水表段 tb_daily_chg 与 tb_pregathering_detail 按 jr_serialid+charge_way 的关联关系在图谱中缺失，无法确认关联唯一性，存在一对多放大风险",
+      "水表段结算方式 tb_alg_fee_price.algorithm_name 的取数链路（tb_daily_chg→tb_arc_client_info→tb_arc_client_price→tb_alg_fee_price）未在图谱中闭合",
+      "卡表段 chargeWay 字典关联键（dict_no='chargeWay' 与 dict_value_actual=bill_charge_way）未在图谱中确认",
+      "取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_daily_chg.deal_type",
+      "取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+      "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0268；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0268；缺少=[\"D.db_yzl2_tenant_851315.tb_card_record.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+      "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0287；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0287；缺少=[\"D.db_yzl2_tenant_851315.tb_pregathering_detail.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+      "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0413；关联条件需要定位模块补齐：R.source.db_yzl2_tenant_851315.R0413",
+      "需求未完整覆盖：查询限定在指定日期区间内，两段均按缴费日期（created_date）落在该区间筛选",
+      "需求未完整覆盖：输出实收总计：明细合并后对实收金额求和并保留两位小数",
+      "需求未完整覆盖：水表段以 tb_daily_chg 为主表，按 jr_serialid 与 charge_way 双键左关联 tb_pregathering_detail 取得上期/本期余额",
+      "需求未完整覆盖：结算方式：水表段取水价名称 tb_alg_fee_price.algorithm_name，卡表段取 chargeWay 字典 tb_sys_dict_value.dict_value_display"
+    ],
+    "clarifications": [
+      "水表预存段的结算方式（水价名称）与卡表充值段的结算方式（chargeWay 字典显示值）分别取数，请确认两段结算方式是否都需输出，以及水表段水价名称按客户当前水价还是按缴费时点水价取值。"
+    ],
+    "trace": {
+      "promptVersion": "sql-grounding-1.3.11",
+      "parsedRequirements": [
+        {
+          "id": "r1",
+          "text": "查询结果需包含水表预存段与卡表充值段两类缴费流水明细",
+          "role": "scope"
+        },
+        {
+          "id": "r2",
+          "text": "查询限定在指定日期区间内，两段均按缴费日期（created_date）落在该区间筛选",
+          "role": "time"
+        },
+        {
+          "id": "r3",
+          "text": "查询限定为单户/单表，即按户号、表身号（水卡号）等定位到单个客户/单只表",
+          "role": "filter"
+        },
+        {
+          "id": "r4",
+          "text": "输出流水号：水表段取 tb_daily_chg.jr_serialid，卡表段取 tb_card_record.trade_no",
+          "role": "output"
+        },
+        {
+          "id": "r5",
+          "text": "输出表身号：两段均取客户档案 tb_arc_client_info.meter_no",
+          "role": "output"
+        },
+        {
+          "id": "r6",
+          "text": "输出缴费日期：两段均取 created_date",
+          "role": "output"
+        },
+        {
+          "id": "r7",
+          "text": "输出上期余额：水表段取 tb_pregathering_detail.last_balance，卡表段取 tb_fee_info.jr_last_balance",
+          "role": "output"
+        },
+        {
+          "id": "r8",
+          "text": "输出本期余额：水表段取 tb_pregathering_detail.curr_balance，卡表段取 tb_fee_info.jr_curr_balance",
+          "role": "output"
+        },
+        {
+          "id": "r9",
+          "text": "输出实收金额：水表段取 tb_daily_chg.jr_trans_money_in，卡表段取 tb_card_record.amount",
+          "role": "output"
+        },
+        {
+          "id": "r10",
+          "text": "输出实收总计：明细合并后对实收金额求和并保留两位小数",
+          "role": "output"
+        },
+        {
+          "id": "r11",
+          "text": "水表段以 tb_daily_chg 为主表，按 jr_serialid 与 charge_way 双键左关联 tb_pregathering_detail 取得上期/本期余额",
+          "role": "scope"
+        },
+        {
+          "id": "r12",
+          "text": "卡表段以 tb_card_record 为主表，按 fee_id 左关联 tb_fee_info 取得上期/本期余额",
+          "role": "scope"
+        },
+        {
+          "id": "r13",
+          "text": "卡表段要求 buy_date 非空",
+          "role": "filter"
+        },
+        {
+          "id": "r14",
+          "text": "两段结果按 union all 合并为明细，不做去重",
+          "role": "scope"
+        },
+        {
+          "id": "r15",
+          "text": "水表段需排除 deal_type 为 5 且 jr_paybill_count 为 0 的记录",
+          "role": "filter"
+        },
+        {
+          "id": "r16",
+          "text": "结算方式：水表段取水价名称 tb_alg_fee_price.algorithm_name，卡表段取 chargeWay 字典 tb_sys_dict_value.dict_value_display",
+          "role": "output"
+        }
+      ],
+      "requirementRoleAudit": {
+        "roles": [
+          {
+            "id": "r1",
+            "role": "scope",
+            "reason": "说明结果需覆盖水表预存段与卡表充值段两类流水，属于结果范围/来源选择，不排除记录。"
+          },
+          {
+            "id": "r2",
+            "role": "time",
+            "reason": "明确要求两段均按缴费日期 created_date 落在指定日期区间筛选，构成基于业务时间实际排除区间外记录的比较条件。"
+          },
+          {
+            "id": "r3",
+            "role": "filter",
+            "reason": "限定为单户/单表，按户号、表身号等定位单个客户/单只表，实际排除其他客户/表记录。"
+          },
+          {
+            "id": "r4",
+            "role": "output",
+            "reason": "指定两段流水号的输出字段来源。"
+          },
+          {
+            "id": "r5",
+            "role": "output",
+            "reason": "指定两段表身号输出取客户档案 meter_no。"
+          },
+          {
+            "id": "r6",
+            "role": "output",
+            "reason": "指定两段缴费日期输出字段。"
+          },
+          {
+            "id": "r7",
+            "role": "output",
+            "reason": "指定两段上期余额输出字段来源。"
+          },
+          {
+            "id": "r8",
+            "role": "output",
+            "reason": "指定两段本期余额输出字段来源。"
+          },
+          {
+            "id": "r9",
+            "role": "output",
+            "reason": "指定两段实收金额输出字段来源。"
+          },
+          {
+            "id": "r10",
+            "role": "output",
+            "reason": "要求明细合并后对实收金额求和并保留两位小数，属于汇总输出计算。"
+          },
+          {
+            "id": "r11",
+            "role": "scope",
+            "reason": "说明水表段主表及双键左关联取余额的来源与关联方式，属于来源/计算口径说明，不排除记录。"
+          },
+          {
+            "id": "r12",
+            "role": "scope",
+            "reason": "说明卡表段主表及按 fee_id 左关联取余额的来源与关联方式，属于来源/计算口径说明，不排除记录。"
+          },
+          {
+            "id": "r13",
+            "role": "filter",
+            "reason": "要求卡表段 buy_date 非空，实际排除 buy_date 为空的记录。"
+          },
+          {
+            "id": "r14",
+            "role": "scope",
+            "reason": "说明两段 union all 合并且不去重，属于结果合并口径，不排除记录。"
+          },
+          {
+            "id": "r15",
+            "role": "filter",
+            "reason": "明确排除 deal_type 为 5 且 jr_paybill_count 为 0 的水表段记录，实际排除某些记录。"
+          },
+          {
+            "id": "r16",
+            "role": "output",
+            "reason": "指定结算方式两段分别取水价名称与字典显示值的输出字段来源。"
+          }
+        ]
+      },
+      "vector": {
+        "fields": [
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_curr_balance",
+            "kind": "field",
+            "score": 0.5459327667375874
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.region_no",
+            "kind": "field",
+            "score": 0.5440012712467307
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.created_date",
+            "kind": "field",
+            "score": 0.4959939288143953
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_check_client.check_type",
+            "kind": "field",
+            "score": 0.5096266366045732
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_serialid",
+            "kind": "field",
+            "score": 0.6540094878695298
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_no",
+            "kind": "field",
+            "score": 0.7141330022159532
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg.created_date",
+            "kind": "field",
+            "score": 0.6265992195706878
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_last_balance",
+            "kind": "field",
+            "score": 0.6794876622204882
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_out",
+            "kind": "field",
+            "score": 0.6603416448569626
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.trans_money_out",
+            "kind": "field",
+            "score": 0.5648503565519968
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_record.fee_id",
+            "kind": "field",
+            "score": 0.6676374805981862
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_record.buy_date",
+            "kind": "field",
+            "score": 0.6579651297349941
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.consumer_no",
+            "kind": "field",
+            "score": 0.4954038281675223
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+            "kind": "field",
+            "score": 0.6036611382715233
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_no",
+            "kind": "field",
+            "score": 0.65341982049115
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_serialid",
+            "kind": "field",
+            "score": 0.6486055647023611
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.meter_no",
+            "kind": "field",
+            "score": 0.6845236964472406
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.last_balance",
+            "kind": "field",
+            "score": 0.6784568200909165
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.curr_balance",
+            "kind": "field",
+            "score": 0.6812401421910682
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_trans_money_out",
+            "kind": "field",
+            "score": 0.6540027721393231
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.trans_money_in",
+            "kind": "field",
+            "score": 0.5580609044715704
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_fee_info.jr_last_balance",
+            "kind": "field",
+            "score": 0.6537149224405373
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_record.buy_count",
+            "kind": "field",
+            "score": 0.6170751957547073
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.client_no",
+            "kind": "field",
+            "score": 0.4868527692306908
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_cpd_remove_meter.curr_water_usage",
+            "kind": "field",
+            "score": 0.5922995787516022
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define.algorithm_no",
+            "kind": "field",
+            "score": 0.6425469879968112
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_curr_bonus_balance",
+            "kind": "field",
+            "score": 0.5371054951505103
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg.deal_type",
+            "kind": "field",
+            "score": 0.5346340946982144
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_mon",
+            "kind": "field",
+            "score": 0.4886406575414166
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_check_client.wm_card_no",
+            "kind": "field",
+            "score": 0.5025815360398437
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_seat_no",
+            "kind": "field",
+            "score": 0.681883456149876
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_date",
+            "kind": "field",
+            "score": 0.6051421803081939
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_last_bonus_balance",
+            "kind": "field",
+            "score": 0.6690465167405235
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_in",
+            "kind": "field",
+            "score": 0.6527941156763268
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_fee_info.jr_curr_balance",
+            "kind": "field",
+            "score": 0.6472091138668478
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_card_record.buy_money",
+            "kind": "field",
+            "score": 0.6052759347912661
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.remark",
+            "kind": "field",
+            "score": 0.4849560380737399
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_bill_money",
+            "kind": "field",
+            "score": 0.5856649790771035
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_name",
+            "kind": "field",
+            "score": 0.6413441682840396
+          },
+          {
+            "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.used_water",
+            "kind": "field",
+            "score": 0.49992455735373453
+          }
+        ],
+        "facts": [],
+        "scanned": 1102,
+        "manifest": {
+          "identity": {
+            "provider": "zhipu",
+            "endpoint": "https://open.bigmodel.cn/api/paas/v4/embeddings",
+            "requestedModel": "embedding-3",
+            "returnedModel": "embedding-3",
+            "dimensions": 2048,
+            "normalization": "l2-float32-v1",
+            "textVersion": "source-context-byte-bound-v1",
+            "catalogVersion": "sql-catalog-1.3.0"
+          },
+          "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+          "catalogHash": "edc8a9e663b6e1ba5397b29e8bfefd600df7823e9386ed8383059d70d27da27b",
+          "rows": 1102,
+          "createdAt": "2026-11-25T08:38:52.434Z",
+          "usage": [
+            {
+              "prompt_tokens": 2180,
+              "total_tokens": 2180
+            },
+            {
+              "prompt_tokens": 2101,
+              "total_tokens": 2101
+            },
+            {
+              "prompt_tokens": 2280,
+              "total_tokens": 2280
+            },
+            {
+              "prompt_tokens": 2266,
+              "total_tokens": 2266
+            },
+            {
+              "prompt_tokens": 2132,
+              "total_tokens": 2132
+            },
+            {
+              "prompt_tokens": 2260,
+              "total_tokens": 2260
+            },
+            {
+              "prompt_tokens": 2235,
+              "total_tokens": 2235
+            },
+            {
+              "prompt_tokens": 2420,
+              "total_tokens": 2420
+            },
+            {
+              "prompt_tokens": 2181,
+              "total_tokens": 2181
+            },
+            {
+              "prompt_tokens": 2125,
+              "total_tokens": 2125
+            },
+            {
+              "prompt_tokens": 2244,
+              "total_tokens": 2244
+            },
+            {
+              "prompt_tokens": 2312,
+              "total_tokens": 2312
+            },
+            {
+              "prompt_tokens": 2241,
+              "total_tokens": 2241
+            },
+            {
+              "prompt_tokens": 2154,
+              "total_tokens": 2154
+            },
+            {
+              "prompt_tokens": 2205,
+              "total_tokens": 2205
+            },
+            {
+              "prompt_tokens": 2328,
+              "total_tokens": 2328
+            },
+            {
+              "prompt_tokens": 2158,
+              "total_tokens": 2158
+            },
+            {
+              "prompt_tokens": 2141,
+              "total_tokens": 2141
+            },
+            {
+              "prompt_tokens": 2160,
+              "total_tokens": 2160
+            },
+            {
+              "prompt_tokens": 2340,
+              "total_tokens": 2340
+            },
+            {
+              "prompt_tokens": 2315,
+              "total_tokens": 2315
+            },
+            {
+              "prompt_tokens": 2366,
+              "total_tokens": 2366
+            },
+            {
+              "prompt_tokens": 2155,
+              "total_tokens": 2155
+            },
+            {
+              "prompt_tokens": 2217,
+              "total_tokens": 2217
+            },
+            {
+              "prompt_tokens": 2319,
+              "total_tokens": 2319
+            },
+            {
+              "prompt_tokens": 2252,
+              "total_tokens": 2252
+            },
+            {
+              "prompt_tokens": 2100,
+              "total_tokens": 2100
+            },
+            {
+              "prompt_tokens": 2189,
+              "total_tokens": 2189
+            },
+            {
+              "prompt_tokens": 2221,
+              "total_tokens": 2221
+            },
+            {
+              "prompt_tokens": 2259,
+              "total_tokens": 2259
+            },
+            {
+              "prompt_tokens": 2089,
+              "total_tokens": 2089
+            },
+            {
+              "prompt_tokens": 2163,
+              "total_tokens": 2163
+            },
+            {
+              "prompt_tokens": 2262,
+              "total_tokens": 2262
+            },
+            {
+              "prompt_tokens": 884,
+              "total_tokens": 884
+            },
+            {
+              "prompt_tokens": 2120,
+              "total_tokens": 2120
+            }
+          ]
+        }
+      },
+      "tableReviews": [
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_book",
+          "relevant": false,
+          "fields": [],
+          "reason": "表册信息，与单户/单表缴费流水查询无直接对象、时间或粒度关联。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+          "relevant": false,
+          "fields": [],
+          "reason": "换表业务表，不承载缴费流水或余额信息，与本题无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data",
+          "relevant": false,
+          "fields": [],
+          "reason": "应抄记录，属于抄表环节，非缴费流水来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data_eday",
+          "relevant": false,
+          "fields": [],
+          "reason": "日结应抄记录，与缴费流水查询无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_remove_meter",
+          "relevant": false,
+          "fields": [],
+          "reason": "拆表业务表，不涉及缴费流水。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_step_water_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "阶梯明细，与缴费流水及余额无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_daily_chg",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_daily_chg.jr_serialid",
+            "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_in",
+            "D.db_yzl2_tenant_851315.tb_daily_chg.charge_way",
+            "D.db_yzl2_tenant_851315.tb_daily_chg.deal_type",
+            "D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+            "D.db_yzl2_tenant_851315.tb_daily_chg.created_date"
+          ],
+          "reason": "水表预存段主表，提供流水号、实收金额、结算渠道、业务类型及排除条件字段，并按创建时间限定区间。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "缴费流水明细账，本题水表段余额明确取自 tb_pregathering_detail，未指定使用本表，故不相关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_fee_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "费用组成明细，与缴费流水查询无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_fee_info",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_fee_info.fee_id",
+            "D.db_yzl2_tenant_851315.tb_fee_info.jr_last_balance",
+            "D.db_yzl2_tenant_851315.tb_fee_info.jr_curr_balance"
+          ],
+          "reason": "卡表充值段按 fee_id 关联取得上期/本期余额。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_fee_info_eday",
+          "relevant": false,
+          "fields": [],
+          "reason": "日结每日费用信息，非本题指定来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_invoice_print_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "票据打印详情，与缴费流水查询无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_invoice_print_record",
+          "relevant": false,
+          "fields": [],
+          "reason": "票据打印记录，与缴费流水查询无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_pregathering_detail.jr_serialid",
+            "D.db_yzl2_tenant_851315.tb_pregathering_detail.charge_way",
+            "D.db_yzl2_tenant_851315.tb_pregathering_detail.last_balance",
+            "D.db_yzl2_tenant_851315.tb_pregathering_detail.curr_balance"
+          ],
+          "reason": "水表预存段按 jr_serialid 与 charge_way 双键左关联取得上期/本期余额。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_account_type",
+          "relevant": false,
+          "fields": [],
+          "reason": "帐户类型字典，与本题缴费流水查询无直接关联。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_change_type",
+          "relevant": false,
+          "fields": [],
+          "reason": "换表类型字典，与本题无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_dict_value",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_sys_dict_value.dict_no",
+            "D.db_yzl2_tenant_851315.tb_sys_dict_value.dict_value_actual",
+            "D.db_yzl2_tenant_851315.tb_sys_dict_value.dict_value_display"
+          ],
+          "reason": "卡表段结算方式取 chargeWay 字典显示值，需按字典编号与实际值关联。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_sys_user_state_define",
+          "relevant": false,
+          "fields": [],
+          "reason": "用户状态字典，与缴费流水查询无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_water_detail",
+          "relevant": false,
+          "fields": [],
+          "reason": "用水信息组成，与缴费流水及余额无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_water_info",
+          "relevant": false,
+          "fields": [],
+          "reason": "用水信息，非缴费流水来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tmp_donation_info",
+          "relevant": false,
+          "fields": [],
+          "reason": "该表为预收款收支临时表，题目两段流水分别以 tb_daily_chg 和 tb_card_record 为主表，余额分别取自 tb_pregathering_detail 和 tb_fee_info，未指定使用本表任何字段；虽含 last_balance/curr_balance/trans_money_in 等相似字段，但需求明确指定了其他来源表，故不相关。"
+        },
+        {
+          "id": "D.db_user_center.tb_sys_org",
+          "relevant": false,
+          "fields": [],
+          "reason": "分公司组织表，与缴费流水明细、单户/单表定位、余额和实收金额均无直接字段关联。"
+        },
+        {
+          "id": "D.db_user_center.tb_sys_user",
+          "relevant": false,
+          "fields": [],
+          "reason": "人员中心用户表，仅可能用于收费员姓名下拉；主查询按收费员编号筛选，无姓名关联需求，不构成本题数据来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_fee_makeup_define",
+          "relevant": false,
+          "fields": [],
+          "reason": "费用组成定义表，与缴费流水、余额、实收金额及结算方式输出无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_name"
+          ],
+          "reason": "需求r16要求水表段结算方式取水价名称 algorithm_name，本表为水费单价表，提供该字段。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+          "relevant": false,
+          "fields": [],
+          "reason": "阶梯水价定义表，与本题缴费流水明细、余额和实收金额无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_alg_water_type",
+          "relevant": false,
+          "fields": [],
+          "reason": "用水属性表，未在需求中指定为结算方式或流水来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+            "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_no"
+          ],
+          "reason": "用户水卡档案表，需求r5要求两段表身号均取 meter_no，r3要求按户号/表身号定位单户/单表，client_no 与 meter_no 为定位和输出字段。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+          "relevant": false,
+          "fields": [],
+          "reason": "销户用户水卡表，本题未要求包含销户档案，主查询定位使用正常客户档案。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_client_price",
+          "relevant": false,
+          "fields": [],
+          "reason": "用户子表（用水类别比例），与缴费流水、余额和实收金额无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_consumer_info",
+          "relevant": false,
+          "fields": [],
+          "reason": "用户开户信息表，本题按户号/表身号定位，未要求证件、账户等开户信息。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_customer_info",
+          "relevant": false,
+          "fields": [],
+          "reason": "预收款账户表，提供账户余额而非缴费流水的上期/本期余额，需求明确余额来源为 tb_pregathering_detail 与 tb_fee_info。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_free_client",
+          "relevant": false,
+          "fields": [],
+          "reason": "免收信息表，与缴费流水和实收金额无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_arc_preferential_client",
+          "relevant": false,
+          "fields": [],
+          "reason": "优惠用户表，与缴费流水和实收金额无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_base_factory",
+          "relevant": false,
+          "fields": [],
+          "reason": "厂家信息表，与缴费流水明细无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_base_meter",
+          "relevant": false,
+          "fields": [],
+          "reason": "水表档案表，虽含 meter_no，但需求r5明确表身号取客户档案 tb_arc_client_info.meter_no，本表非指定来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_base_meter_type",
+          "relevant": false,
+          "fields": [],
+          "reason": "水表标识型号表，与缴费流水明细无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_card_client",
+          "relevant": false,
+          "fields": [],
+          "reason": "智能表用户档案表，卡表段主表为 tb_card_record，需求未指定本表为来源。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_card_record",
+          "relevant": true,
+          "fields": [
+            "D.db_yzl2_tenant_851315.tb_card_record.trade_no",
+            "D.db_yzl2_tenant_851315.tb_card_record.amount",
+            "D.db_yzl2_tenant_851315.tb_card_record.created_date",
+            "D.db_yzl2_tenant_851315.tb_card_record.buy_date",
+            "D.db_yzl2_tenant_851315.tb_card_record.fee_id",
+            "D.db_yzl2_tenant_851315.tb_card_record.client_no",
+            "D.db_yzl2_tenant_851315.tb_card_record.meter_no"
+          ],
+          "reason": "卡表充值段主表：r4取 trade_no 流水号，r9取 amount 实收金额，r2/r6取 created_date 缴费日期，r13要求 buy_date 非空，r12按 fee_id 关联 tb_fee_info，r3按 client_no/meter_no 定位单户/单表。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_check_client",
+          "relevant": false,
+          "fields": [],
+          "reason": "用户数据检查表，与缴费流水、余额和实收金额无关。"
+        },
+        {
+          "id": "D.db_yzl2_tenant_851315.tb_cpd_area",
+          "relevant": false,
+          "fields": [],
+          "reason": "区域信息表，与缴费流水明细无关。"
+        }
+      ],
+      "tableReviewRepairs": [],
+      "reads": [
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0287"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0287",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+              "target": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+                  "D.db_yzl2_tenant_851315.tb_pregathering_detail.client_no"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0287",
+                "name": "R0287",
+                "definition": "一个户号对应其预收款明细",
+                "source_type": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "client_no"
+                  ],
+                  "target_properties": [
+                    "client_no"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0287",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_arc_client_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_pregathering_detail",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0287"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0287#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0287"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0268"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0268",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+              "target": "D.db_yzl2_tenant_851315.tb_card_record",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+                  "D.db_yzl2_tenant_851315.tb_card_record.client_no"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0268",
+                "name": "R0268",
+                "definition": "一个户号对应其智能表操作记录",
+                "source_type": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_card_record",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "client_no"
+                  ],
+                  "target_properties": [
+                    "client_no"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0268",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_arc_client_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_card_record",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0268"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0268#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0268"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0413"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0413",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_fee_info",
+              "target": "D.db_yzl2_tenant_851315.tb_card_record",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_fee_info.fee_id",
+                  "D.db_yzl2_tenant_851315.tb_card_record.fee_id"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 ltdno 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0413",
+                "name": "R0413",
+                "definition": "智能表操作记录所关联的水费费用单",
+                "source_type": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_card_record",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "fee_id"
+                  ],
+                  "target_properties": [
+                    "fee_id"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 ltdno 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0413",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_fee_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_card_record",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0413"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0413#scope",
+                "quote": "机械提名（待核验）：建议按 ltdno 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0413"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "table",
+            "id": "D.db_yzl2_tenant_851315.tb_daily_chg"
+          },
+          "result": {
+            "table": {
+              "id": "D.db_yzl2_tenant_851315.tb_daily_chg",
+              "name": "tb_daily_chg",
+              "database": "db_yzl2_tenant_851315",
+              "definition": "缴费流水账",
+              "fields": [
+                "D.db_yzl2_tenant_851315.tb_daily_chg.id",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.jr_serialid",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_date",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_in",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_out",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_mon",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.charge_way",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.charge_worker",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.settle_way",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.jr_remark",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.deal_type",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.enter_way",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.chgregion",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.created_by",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.created_date",
+                "D.db_yzl2_tenant_851315.tb_daily_chg.ltdno"
+              ],
+              "evidence": [
+                "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                "node:4392"
+              ],
+              "raw": {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "definition": "缴费流水账",
+                "uid": "db_yzl2_tenant_851315::tb_daily_chg",
+                "database": "db_yzl2_tenant_851315",
+                "object_type": "table",
+                "name": "tb_daily_chg",
+                "origin": "physical_source",
+                "source_type_id": "tb_daily_chg",
+                "source_database": "db_yzl2_tenant_851315"
+              }
+            },
+            "fields": [
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.id",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "id",
+                "type": "bigint",
+                "definition": "缴费流水账记录编号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.id",
+                  "node:2906"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "id",
+                  "definition": "缴费流水账记录编号",
+                  "data_type": "bigint",
+                  "review_note": "原定义由模型补充，未经人工核验。"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_serialid",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_serialid",
+                "type": "varchar(32)",
+                "definition": "交易流水号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_serialid",
+                  "node:2907"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_serialid",
+                  "definition": "交易流水号",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_paybill_count",
+                "type": "int",
+                "definition": "销账账单数",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+                  "node:2908"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_paybill_count",
+                  "definition": "销账账单数",
+                  "data_type": "int"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_date",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_trans_date",
+                "type": "date",
+                "definition": "交易日期",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_date",
+                  "node:2909"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_trans_date",
+                  "definition": "交易日期",
+                  "data_type": "date"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_in",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_trans_money_in",
+                "type": "decimal(15,2)",
+                "definition": "收入",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_in",
+                  "node:2910"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_trans_money_in",
+                  "definition": "收入",
+                  "data_type": "decimal(15,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_out",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_trans_money_out",
+                "type": "decimal(15,2)",
+                "definition": "支出",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_out",
+                  "node:2911"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_trans_money_out",
+                  "definition": "支出",
+                  "data_type": "decimal(15,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_mon",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_trans_mon",
+                "type": "date",
+                "definition": "入账月份",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_mon",
+                  "node:2912"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_trans_mon",
+                  "definition": "入账月份",
+                  "data_type": "date"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.charge_way",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "charge_way",
+                "type": "varchar(32)",
+                "definition": "结算渠道编号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.charge_way",
+                  "node:2913"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "charge_way",
+                  "definition": "结算渠道编号",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.charge_worker",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "charge_worker",
+                "type": "bigint",
+                "definition": "收费员",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.charge_worker",
+                  "node:2914"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "charge_worker",
+                  "definition": "收费员",
+                  "data_type": "bigint"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.settle_way",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "settle_way",
+                "type": "varchar(100)",
+                "definition": "支付方式。如微信，支付宝等",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.settle_way",
+                  "node:2915"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "settle_way",
+                  "definition": "支付方式。如微信，支付宝等",
+                  "data_type": "varchar(100)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_remark",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_remark",
+                "type": "varchar(1000)",
+                "definition": "备注",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_remark",
+                  "node:2916"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_remark",
+                  "definition": "备注",
+                  "data_type": "varchar(1000)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.deal_type",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "deal_type",
+                "type": "varchar(100)",
+                "definition": "业务类型(0.营业收费、1.IC卡充值、2.预存退费,3.费用冲正/调整,4部分收费,5转余额,6工程费)",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.deal_type",
+                  "node:2917"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "deal_type",
+                  "definition": "业务类型(0.营业收费、1.IC卡充值、2.预存退费,3.费用冲正/调整,4部分收费,5转余额,6工程费)",
+                  "data_type": "varchar(100)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.enter_way",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "enter_way",
+                "type": "varchar(16)",
+                "definition": "入账方式：0:实时入账、1:对账入账（补销账）。",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.enter_way",
+                  "node:2918"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "enter_way",
+                  "definition": "入账方式：0:实时入账、1:对账入账（补销账）。",
+                  "data_type": "varchar(16)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.chgregion",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "chgregion",
+                "type": "bigint",
+                "definition": "收费营业所",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.chgregion",
+                  "node:2919"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "chgregion",
+                  "definition": "收费营业所",
+                  "data_type": "bigint"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.created_by",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "created_by",
+                "type": "bigint",
+                "definition": "创建人(收费员)",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.created_by",
+                  "node:2920"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "created_by",
+                  "definition": "创建人(收费员)",
+                  "data_type": "bigint"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.created_date",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "created_date",
+                "type": "datetime",
+                "definition": "创建时间",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.created_date",
+                  "node:2921"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "created_date",
+                  "definition": "创建时间",
+                  "data_type": "datetime"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.ltdno",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "ltdno",
+                "type": "bigint",
+                "definition": "分公司编号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.ltdno",
+                  "node:2922"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "ltdno",
+                  "definition": "分公司编号",
+                  "data_type": "bigint"
+                }
+              }
+            ],
+            "relations": [],
+            "notice": "fields 保留全部来源列及原始属性；table.raw 不重复同一属性数组。"
+          }
+        },
+        {
+          "request": {
+            "kind": "relation",
+            "id": "R.source.db_yzl2_tenant_851315.R0536"
+          },
+          "result": {
+            "relation": {
+              "id": "R.source.db_yzl2_tenant_851315.R0536",
+              "kind": "source",
+              "source": "D.db_yzl2_tenant_851315.tb_fee_info",
+              "target": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+              "pairs": [
+                [
+                  "D.db_yzl2_tenant_851315.tb_fee_info.fee_id",
+                  "D.db_yzl2_tenant_851315.tb_pregathering_detail.fee_id"
+                ]
+              ],
+              "usable": false,
+              "issues": [
+                "关联范围待解析：机械提名（待核验）：建议按 chgregion、ltdno 同值限定"
+              ],
+              "raw": {
+                "id": "R.source.db_yzl2_tenant_851315.R0536",
+                "name": "R0536",
+                "definition": "费用单关联的预收款收支明细",
+                "source_type": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "target_type": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+                "cardinality": "1:N",
+                "join": {
+                  "source_properties": [
+                    "fee_id"
+                  ],
+                  "target_properties": [
+                    "fee_id"
+                  ],
+                  "scope_note": "机械提名（待核验）：建议按 chgregion、ltdno 同值限定"
+                },
+                "review_note": "原关系由模型判定，连接语义、方向和基数需人工核验。作用范围沿用原说明，具体条件待核验。原样本未匹配到关联，不能据此确认或否定关系。",
+                "uid": "db_yzl2_tenant_851315::R0536",
+                "database": "db_yzl2_tenant_851315",
+                "source_uid": "db_yzl2_tenant_851315::tb_fee_info",
+                "target_uid": "db_yzl2_tenant_851315::tb_pregathering_detail",
+                "source_database": "db_yzl2_tenant_851315",
+                "target_database": "db_yzl2_tenant_851315",
+                "source_relation_id": "R0536"
+              }
+            },
+            "requiredConditions": [
+              {
+                "id": "R.source.db_yzl2_tenant_851315.R0536#scope",
+                "quote": "机械提名（待核验）：建议按 chgregion、ltdno 同值限定",
+                "evidence": "relation:R.source.db_yzl2_tenant_851315.R0536"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "kind": "search",
+            "id": "tb_daily_chg 与 tb_pregathering_detail 按 jr_serialid 和 charge_way 关联的来源关系"
+          },
+          "result": {
+            "fields": [
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_serialid",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_serialid",
+                "type": "varchar(32)",
+                "definition": "交易流水号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_serialid",
+                  "node:2924"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_serialid",
+                  "definition": "交易流水号",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_serialid",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_serialid",
+                "type": "varchar(32)",
+                "definition": "交易流水号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_serialid",
+                  "node:2907"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_serialid",
+                  "definition": "交易流水号",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.charge_way",
+                "table": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+                "column": "charge_way",
+                "type": "varchar(255)",
+                "definition": "销账方式",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_pregathering_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_pregathering_detail.charge_way",
+                  "node:3087"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "charge_way",
+                  "definition": "销账方式",
+                  "data_type": "varchar(255)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.charge_way",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "charge_way",
+                "type": "varchar(32)",
+                "definition": "结算渠道编号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.charge_way",
+                  "node:2913"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "charge_way",
+                  "definition": "结算渠道编号",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.jr_serialid",
+                "table": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+                "column": "jr_serialid",
+                "type": "varchar(255)",
+                "definition": "缴费批次",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_pregathering_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_pregathering_detail.jr_serialid",
+                  "node:3090"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_serialid",
+                  "definition": "缴费批次",
+                  "data_type": "varchar(255)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_pregathering_detail.charge_worker",
+                "table": "D.db_yzl2_tenant_851315.tb_pregathering_detail",
+                "column": "charge_worker",
+                "type": "bigint",
+                "definition": "收费员",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_pregathering_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_pregathering_detail.charge_worker",
+                  "node:3081"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "charge_worker",
+                  "definition": "收费员",
+                  "data_type": "bigint"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_trans_money_in",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_trans_money_in",
+                "type": "decimal(15,2)",
+                "definition": "收入",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_trans_money_in",
+                  "node:2933"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_trans_money_in",
+                  "definition": "收入",
+                  "data_type": "decimal(15,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_paybill_count",
+                "type": "int",
+                "definition": "销账账单数",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+                  "node:2908"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_paybill_count",
+                  "definition": "销账账单数",
+                  "data_type": "int"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_fee_id",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_fee_id",
+                "type": "varchar(32)",
+                "definition": "费用ID",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_fee_id",
+                  "node:2928"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_fee_id",
+                  "definition": "费用ID",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_curr_balance",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_curr_balance",
+                "type": "decimal(15,2)",
+                "definition": "本期余额",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_curr_balance",
+                  "node:2936"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_curr_balance",
+                  "definition": "本期余额",
+                  "data_type": "decimal(15,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_bill_money",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_bill_money",
+                "type": "decimal(15,2)",
+                "definition": "账单金额",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_bill_money",
+                  "node:2931"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_bill_money",
+                  "definition": "账单金额",
+                  "data_type": "decimal(15,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_trans_money_out",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_trans_money_out",
+                "type": "decimal(15,2)",
+                "definition": "支出",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_trans_money_out",
+                  "node:2934"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_trans_money_out",
+                  "definition": "支出",
+                  "data_type": "decimal(15,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_in",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_trans_money_in",
+                "type": "decimal(15,2)",
+                "definition": "收入",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_in",
+                  "node:2910"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_trans_money_in",
+                  "definition": "收入",
+                  "data_type": "decimal(15,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_last_balance",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_last_balance",
+                "type": "decimal(15,2)",
+                "definition": "上期余额",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_last_balance",
+                  "node:2935"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_last_balance",
+                  "definition": "上期余额",
+                  "data_type": "decimal(15,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_bill_status",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_bill_status",
+                "type": "varchar(32)",
+                "definition": "账单原状态",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_bill_status",
+                  "node:2930"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_bill_status",
+                  "definition": "账单原状态",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_curr_bonus_balance",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_curr_bonus_balance",
+                "type": "decimal(19,2)",
+                "definition": "本期余额（赠送）",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_curr_bonus_balance",
+                  "node:2938"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_curr_bonus_balance",
+                  "definition": "本期余额（赠送）",
+                  "data_type": "decimal(19,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_mon",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_trans_mon",
+                "type": "date",
+                "definition": "入账月份",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_mon",
+                  "node:2912"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_trans_mon",
+                  "definition": "入账月份",
+                  "data_type": "date"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.charge_worker",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "charge_worker",
+                "type": "bigint",
+                "definition": "收费员",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.charge_worker",
+                  "node:2914"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "charge_worker",
+                  "definition": "收费员",
+                  "data_type": "bigint"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_date",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_trans_date",
+                "type": "date",
+                "definition": "交易日期",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_date",
+                  "node:2909"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_trans_date",
+                  "definition": "交易日期",
+                  "data_type": "date"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_out",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "jr_trans_money_out",
+                "type": "decimal(15,2)",
+                "definition": "支出",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.jr_trans_money_out",
+                  "node:2911"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_trans_money_out",
+                  "definition": "支出",
+                  "data_type": "decimal(15,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.customer_no",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "customer_no",
+                "type": "varchar(50)",
+                "definition": "预收款账户编号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.customer_no",
+                  "node:2926"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "customer_no",
+                  "definition": "预收款账户编号",
+                  "data_type": "varchar(50)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg.enter_way",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg",
+                "column": "enter_way",
+                "type": "varchar(16)",
+                "definition": "入账方式：0:实时入账、1:对账入账（补销账）。",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg.enter_way",
+                  "node:2918"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "enter_way",
+                  "definition": "入账方式：0:实时入账、1:对账入账（补销账）。",
+                  "data_type": "varchar(16)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_last_bonus_balance",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_last_bonus_balance",
+                "type": "decimal(19,2)",
+                "definition": "上期余额（赠送）",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_last_bonus_balance",
+                  "node:2937"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_last_bonus_balance",
+                  "definition": "上期余额（赠送）",
+                  "data_type": "decimal(19,2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_fee_type",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "jr_fee_type",
+                "type": "varchar(8)",
+                "definition": "费用类型",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.jr_fee_type",
+                  "node:2929"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "jr_fee_type",
+                  "definition": "费用类型",
+                  "data_type": "varchar(8)"
+                }
+              }
+            ],
+            "facts": []
+          }
+        },
+        {
+          "request": {
+            "kind": "search",
+            "id": "tb_daily_chg 关联 tb_arc_client_info 取得表身号 meter_no 的来源关系"
+          },
+          "result": {
+            "fields": [
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "meter_no",
+                "type": "varchar(50)",
+                "definition": "表身号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.meter_no",
+                  "node:76"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_no",
+                  "definition": "表身号",
+                  "data_type": "varchar(50)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_seat_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "meter_seat_no",
+                "type": "varchar(50)",
+                "definition": "表位号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.meter_seat_no",
+                  "node:69"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_seat_no",
+                  "definition": "表位号",
+                  "data_type": "varchar(50)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.meter_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+                "column": "meter_no",
+                "type": "varchar(50)",
+                "definition": "表身号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.meter_no",
+                  "node:121"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_no",
+                  "definition": "表身号",
+                  "data_type": "varchar(50)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.meter_seat_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+                "column": "meter_seat_no",
+                "type": "varchar(50)",
+                "definition": "表位号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.meter_seat_no",
+                  "node:114"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_seat_no",
+                  "definition": "表位号",
+                  "data_type": "varchar(50)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_purpose",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "meter_purpose",
+                "type": "int",
+                "definition": "水表用途",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.meter_purpose",
+                  "node:81"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_purpose",
+                  "definition": "水表用途",
+                  "data_type": "int"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.meter_position",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "meter_position",
+                "type": "varchar(100)",
+                "definition": "水表位置",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.meter_position",
+                  "node:82"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_position",
+                  "definition": "水表位置",
+                  "data_type": "varchar(100)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.client_no",
+                "table": "D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+                "column": "client_no",
+                "type": "varchar(50)",
+                "definition": "户号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+                  "property:D.db_yzl2_tenant_851315.tb_cpd_change_meter.client_no",
+                  "node:508"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "client_no",
+                  "definition": "户号",
+                  "data_type": "varchar(50)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.meter_purpose",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+                "column": "meter_purpose",
+                "type": "int",
+                "definition": "水表用途",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.meter_purpose",
+                  "node:126"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_purpose",
+                  "definition": "水表用途",
+                  "data_type": "int"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.meter_position",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+                "column": "meter_position",
+                "type": "varchar(100)",
+                "definition": "水表位置",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.meter_position",
+                  "node:127"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_position",
+                  "definition": "水表位置",
+                  "data_type": "varchar(100)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "client_no",
+                "type": "varchar(50)",
+                "definition": "户号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.client_no",
+                  "node:66"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "client_no",
+                  "definition": "户号",
+                  "data_type": "varchar(50)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.thisto",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "thisto",
+                "type": "decimal(19,3)",
+                "definition": "本期行至",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.thisto",
+                  "node:88"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "thisto",
+                  "definition": "本期行至",
+                  "data_type": "decimal(19,3)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.sequence_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "sequence_no",
+                "type": "int",
+                "definition": "抄表顺序号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.sequence_no",
+                  "node:89"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "sequence_no",
+                  "definition": "抄表顺序号",
+                  "data_type": "int"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.book_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "book_no",
+                "type": "varchar(50)",
+                "definition": "表册号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.book_no",
+                  "node:99"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "book_no",
+                  "definition": "表册号",
+                  "data_type": "varchar(50)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.old_meter_no",
+                "table": "D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+                "column": "old_meter_no",
+                "type": "varchar(100)",
+                "definition": "旧表身号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+                  "property:D.db_yzl2_tenant_851315.tb_cpd_change_meter.old_meter_no",
+                  "node:509"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "old_meter_no",
+                  "definition": "旧表身号",
+                  "data_type": "varchar(100)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_fee_info_eday.meter_no",
+                "table": "D.db_yzl2_tenant_851315.tb_fee_info_eday",
+                "column": "meter_no",
+                "type": "varchar(32)",
+                "definition": "表身号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_fee_info_eday",
+                  "property:D.db_yzl2_tenant_851315.tb_fee_info_eday.meter_no",
+                  "node:3017"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_no",
+                  "definition": "表身号",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_daily_chg_detail.client_no",
+                "table": "D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                "column": "client_no",
+                "type": "varchar(32)",
+                "definition": "户号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_daily_chg_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_daily_chg_detail.client_no",
+                  "node:2925"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "client_no",
+                  "definition": "户号",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.new_meter_no",
+                "table": "D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+                "column": "new_meter_no",
+                "type": "varchar(100)",
+                "definition": "新表身号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+                  "property:D.db_yzl2_tenant_851315.tb_cpd_change_meter.new_meter_no",
+                  "node:510"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "new_meter_no",
+                  "definition": "新表身号",
+                  "data_type": "varchar(100)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.prevto",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "prevto",
+                "type": "decimal(19,3)",
+                "definition": "上期行至",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.prevto",
+                  "node:87"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "prevto",
+                  "definition": "上期行至",
+                  "data_type": "decimal(19,3)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.change_from",
+                "table": "D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+                "column": "change_from",
+                "type": "smallint",
+                "definition": "任务来源 1表务 2营收",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+                  "property:D.db_yzl2_tenant_851315.tb_cpd_change_meter.change_from",
+                  "node:507"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "change_from",
+                  "definition": "任务来源 1表务 2营收",
+                  "data_type": "smallint"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.consumer_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "consumer_no",
+                "type": "varchar(50)",
+                "definition": "用户编号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.consumer_no",
+                  "node:68"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "consumer_no",
+                  "definition": "用户编号",
+                  "data_type": "varchar(50)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_check_client.meter_seat_no",
+                "table": "D.db_yzl2_tenant_851315.tb_check_client",
+                "column": "meter_seat_no",
+                "type": "varchar(255)",
+                "definition": "表位号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_check_client",
+                  "property:D.db_yzl2_tenant_851315.tb_check_client.meter_seat_no",
+                  "node:420"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_seat_no",
+                  "definition": "表位号",
+                  "data_type": "varchar(255)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.customer_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "customer_no",
+                "type": "varchar(50)",
+                "definition": "预收款账户编号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.customer_no",
+                  "node:67"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "customer_no",
+                  "definition": "预收款账户编号",
+                  "data_type": "varchar(50)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_cpd_copy_data.meter_no",
+                "table": "D.db_yzl2_tenant_851315.tb_cpd_copy_data",
+                "column": "meter_no",
+                "type": "varchar(80)",
+                "definition": "表身号",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_cpd_copy_data",
+                  "property:D.db_yzl2_tenant_851315.tb_cpd_copy_data.meter_no",
+                  "node:2754"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "meter_no",
+                  "definition": "表身号",
+                  "data_type": "varchar(80)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_cpd_change_meter.change_no",
+                "table": "D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+                "column": "change_no",
+                "type": "varchar(32)",
+                "definition": "任务编号=(任务批次YYMMDDXXXX)+(子编号ZZZZ)",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_cpd_change_meter",
+                  "property:D.db_yzl2_tenant_851315.tb_cpd_change_meter.change_no",
+                  "node:503"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "change_no",
+                  "definition": "任务编号=(任务批次YYMMDDXXXX)+(子编号ZZZZ)",
+                  "data_type": "varchar(32)"
+                }
+              }
+            ],
+            "facts": []
+          }
+        },
+        {
+          "request": {
+            "kind": "search",
+            "id": "tb_daily_chg 关联 tb_arc_client_price 与 tb_alg_fee_price 取得水价名称 algorithm_name 的来源关系"
+          },
+          "result": {
+            "fields": [
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_price.algorithm_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_price",
+                "column": "algorithm_no",
+                "type": "varchar(16)",
+                "definition": "用水类别",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_price",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_price.algorithm_no",
+                  "node:158"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "algorithm_no",
+                  "definition": "用水类别",
+                  "data_type": "varchar(16)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_no",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                "column": "algorithm_no",
+                "type": "varchar(16)",
+                "definition": "用水类别(用水性质)",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_no",
+                  "node:24"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "algorithm_no",
+                  "definition": "用水类别(用水性质)",
+                  "data_type": "varchar(16)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info.fee_algorithm_id",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info",
+                "column": "fee_algorithm_id",
+                "type": "bigint",
+                "definition": "水费算法",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info.fee_algorithm_id",
+                  "node:102"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "fee_algorithm_id",
+                  "definition": "水费算法",
+                  "data_type": "bigint"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_name",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                "column": "algorithm_name",
+                "type": "varchar(100)",
+                "definition": "类别描述",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.algorithm_name",
+                  "node:25"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "algorithm_name",
+                  "definition": "类别描述",
+                  "data_type": "varchar(100)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define.algorithm_no",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+                "column": "algorithm_no",
+                "type": "varchar(16)",
+                "definition": "用水属性",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define.algorithm_no",
+                  "node:43"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "algorithm_no",
+                  "definition": "用水属性",
+                  "data_type": "varchar(16)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.fee_algorithm_id",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+                "column": "fee_algorithm_id",
+                "type": "bigint",
+                "definition": "水费算法",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_info_cancel.fee_algorithm_id",
+                  "node:147"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "fee_algorithm_id",
+                  "definition": "水费算法",
+                  "data_type": "bigint"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.fee_item_group_no",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                "column": "fee_item_group_no",
+                "type": "varchar(4)",
+                "definition": "用水属性(用水性质编号)",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.fee_item_group_no",
+                  "node:35"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "fee_item_group_no",
+                  "definition": "用水属性(用水性质编号)",
+                  "data_type": "varchar(4)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.price",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                "column": "price",
+                "type": "decimal(12,3)",
+                "definition": "水费单价",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.price",
+                  "node:29"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "price",
+                  "definition": "水费单价",
+                  "data_type": "decimal(12,3)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_price.fee_item_group_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_price",
+                "column": "fee_item_group_no",
+                "type": "varchar(10)",
+                "definition": "用水属性",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_price",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_price.fee_item_group_no",
+                  "node:162"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "fee_item_group_no",
+                  "definition": "用水属性",
+                  "data_type": "varchar(10)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_fee_detail.algorithm_no",
+                "table": "D.db_yzl2_tenant_851315.tb_fee_detail",
+                "column": "algorithm_no",
+                "type": "varchar(255)",
+                "definition": "用水类别",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_fee_detail",
+                  "property:D.db_yzl2_tenant_851315.tb_fee_detail.algorithm_no",
+                  "node:2948"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "algorithm_no",
+                  "definition": "用水类别",
+                  "data_type": "varchar(255)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.price_info",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                "column": "price_info",
+                "type": "varchar(256)",
+                "definition": "水费单价信息",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.price_info",
+                  "node:32"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "price_info",
+                  "definition": "水费单价信息",
+                  "data_type": "varchar(256)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.mixed_water_price",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                "column": "mixed_water_price",
+                "type": "decimal(12,3)",
+                "definition": "混合水价",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.mixed_water_price",
+                  "node:30"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "mixed_water_price",
+                  "definition": "混合水价",
+                  "data_type": "decimal(12,3)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_price.water_ratio",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_price",
+                "column": "water_ratio",
+                "type": "int",
+                "definition": "用水比例",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_price",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_price.water_ratio",
+                  "node:160"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "water_ratio",
+                  "definition": "用水比例",
+                  "data_type": "int"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_free_client.algorithm_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_free_client",
+                "column": "algorithm_no",
+                "type": "varchar(16)",
+                "definition": "用水类别",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_free_client",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_free_client.algorithm_no",
+                  "node:216"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "algorithm_no",
+                  "definition": "用水类别",
+                  "data_type": "varchar(16)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define.step_algorithm_no",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+                "column": "step_algorithm_no",
+                "type": "varchar(16)",
+                "definition": "阶梯水价",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define.step_algorithm_no",
+                  "node:46"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "step_algorithm_no",
+                  "definition": "阶梯水价",
+                  "data_type": "varchar(16)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define.fee_algorithm_id",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+                "column": "fee_algorithm_id",
+                "type": "bigint",
+                "definition": "水价算法ID",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define.fee_algorithm_id",
+                  "node:42"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "fee_algorithm_id",
+                  "definition": "水价算法ID",
+                  "data_type": "bigint"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.water_price_describes",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                "column": "water_price_describes",
+                "type": "varchar(100)",
+                "definition": "水价描述",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.water_price_describes",
+                  "node:33"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "water_price_describes",
+                  "definition": "水价描述",
+                  "data_type": "varchar(100)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.id",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                "column": "id",
+                "type": "bigint",
+                "definition": "水费单价记录的标识",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.id",
+                  "node:23"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "id",
+                  "definition": "水费单价记录的标识",
+                  "data_type": "bigint",
+                  "review_note": "原定义由模型补充，未经人工核验。"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_client_price.water_fixed",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_client_price",
+                "column": "water_fixed",
+                "type": "decimal(19,3)",
+                "definition": "固定水度",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_client_price",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_client_price.water_fixed",
+                  "node:159"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "water_fixed",
+                  "definition": "固定水度",
+                  "data_type": "decimal(19,3)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.ltdno",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                "column": "ltdno",
+                "type": "varchar(32)",
+                "definition": "分公司",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.ltdno",
+                  "node:34"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "ltdno",
+                  "definition": "分公司",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_fee_price.fee_type",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                "column": "fee_type",
+                "type": "varchar(2)",
+                "definition": "费用类型",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_fee_price",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_fee_price.fee_type",
+                  "node:26"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "fee_type",
+                  "definition": "费用类型",
+                  "data_type": "varchar(2)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_alg_water_type.fee_item_group_name",
+                "table": "D.db_yzl2_tenant_851315.tb_alg_water_type",
+                "column": "fee_item_group_name",
+                "type": "varchar(32)",
+                "definition": "属性名称",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_alg_water_type",
+                  "property:D.db_yzl2_tenant_851315.tb_alg_water_type.fee_item_group_name",
+                  "node:58"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "fee_item_group_name",
+                  "definition": "属性名称",
+                  "data_type": "varchar(32)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_arc_preferential_client.algorithm_no",
+                "table": "D.db_yzl2_tenant_851315.tb_arc_preferential_client",
+                "column": "algorithm_no",
+                "type": "varchar(16)",
+                "definition": "用水类别",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_arc_preferential_client",
+                  "property:D.db_yzl2_tenant_851315.tb_arc_preferential_client.algorithm_no",
+                  "node:236"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "algorithm_no",
+                  "definition": "用水类别",
+                  "data_type": "varchar(16)"
+                }
+              },
+              {
+                "id": "D.db_yzl2_tenant_851315.tb_fee_info.chgwater",
+                "table": "D.db_yzl2_tenant_851315.tb_fee_info",
+                "column": "chgwater",
+                "type": "decimal(19,3)",
+                "definition": "实收水量",
+                "evidence": [
+                  "entity:D.db_yzl2_tenant_851315.tb_fee_info",
+                  "property:D.db_yzl2_tenant_851315.tb_fee_info.chgwater",
+                  "node:2979"
+                ],
+                "review": "未标注",
+                "raw": {
+                  "name": "chgwater",
+                  "definition": "实收水量",
+                  "data_type": "decimal(19,3)"
+                }
+              }
+            ],
+            "facts": []
+          }
+        }
+      ],
+      "reviewedTables": 41,
+      "bindingValidation": {
+        "passed": false,
+        "errors": [
+          "取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_daily_chg.deal_type",
+          "取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_daily_chg.jr_paybill_count",
+          "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0268；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0268；缺少=[\"D.db_yzl2_tenant_851315.tb_card_record.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+          "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0287；来源关系的完整连接键尚未绑定：R.source.db_yzl2_tenant_851315.R0287；缺少=[\"D.db_yzl2_tenant_851315.tb_pregathering_detail.client_no\"]。这些字段是实现关联所需的隐藏连接键，即使不输出也必须按来源证据绑定到关联/筛选/粒度需求；不能只保留输出字段。",
+          "关联依据或完整条件尚未验证：R.source.db_yzl2_tenant_851315.R0413；关联条件需要定位模块补齐：R.source.db_yzl2_tenant_851315.R0413",
+          "需求未完整覆盖：查询限定在指定日期区间内，两段均按缴费日期（created_date）落在该区间筛选",
+          "需求未完整覆盖：输出实收总计：明细合并后对实收金额求和并保留两位小数",
+          "需求未完整覆盖：水表段以 tb_daily_chg 为主表，按 jr_serialid 与 charge_way 双键左关联 tb_pregathering_detail 取得上期/本期余额",
+          "需求未完整覆盖：结算方式：水表段取水价名称 tb_alg_fee_price.algorithm_name，卡表段取 chargeWay 字典 tb_sys_dict_value.dict_value_display"
+        ],
+        "checkedFields": 23
+      },
+      "reportPrep": {
+        "requestId": "eb2e61a9-e27b-4580-9811-396324a49c0d",
+        "contextHash": "8ee54a17d4ee2aba9d8e2a1e5ae72604e6e74b87532f2d25df4db58fee036ba7",
+        "openItems": [
+          "人员中心用于下拉。主查询两路按收费员编号筛选，无人员中心姓名关联。卡表段的可选渠道/收费员分支出现未定义别名 t7。传这些参数时需核对。"
+        ]
+      }
+    },
+    "status": "needs_clarification",
+    "relationBindings": []
+  },
+  "createdAt": "2026-11-25T10:32:30.634Z",
+  "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+  "session": "06daa36a-a33f-4b3c-b8f3-05cc756d397b",
+  "question": "查询单户/单表在指定日期区间内的缴费流水：水表预存与卡表充值两段的流水号、表身号、缴费日期、上期/本期余额与实收金额，并给出实收总计。",
+  "versions": {
+    "catalog": "sql-catalog-1.3.0",
+    "prompt": "sql-grounding-1.3.11",
+    "node": "v22.20.0"
+  },
+  "executed": false,
+  "requestId": "eb2e61a9-e27b-4580-9811-396324a49c0d"
+}

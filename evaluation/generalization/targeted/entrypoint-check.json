@@ -1,0 +1,126 @@
+{
+  "endpoint": "http://127.0.0.1:8791",
+  "auto_exact": {
+    "usable": 11,
+    "perfect": 11,
+    "macro_percent": {
+      "databases": 100.0,
+      "tables": 100.0,
+      "relations": 100.0,
+      "calculations": 100.0
+    },
+    "cases": {
+      "02": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "b85820af6c99cb1fe2fd3c57370be78423f65e143acc35a53fc9207dc29e0164"
+      },
+      "03": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "ed23bf948a7ba3e7336d2a63a70c245b320dd709f332ecd81079c75449934525"
+      },
+      "04": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "1ff08aafc7fc007c1ca64c835e915dbbfe99e8707b9c8f87dc4c74547c4b5458"
+      },
+      "05": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "033940c82909db5de1350558694d53d118c635cf4d18439669f44de99fb8400b"
+      },
+      "06": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "e748afd8c21cea4d4fc2ffdab97d27f37a68365983722f29c0b20f44c3051db0"
+      },
+      "08": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "009a9b6b2428f128db301a470d59c20f3d433db45dc6fc3f7ba979363ee39744"
+      },
+      "11": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "504239774ca1b320f20b43070b75a2bf8d333122bea77375942c04fda86ded94"
+      },
+      "14": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "cfb74af5985c096521042692fd0f0445c3c09c856cca827bb67228b09a158832"
+      },
+      "15": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "18a3ec65fa972a1e5e764c70618c933cd364ea72459eb81ccd3c081d690687a9"
+      },
+      "16": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "117c189cf3e0d640993b7a5872d4745aa3759aadd6b25ef3eb535be1ad40c415"
+      },
+      "17": {
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 100.0,
+          "calculations": 100.0
+        },
+        "prediction_sha256": "a7305926fb06bcd6cffb192abe9b39b9c8b54811ad0bb5d59b908bd66ade6261"
+      }
+    }
+  },
+  "registered_source_missing_title_in_auto": "needs_source",
+  "invalid_clarification_with_generic_document_title_in_rules_only": {
+    "status": "needs_clarification",
+    "channel_trace": {
+      "selected": "original",
+      "reason": "clarification_unavailable",
+      "clarification_source": "none",
+      "provisional": false
+    },
+    "clarified_status": "invalid",
+    "table_count": 0
+  }
+}

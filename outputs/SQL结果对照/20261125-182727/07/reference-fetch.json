@@ -1,0 +1,16 @@
+{
+  "direct_select_rows": 1,
+  "textual_total_rows": 1,
+  "non_total_rows": 0,
+  "distinct_raw_rows": 1,
+  "column_names_if_nonempty": [
+    "厂家",
+    "远传表收费户数",
+    "机械表收费户数",
+    "卡表收费户数",
+    "远传表收费金额",
+    "机械表收费金额",
+    "卡表收费金额"
+  ],
+  "row_multiset_sha256": "ee73487413f91810bd262c24b30bd017e02c59d72924979b1405cda9b2a343fb"
+}

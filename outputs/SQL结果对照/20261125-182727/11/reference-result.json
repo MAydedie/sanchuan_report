@@ -1,0 +1,19 @@
+{
+  "case": "11",
+  "title": "按用水性质统计",
+  "reference": "D:\\三川\\许哥需求澄清\\sanchuan_demo_re\\sanchuan_demo_re\\赤峰-19报表_V1.0\\11_按用水性质统计.md",
+  "source_sha256": "ca99d13ff6c1180abd2e7d5e4838fec127d0eb6b8618e76e9260df60377ba4e8",
+  "scope": "完整取数 SQL（全部页）",
+  "parameters": {
+    "st_date": "2000-01-01",
+    "end_date": "2026-11-25 23:59:59"
+  },
+  "modes": {
+    "default": {
+      "rows": 1
+    }
+  },
+  "status": "ok",
+  "rows": 1,
+  "mode": "default"
+}

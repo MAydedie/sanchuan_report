@@ -1,0 +1,22 @@
+{
+  "case": "13",
+  "title": "月账单信息",
+  "reference": "D:\\三川\\许哥需求澄清\\sanchuan_demo_re\\sanchuan_demo_re\\赤峰-19报表_V1.0\\13_月账单信息.md",
+  "source_sha256": "b8d2c5e9ff9ddc1fb466d258ed1b74169ae86e65f2ccfd4a9a037534df85b763",
+  "scope": "完整取数 SQL（全部页）",
+  "parameters": {
+    "st_date": "2000-01-01",
+    "end_date": "2026-11-25 23:59:59"
+  },
+  "modes": {
+    "default": {
+      "error": "MySQL 1055，Expression #3 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'db_yzl2_tenant_851315.a.fee_date' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by\r"
+    },
+    "legacy_group": {
+      "rows": 101
+    }
+  },
+  "status": "ok",
+  "rows": 101,
+  "mode": "legacy_group"
+}

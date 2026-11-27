@@ -1,0 +1,540 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "报表预处理到逐请求图谱匹配的接口草案 v0.1",
+  "description": "供拟议的匹配适配器读取。第四代批量服务另行接收整份 arch 和 graph。表与关联选择条件沿用第四代属性名。派生连接可用 expression_hint 描述转换、聚合和作用域，由后续匹配器解析。所有 ref 均为本次请求内的指针。",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "0.1"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "ready_for_match",
+        "needs_clarification",
+        "needs_source"
+      ]
+    },
+    "channel_trace": {
+      "type": "object",
+      "properties": {
+        "selected": {"enum": ["original", "clarified"]},
+        "reason": {"type": "string", "minLength": 1},
+        "clarification_source": {"enum": ["latest", "last_valid", "none"]},
+        "provisional": {"type": "boolean"}
+      },
+      "required": ["selected", "reason", "clarification_source", "provisional"]
+    },
+    "channels": {
+      "type": "object",
+      "properties": {
+        "original": {"$ref": "#/definitions/channel"},
+        "clarified": {"$ref": "#/definitions/channel"}
+      },
+      "required": ["original", "clarified"]
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "被选中通道的需求原文，证据引文及位置均以此文本为准。"
+        },
+        "initial_request": {
+          "type": "string",
+          "minLength": 1,
+          "description": "本次需求对话中首条用户消息的内容。"
+        },
+        "clarification_result": {
+          "type": ["object", "null"],
+          "description": "本轮上游需求澄清接口返回的对象。",
+          "properties": {
+            "answer_type": {
+              "enum": ["rewritten_question", "clarification_question"]
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": ["answer_type", "content"],
+          "additionalProperties": false
+        },
+        "tenant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default_database": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_databases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "dependencies": {
+        "last_valid_rewrite": ["initial_request"],
+        "clarification_result": ["initial_request"]
+      },
+      "required": [
+        "text",
+        "tenant",
+        "default_database",
+        "result_databases"
+      ]
+    },
+    "graph_hints": {
+      "type": "object",
+      "properties": {
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/table_hint"
+          }
+        },
+        "joins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/join_hint"
+          }
+        },
+        "role_lookups": {
+          "type": "array",
+          "description": "业务角色的候选来源与显示字段。key_pairs 为空时编号与目标实体的对应关系待核定。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_table_ref": {"type": "string", "minLength": 1},
+              "target_table_ref": {"type": "string", "minLength": 1},
+              "requirement_span": {"type": "string", "minLength": 1},
+              "role": {"type": "string", "minLength": 1},
+              "source_columns": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+              "display_column": {"type": "string", "minLength": 1},
+              "basis": {"enum": ["reviewed_role_relation", "declared_foreign_key", "ddl_role_column"]},
+              "key_pairs": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}},
+              "binding_state": {"const": "awaiting_graph"}
+            },
+            "required": ["source_table_ref", "target_table_ref", "requirement_span", "role", "source_columns", "display_column", "basis", "key_pairs", "binding_state"]
+          }
+        }
+      },
+      "required": [
+        "tables",
+        "joins"
+      ]
+    },
+    "semantics": {
+      "type": "object",
+      "properties": {
+        "requested_scope": {
+          "type": "object",
+          "description": "当前需求明确提及的日期窗口、行粒度及空值约定，引文可回到当前通道原文。",
+          "properties": {
+            "date_windows": {"type": "array", "items": {"type": "object", "required": ["quote"]}},
+            "row_grains": {"type": "array", "items": {"type": "object", "required": ["quote"]}},
+            "null_policies": {"type": "array", "items": {"type": "object", "required": ["quote"]}}
+          }
+        },
+        "pending_steps": {
+          "type": "array",
+          "description": "与当前口径冲突或依赖待核步骤的计算，供图谱核定与澄清。",
+          "items": {
+            "type": "object",
+            "properties": {"op": {"type": "string"}, "requirement_span": {"type": "string"}, "reason": {"type": "string"}},
+            "required": ["op", "requirement_span", "reason"]
+          }
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/step"
+          }
+        },
+        "calculation_preview": {
+          "type": "object"
+        },
+        "presentation": {
+          "type": "object"
+        },
+        "auxiliary_lookups": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "steps"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/evidence"
+      }
+    },
+    "open_items": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "contract_version",
+    "request_id",
+    "status",
+    "request",
+    "graph_hints",
+    "semantics",
+    "evidence",
+    "open_items"
+  ],
+  "definitions": {
+    "channel": {
+      "type": "object",
+      "properties": {
+        "status": {"enum": ["ready_for_match", "needs_clarification", "needs_source", "invalid", "unavailable", "incomplete", "error"]},
+        "plan_ref": {"const": "#"},
+        "plan": {"type": "object", "required": ["request", "graph_hints", "semantics", "evidence", "status"]}
+      },
+      "required": ["status"]
+    },
+    "table_hint": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "use": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selector": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "X.TableAnchor"
+            },
+            "properties": {
+              "type": "object",
+              "properties": {
+                "database": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "schema": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "table": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "database",
+                "table"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "properties"
+          ],
+          "additionalProperties": false
+        },
+        "column_names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "ref",
+        "role",
+        "use",
+        "selector",
+        "column_names",
+        "evidence_refs"
+      ]
+    },
+    "join_hint": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "left_table_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "right_table_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "join_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selector": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "X.JoinSpecification"
+            },
+            "properties": {
+              "type": "object",
+              "properties": {
+                "left_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "right_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "keys": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "scope_keys": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "review_status": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "left_type",
+                "right_type",
+                "keys",
+                "scope_keys"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "properties"
+          ]
+        },
+        "expression_hint": {
+          "type": "object"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "ref",
+        "left_table_ref",
+        "right_table_ref",
+        "purpose",
+        "evidence_refs"
+      ]
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "op": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "args": {
+          "type": "object"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "op",
+        "inputs",
+        "args",
+        "evidence_refs"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "origin": {
+          "enum": [
+            "需求原文",
+            "SQL原文",
+            "报表配置",
+            "调用方上下文",
+            "员工确认"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "origin"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ready_for_match"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "request": {
+            "properties": {
+              "result_databases": {
+                "minItems": 1
+              }
+            }
+          },
+          "graph_hints": {
+            "properties": {
+              "tables": {
+                "minItems": 1
+              }
+            }
+          },
+          "semantics": {
+            "required": [
+              "grain"
+            ],
+            "properties": {
+              "steps": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

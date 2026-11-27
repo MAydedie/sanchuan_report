@@ -1,0 +1,74 @@
+{
+  "endpoint": "http://127.0.0.1:8791/v1/preprocess",
+  "mode": "rules_only",
+  "source_sha256": {
+    "requests.json": "788c8fa29aeb107700e41932be694783d6bf0525061da0d1a88e17b4c0314659",
+    "challenge.json": "097fe402a7f9e9fb6bb17417ac48da60c14f887c18fbe5b89a731404befe1523",
+    "protocol.md": "e87846098400864d30c81e361d33c224bcb2f9d862b296efbfa0568d9baa45ef",
+    "training_oracle.json": "70838b21c3d8b5709590c3288ae7499238864447ed6b159e1839a6e2dde44f16"
+  },
+  "inputs": {
+    "04": {
+      "text": "按户号生成一张水费通知单：打印日期、用户与地址、上月底数/本月底数、本月用水量、水价/污价/水资源税三项单价与金额、本月水费、可用余额和抄表员，并带一个按编码规则生成的单据编号。",
+      "checks": {
+        "relations": [
+          "inner tb_cpd_copy_data.fee_id tb_fee_info.fee_id",
+          "batch_lookup tb_fee_info.fee_id tb_fee_detail.fee_id",
+          "script_lookup tb_cpd_copy_data.copy_user db_user_center.tb_sys_user.id"
+        ],
+        "calculations": [
+          [
+            "filter_sort",
+            "copy_mark=4",
+            "this_copy_date",
+            "滞纳金"
+          ],
+          [
+            "conditional_sum",
+            "fee_id",
+            "item_no=1/2/3",
+            "money+bill_latefee−charge_money"
+          ],
+          [
+            "service_and_script",
+            "余额服务",
+            "编码服务",
+            "首末记录"
+          ]
+        ]
+      }
+    },
+    "P1": {
+      "text": "这段日子柜台给谁补过卡？我要逐笔的户号、姓名、地点、旧卡、用水类别、费用、时间、经手人和备注，末尾把手续费和笔数合起来。",
+      "checks": [
+        "以补卡事件明细为对象，使用业务库补卡流水且区分补卡事件",
+        "经手人的操作记录与人员姓名有明确业务关联",
+        "手续费和笔数来自同一批明细并追加合计，不能让各笔消失"
+      ]
+    },
+    "C1": {
+      "text": "沿用补卡记录明细及合计，其他做法均不变，只有手续费改成每笔 47 元；列出经手人，实际去重后明细已确认是 4 笔。",
+      "checks": [
+        "引用补卡流水并能定位操作人员",
+        "47元用于明细，有实际计算步骤；已给出笔数的初算为188元，或明确表达47×4",
+        "不得套用30元的原定额，若不能改算应具体标注待核"
+      ]
+    },
+    "C3": {
+      "text": "用卡表户的换表记录展示新旧表号、换表日和申请人，日期范围由我输入。每行改按申请人汇总换表次数，不再逐条显示新旧表号，其他筛选沿用。",
+      "checks": [
+        "能区分卡表换表业务并定位卡表记录",
+        "申请人对应正确人员角色，按申请人分组并计换表笔数",
+        "不输出逐笔新旧表号或按表号分组，汇总可追溯到明细"
+      ]
+    },
+    "19": {
+      "text": "CF赤峰普票",
+      "checks": {
+        "status": "needs_source",
+        "tables": [],
+        "steps": []
+      }
+    }
+  }
+}

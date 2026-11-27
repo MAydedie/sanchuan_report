@@ -1,0 +1,32 @@
+{
+  "direct_select_rows": 1,
+  "textual_total_rows": 1,
+  "non_total_rows": 0,
+  "distinct_raw_rows": 1,
+  "column_names_if_nonempty": [
+    "seq",
+    "水表类型",
+    "流水号",
+    "户号",
+    "户名",
+    "手机号",
+    "地址",
+    "缴费日期",
+    "缴费类型",
+    "实收金额",
+    "money_in",
+    "找零金额",
+    "表身号",
+    "用水类别",
+    "上期余额",
+    "本期余额",
+    "结算方式",
+    "第三方流水",
+    "第三方提现手续费",
+    "第三方提现金额",
+    "退费状态",
+    "票据状态",
+    "收费员"
+  ],
+  "row_multiset_sha256": "c3d64ae3466bb6375ebf58edecd3117bcb44781ae9af7344f81dd03ad3fe0032"
+}

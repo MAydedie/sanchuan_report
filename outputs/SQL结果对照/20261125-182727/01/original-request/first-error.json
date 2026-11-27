@@ -1,0 +1,15 @@
+{
+  "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+  "session": "06daa36a-a33f-4b3c-b8f3-05cc756d397b",
+  "question": "按日期区间列出每一户（每块表）的日账单：抄见水量、应收金额、当日预存、累计水量与当前可用余额，并给出合计。",
+  "versions": {
+    "catalog": "sql-catalog-1.3.0",
+    "prompt": "sql-grounding-1.3.11",
+    "node": "v22.20.0"
+  },
+  "requestId": "b223ad5c-6887-4c46-86d8-4b313f6bfb46",
+  "status": "error",
+  "message": "模型返回的 clarifications 结构无效或超出预算",
+  "jobId": "4609ac7c-12ad-4111-92e1-0e8dc6719abe",
+  "executed": false
+}

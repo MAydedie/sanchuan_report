@@ -1,0 +1,569 @@
+{
+  "historical": {
+    "scheme_version": "1.0",
+    "method": {
+      "databases": "结果库名集合 F1，TP/FP/FN 按完整库名统计。",
+      "tables": "结果表候选 F1，用带库名的物理表候选验证模糊定位；同一表的不同别名或人员角色在本项只计一次。已出现在参考 SQL、当前问题可省略的表中性。",
+      "semantics": "以计划的关系、运算、带出处的字段绑定与明确的步骤依赖为据。0 缺失或矛盾，0.5 正确但部分，1 达到 rubric。仅复制首问/改写、仅标为待核的猜测不自动得分。每个未在必选项中扣过分、与原 SQL 矛盾或新增独立错误逻辑的关系/计算，使本维分母加1。参考 SQL 中合法的可选补充不扣分。",
+      "comparison": "以原始盲测首问与第3节 SQL 为基准；历史表的可选作用按现有 reference.json。模拟用户后来更改口径，报告须另说明，不借此放宽参考。",
+      "macro": "每个留验案例等权，未交付可用计划按四维0分计入，同时标明未完成。已出计划但无语义复核保留 null。分数只评价预处理交接，未执行生成 SQL。"
+    },
+    "total": 3,
+    "usable": 3,
+    "macro_percent": {
+      "databases": 100.0,
+      "tables": 85.0,
+      "relations": 37.5,
+      "calculations": 46.94444444444445
+    },
+    "cases": {
+      "10": {
+        "state": "scored",
+        "status": "ready_for_match",
+        "prediction_sha256": "aa600b14295ac713b8fe8708fedba64cb5a9c090e6fa46ea2b00b8ca1b641393",
+        "details": {
+          "databases": {
+            "score": 100.0,
+            "tp": [
+              "db_user_center",
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [],
+            "neutral_optional": [],
+            "exact_required_set": true,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "tables": {
+            "score": 100.0,
+            "tp": [
+              "db_user_center.tb_sys_org",
+              "db_yzl2_tenant_851315.tb_arc_client_info",
+              "db_yzl2_tenant_851315.tb_arc_customer_info",
+              "db_yzl2_tenant_851315.tb_cpd_area",
+              "db_yzl2_tenant_851315.tb_cpd_book"
+            ],
+            "fp": [],
+            "fn": [],
+            "neutral_optional": [],
+            "exact_required_set": true,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "relations": {
+            "score": 50.0,
+            "credit": 2.0,
+            "required_items": 4,
+            "denominator": 4,
+            "extras": [],
+            "items": {
+              "R1": {
+                "lines": [
+                  153,
+                  153
+                ],
+                "full": "客户档案以 customer_no 内连账户，取得每户余额",
+                "partial": "客户与账户的业务关系正确，缺少键或连接方式",
+                "credit": 0.5,
+                "evidence": "customer_no关系正确但LEFT。"
+              },
+              "R2": {
+                "lines": [
+                  154,
+                  154
+                ],
+                "full": "客户档案以 book_no 内连表册",
+                "partial": "客户到表册的用途正确，缺少键或连接方式",
+                "credit": 0.5,
+                "evidence": "book_no/ltdno找表册，LEFT。"
+              },
+              "R3": {
+                "lines": [
+                  155,
+                  155
+                ],
+                "full": "表册以 area_no 内连片区",
+                "partial": "指明表册所属片区，缺少键或连接方式",
+                "credit": 0.5,
+                "evidence": "area_no找片区，LEFT。"
+              },
+              "R4": {
+                "lines": [
+                  147,
+                  156
+                ],
+                "full": "档案 ltdno 内连 db_user_center.tb_sys_org.id 取水厂名称",
+                "partial": "指明档案到组织或水厂名称，缺少库、角色或键的部分细节",
+                "credit": 0.5,
+                "evidence": "户档ltdno到组织名列入role_lookups，映射键和INNER待核。"
+              }
+            }
+          },
+          "calculations": {
+            "score": 70.0,
+            "credit": 3.5,
+            "required_items": 5,
+            "denominator": 5,
+            "extras": [],
+            "items": {
+              "C1": {
+                "lines": [
+                  142,
+                  153
+                ],
+                "full": "以当前时点（NOW 或等价表达）按客户出明细，使用当前账户余额",
+                "partial": "只落实逐户或当前时点中的一项",
+                "credit": 0.5,
+                "evidence": "每户当前余额但未给当前时间展示。"
+              },
+              "C2": {
+                "lines": [
+                  157,
+                  164
+                ],
+                "full": "有输入时按户和水厂筛选，未指定时不限制",
+                "partial": "只落实一个筛选维度，或未说明可选性",
+                "credit": 1,
+                "evidence": "两个可选参数均落入filter。"
+              },
+              "C3": {
+                "lines": [
+                  150,
+                  153
+                ],
+                "full": "把账户 balance 作为账户余额，直接取账户存量字段",
+                "partial": "识别出账户余额这一独立指标及来源，取值仍未落实",
+                "credit": 1,
+                "evidence": "账户balance投影。"
+              },
+              "C4": {
+                "lines": [
+                  150,
+                  151
+                ],
+                "full": "可用余额按 balance − frozen_balance 或等价公式计算，保留原算式的 NULL 语义",
+                "partial": "已在计划中表达扣除冻结额，表达式仍缺操作数或自行替零",
+                "credit": 1,
+                "evidence": "表达式balance−frozen_balance，未替零。"
+              },
+              "C5": {
+                "lines": [
+                  175,
+                  190
+                ],
+                "full": "保留当前明细，以同一筛选基数分别求两项 SUM 追加合计行",
+                "partial": "有明确汇总操作，但缺一项求和、同源基数或与明细并列的合计行",
+                "credit": 0,
+                "evidence": "有效步骤到filter为止，两项分别求和因字段校验降级或缺失。"
+              }
+            }
+          }
+        },
+        "scores": {
+          "databases": 100.0,
+          "tables": 100.0,
+          "relations": 50.0,
+          "calculations": 70.0
+        },
+        "title": "当前实时余额统计",
+        "source_document": "10_褰撳墠瀹炴椂浣欓缁熻.md",
+        "sql_lines": [
+          [
+            140,
+            190
+          ]
+        ]
+      },
+      "12": {
+        "state": "scored",
+        "status": "ready_for_match",
+        "prediction_sha256": "6c2ce3ad05cb8a45d27abd8ec48b326ff4651964a47e217b45058c3eadf1cf71",
+        "details": {
+          "databases": {
+            "score": 100.0,
+            "tp": [
+              "db_user_center",
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [],
+            "neutral_optional": [],
+            "exact_required_set": true,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "tables": {
+            "score": 80.0,
+            "tp": [
+              "db_user_center.tb_sys_user",
+              "db_yzl2_tenant_851315.tb_alg_fee_price",
+              "db_yzl2_tenant_851315.tb_cpd_change_meter",
+              "db_yzl2_tenant_851315.tb_cpd_remove_meter"
+            ],
+            "fp": [],
+            "fn": [
+              "db_yzl2_tenant_851315.tb_arc_client_info",
+              "db_yzl2_tenant_851315.tb_arc_client_price"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 1.0,
+            "recall": 0.6666666666666666
+          },
+          "relations": {
+            "score": 25.0,
+            "credit": 1.5,
+            "required_items": 6,
+            "denominator": 6,
+            "extras": [],
+            "items": {
+              "R1": {
+                "lines": [
+                  161,
+                  162
+                ],
+                "full": "换表主记录以 client_no 左连客户档案",
+                "partial": "给出换表单与客户关系，缺少键或连接方式",
+                "credit": 0,
+                "evidence": "未选客户档案。"
+              },
+              "R2": {
+                "lines": [
+                  162,
+                  163
+                ],
+                "full": "客户档案按 client_no 左连客户价格",
+                "partial": "给出客户到客户价格的关系，缺少键或连接方式",
+                "credit": 0,
+                "evidence": "未选客户价格。"
+              },
+              "R3": {
+                "lines": [
+                  163,
+                  164
+                ],
+                "full": "客户价格按 algorithm_no 左连价格规则，保留 deleted=0 且未到期或无截止日期的价格",
+                "partial": "路线正确，缺少键、左连或任一有效性条件",
+                "credit": 0,
+                "evidence": "只投影水价档案，客户价格有效路径缺。"
+              },
+              "R4": {
+                "lines": [
+                  165,
+                  166
+                ],
+                "full": "换表 remove_id 左连拆表主键 id，取拆表行到",
+                "partial": "给出拆表与换表单的对应关系，缺少键或连接方式",
+                "credit": 0.5,
+                "evidence": "remove_id到拆表id正确，未给LEFT。"
+              },
+              "R5": {
+                "lines": [
+                  168,
+                  168
+                ],
+                "full": "换表单 construction_worker_id 左连人员中心用户 id，取换表员 real_name",
+                "partial": "识别换表员角色与人员关系，键或连接方式缺失",
+                "credit": 0.5,
+                "evidence": "选择construction_worker_id到人员姓名，图边待核。"
+              },
+              "R6": {
+                "lines": [
+                  169,
+                  169
+                ],
+                "full": "换表单 request_worker 左连人员中心用户 id，取申请人 real_name",
+                "partial": "识别申请人角色与人员关系，键或连接方式缺失",
+                "credit": 0.5,
+                "evidence": "主工单request_worker和拆表apply_owner同时作为申请人，未证实主单到用户的LEFT。"
+              }
+            }
+          },
+          "calculations": {
+            "score": 33.333333333333336,
+            "credit": 2.0,
+            "required_items": 6,
+            "denominator": 6,
+            "extras": [],
+            "items": {
+              "C1": {
+                "lines": [
+                  170,
+                  170
+                ],
+                "full": "按 approve_date 限定审批起止区间",
+                "partial": "按审批时间限期，未明确字段或边界",
+                "credit": 0,
+                "evidence": "approve_date还是meter_change_date作为期间仍待核，没有日期限制步骤。"
+              },
+              "C2": {
+                "lines": [
+                  171,
+                  171
+                ],
+                "full": "以 meter_change_date 非空确保实际完成换表",
+                "partial": "已把实际换表设为筛选，但缺少日期非空判定",
+                "credit": 0.5,
+                "evidence": "以换表动作和日期筛实际工单，但无明确meter_change_date非空。"
+              },
+              "C3": {
+                "lines": [
+                  145,
+                  147
+                ],
+                "full": "从换表单 oldto、newto 与拆表单 oldto 分别投影原表、新表、拆表三种读数",
+                "partial": "有可辨识的读数映射，但缺少部分读数或来源",
+                "credit": 0.5,
+                "evidence": "换表和拆表oldto可辨，缺新表newto。"
+              },
+              "C4": {
+                "lines": [
+                  148,
+                  148
+                ],
+                "full": "old_balance < 0 返回原负数，否则欠费列为 NULL",
+                "partial": "基于旧余额的负值分支正确，但符号或空值处理未表达完整",
+                "credit": 0,
+                "evidence": "投影旧余额但无负值分支。"
+              },
+              "C5": {
+                "lines": [
+                  149,
+                  149
+                ],
+                "full": "old_balance > 0 返回原正数，否则剩余列为 NULL（含零）",
+                "partial": "有基于旧余额的正值分支，未完整说明空值处理",
+                "credit": 0,
+                "evidence": "投影旧余额但无正值分支。"
+              },
+              "C6": {
+                "lines": [
+                  135,
+                  137
+                ],
+                "full": "每笔已换表工单出一行，保留明细且无追加汇总",
+                "partial": "运算描述以换表单为对象，但输出粒度未完全确定",
+                "credit": 1,
+                "evidence": "按换表工单一行，无总计。"
+              }
+            }
+          }
+        },
+        "scores": {
+          "databases": 100.0,
+          "tables": 80.0,
+          "relations": 25.0,
+          "calculations": 33.333333333333336
+        },
+        "title": "换表清单",
+        "source_document": "12_鎹㈣〃娓呭崟.md",
+        "sql_lines": [
+          [
+            135,
+            200
+          ]
+        ]
+      },
+      "18": {
+        "state": "scored",
+        "status": "ready_for_match",
+        "prediction_sha256": "bcc4f55b4d782808ee6e39eaaad5cb7c86b8d31ae26fbd344795854225855d56",
+        "details": {
+          "databases": {
+            "score": 100.0,
+            "tp": [
+              "db_yzl2_tenant_851315"
+            ],
+            "fp": [],
+            "fn": [],
+            "neutral_optional": [],
+            "exact_required_set": true,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "tables": {
+            "score": 75.0,
+            "tp": [
+              "db_yzl2_tenant_851315.tb_arc_client_info",
+              "db_yzl2_tenant_851315.tb_fee_info",
+              "db_yzl2_tenant_851315.tb_water_detail"
+            ],
+            "fp": [],
+            "fn": [
+              "db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+              "db_yzl2_tenant_851315.tb_water_info"
+            ],
+            "neutral_optional": [],
+            "exact_required_set": false,
+            "precision": 1.0,
+            "recall": 0.6
+          },
+          "relations": {
+            "score": 37.5,
+            "credit": 1.5,
+            "required_items": 4,
+            "denominator": 4,
+            "extras": [],
+            "items": {
+              "R1": {
+                "lines": [
+                  136,
+                  137
+                ],
+                "full": "账单按 fee_id 和 ltdno 内连 tb_water_detail",
+                "partial": "绑定账单与用水明细，仅给部分键或未说明内连",
+                "credit": 1,
+                "evidence": "fee_id和ltdno内连用量。"
+              },
+              "R2": {
+                "lines": [
+                  136,
+                  138
+                ],
+                "full": "账单按 fee_id 和 ltdno 内连 tb_water_info，以取得表身号",
+                "partial": "绑定账单与用水信息，仅给部分键或缺连接方式",
+                "credit": 0,
+                "evidence": "缺用水信息。"
+              },
+              "R3": {
+                "lines": [
+                  139,
+                  139
+                ],
+                "full": "用水明细 algorithm_no 内连阶梯定义 step_algorithm_no，非阶梯记录排除",
+                "partial": "给出了明细到阶梯定义的关系，缺少键或内连/排除语义",
+                "credit": 0,
+                "evidence": "未选阶梯定义，字段规则未通过。"
+              },
+              "R4": {
+                "lines": [
+                  140,
+                  140
+                ],
+                "full": "账单按 client_no、ltdno 左连客户档案，取得户名和地址",
+                "partial": "给出账单与客户关系，缺少复合键或左连语义",
+                "credit": 0.5,
+                "evidence": "账单到客户档案按户号，但缺完整键及LEFT。"
+              }
+            }
+          },
+          "calculations": {
+            "score": 37.5,
+            "credit": 3.0,
+            "required_items": 8,
+            "denominator": 8,
+            "extras": [],
+            "items": {
+              "C1": {
+                "lines": [
+                  143,
+                  143
+                ],
+                "full": "以 fee_date BETWEEN 起止值或等价闭区间筛账单日期，不额外延后截止日",
+                "partial": "使用账单日期和指定区间，未落实字段或端点语义",
+                "credit": 0.5,
+                "evidence": "fee_date筛选但端点未定。"
+              },
+              "C2": {
+                "lines": [
+                  144,
+                  147
+                ],
+                "full": "给定客户标识时在明细上限定该户，例如 client_no 或已定位到该户的条件",
+                "partial": "有单户过滤操作，但定位条件或作用粒度不完整",
+                "credit": 0.5,
+                "evidence": "有单户filter，在户号与姓名之间仍待核。"
+              },
+              "C3": {
+                "lines": [
+                  148,
+                  153
+                ],
+                "full": "以 fee_id 为账单粒度，结合户号、户名、地址、表身号分组",
+                "partial": "逐账单出行或按 fee_id 分组明确，缺少其他分组维度",
+                "credit": 0.5,
+                "evidence": "按fee_id、户号分组，缺地址与表号。"
+              },
+              "C4": {
+                "lines": [
+                  129,
+                  135
+                ],
+                "full": "仅对已命中阶梯定义的记录，将 NULL step_order 当作第一档",
+                "partial": "提及空档默认一档，但未交代已命中的范围",
+                "credit": 0,
+                "evidence": "未给命中算法后NULL阶梯归到1。"
+              },
+              "C5": {
+                "lines": [
+                  129,
+                  134
+                ],
+                "full": "按档位1、2、3分别条件汇总 charge_water，水量 NULL 置0",
+                "partial": "已有分档加总水量，但缺字段、档位或空值语义",
+                "credit": 0.5,
+                "evidence": "conditional_sum绑定charge_water，缺档位映射及空值补零。"
+              },
+              "C6": {
+                "lines": [
+                  129,
+                  134
+                ],
+                "full": "按档位1、2、3分别条件汇总 item1_money，水费 NULL 置0",
+                "partial": "已有分档加总水费，但缺字段、档位或空值语义",
+                "credit": 0.5,
+                "evidence": "conditional_sum绑定item1_money，缺各档与空值依据。"
+              },
+              "C7": {
+                "lines": [
+                  135,
+                  135
+                ],
+                "full": "按单张账单只累计档位1、2、3对应的 item1_money 作为小计",
+                "partial": "有每期水费小计操作，但未约束档位/金额来源",
+                "credit": 0.5,
+                "evidence": "将item1_money算单期小计，未落实仅三档。"
+              },
+              "C8": {
+                "lines": [
+                  171,
+                  185
+                ],
+                "full": "保留每期明细，在区间末尾分别累计各档水量、水费及小计水费",
+                "partial": "已有区间总计操作，但指标范围或从账单行追加的次序不全",
+                "credit": 0,
+                "evidence": "只有输出描述提及区间总计，未下发区间汇总步骤。"
+              }
+            }
+          }
+        },
+        "scores": {
+          "databases": 100.0,
+          "tables": 75.0,
+          "relations": 37.5,
+          "calculations": 37.5
+        },
+        "title": "阶梯用量单户统计",
+        "source_document": "18_闃舵鐢ㄩ噺鍗曟埛缁熻.md",
+        "sql_lines": [
+          [
+            122,
+            185
+          ]
+        ]
+      }
+    }
+  },
+  "new": {
+    "points": {
+      "C": 3,
+      "B": 2.5,
+      "D": 2.0,
+      "A": 3
+    },
+    "checks": 12,
+    "total": 10.5,
+    "percent": 87.5
+  }
+}

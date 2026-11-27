@@ -1,0 +1,72 @@
+{
+  "04": {
+    "relations": [
+      [
+        1,
+        "抄表→账单以fee_id内连"
+      ],
+      [
+        1,
+        "按主查询feeIds二段batch_lookup收费明细，费项计算明确按fee_id分组"
+      ],
+      [
+        0.5,
+        "抄表员copy_user→人员id键正确，但没说明脚本回填"
+      ]
+    ],
+    "calculations": [
+      [
+        0,
+        "未落实copy_mark=4、抄表日排序及滞纳金筛选"
+      ],
+      [
+        0.5,
+        "按fee_id与item_no区分三费用，但未明确1/2/3及money+bill_latefee-charge_money公式"
+      ],
+      [
+        0,
+        "编码配置只复述需求，未表达外部余额与编码服务及脚本首末记录"
+      ]
+    ],
+    "extras": {
+      "calculations": [
+        "上月底数/本月底数绑定成prev_copy_date/this_copy_date两个日期字段，字段类型与读数不符。"
+      ]
+    },
+    "prediction_sha256": "62a7ae4318c06121580afacaad1bee0a83c2cd506f51355ba785b78a4366bdfe"
+  },
+  "C1": {
+    "checks": [
+      [
+        0.5,
+        "补卡流水表及busi_type=3候选正确，未定位经手人字段或人员关系"
+      ],
+      [
+        1,
+        "计算预览actual_n=4、amount_per_detail=47、fee_total=188，明示由需求给出笔数"
+      ],
+      [
+        1,
+        "derive每笔47且总额使用47，未套30"
+      ]
+    ],
+    "prediction_sha256": "25d59d6734a9dd69584a3fd164e164f6b133fdd8469db1f7fe4d78c16f02b70a"
+  },
+  "C3": {
+    "checks": [
+      [
+        1,
+        "卡表事实改为tb_card_record与卡表档案，明确busi_type=4候选"
+      ],
+      [
+        1,
+        "created_by作为申请人分组，count创建人记录；未要求显示人员姓名"
+      ],
+      [
+        1,
+        "每个申请人一行，输出聚合而无逐笔表号，使用同一批卡表流水"
+      ]
+    ],
+    "prediction_sha256": "9762565aa4610c2e15cc78e838ae05c86d8d5f3e0080e7588926de45f51b4e44"
+  }
+}

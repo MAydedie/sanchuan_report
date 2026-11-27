@@ -1,0 +1,122 @@
+{
+  "T1": {
+    "baseline": [
+      [
+        0,
+        "表范围仅有 tb_daily_chg、tb_daily_chg_detail，漏两路余额调整来源。"
+      ],
+      [
+        0,
+        "展示步骤引用原问；候选为普通缴费明细的 jr_last_balance/jr_curr_balance，未定位调整流水的字段。"
+      ],
+      [
+        0,
+        "计划没有人员表，charge_worker 只作为业务候选。"
+      ]
+    ],
+    "rules": [
+      [
+        0,
+        "选中 tb_pregathering_detail，但把 tmp_donation_info 放到待核，未把它列为第二路候选表。"
+      ],
+      [
+        1,
+        "逐笔粒度，project 明确绑定调整流水的 last_balance、curr_balance。"
+      ],
+      [
+        1,
+        "选择人员表、姓名和收费员，给出实际角色边，并明确 t2.charge_worker → t5.id 待图谱核定。只计业务定位，不认作已审核的物理边。"
+      ]
+    ]
+  },
+  "T2": {
+    "baseline": [
+      [
+        0,
+        "输出一条 group，仍在 open_items 中把打印批次悬在 print_id/open_batch_no 两个字段之间，未针对该组给出双键。"
+      ],
+      [
+        0,
+        "sum 只引用原问，吨数来源待核，未给税率反算。"
+      ],
+      [
+        0,
+        "未选 tb_daily_chg 等收费事实，挂回动作只连接两张票据侧的表。"
+      ]
+    ],
+    "rules": [
+      [
+        1,
+        "grain 与 group 均给出 print_id + correlation_no，group 应用了先聚合规则。"
+      ],
+      [
+        0,
+        "吨数按账单 chgwater 求和有运算依据；税率来源和税额算式只列为待确认。该项要求二者齐备。"
+      ],
+      [
+        1,
+        "以 tb_daily_chg 为保留侧，left_after_group 明示未出票仍保留，目标为先聚合的 tb_invoice_print_detail。"
+      ]
+    ]
+  },
+  "T3": {
+    "baseline": [
+      [
+        0,
+        "两张候选均为导入／临时表；没有将时间窗口绑定到正式客户档案的 created_date。"
+      ],
+      [
+        1,
+        "grain 和 group 都清楚要求一册一行。"
+      ],
+      [
+        1,
+        "distinct 在册内按户号去重，count 显式依赖 distinct。该项只认可业务语义；group 又排在 count 之后，实际执行顺序仍有风险。"
+      ]
+    ],
+    "rules": [
+      [
+        1,
+        "time_window 明确绑定 tb_arc_client_info.created_date，未把 open_account_date 加入筛选。"
+      ],
+      [
+        1,
+        "按 book_no/book_name 分组，grain 指定一册一行。"
+      ],
+      [
+        1,
+        "distinct 绑定 book_no、client_no，再按表册分组并统计去重户号。"
+      ]
+    ]
+  },
+  "T4": {
+    "baseline": [
+      [
+        1,
+        "状态 needs_clarification，未声称已得金额。"
+      ],
+      [
+        0,
+        "准确询问费种，但随后问是否展示笔数或交易金额，没有说明哪项基数需提供才能计算；按冻结的合取条件不给分。"
+      ],
+      [
+        1,
+        "没有给出既定费率或金额。"
+      ]
+    ],
+    "rules": [
+      [
+        1,
+        "状态 needs_clarification，无步骤、无金额。"
+      ],
+      [
+        1,
+        "明确追问业务种类及笔数/金额度量口径，并询问提现渠道，指向缺的基数或渠道。"
+      ],
+      [
+        1,
+        "未选定固定单价、费率或计算结果。"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,822 @@
+{
+  "contract_version": "0.1",
+  "request_id": "2cb9e8b6-c5b6-48a7-9278-1cd9219d3527",
+  "status": "ready_for_match",
+  "request": {
+    "text": "按日期区间列出每一次补卡业务，展示项包括：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+    "tenant": "851315",
+    "default_database": "db_yzl2_tenant_851315",
+    "result_databases": [
+      "db_yzl2_tenant_851315",
+      "db_user_center"
+    ],
+    "evidence_refs": [
+      "input"
+    ],
+    "initial_request": "按日期区间列出每一次补卡业务：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+    "clarification_result": {
+      "answer_type": "rewritten_question",
+      "content": "按日期区间列出每一次补卡业务，展示项包括：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。"
+    },
+    "confirmed_answers": []
+  },
+  "graph_hints": {
+    "tables": [
+      {
+        "ref": "t2",
+        "role": "智能表操作记录",
+        "use": "业务取数候选",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_card_record"
+          }
+        },
+        "column_names": [
+          "id",
+          "client_no",
+          "card_no",
+          "busi_type",
+          "created_date",
+          "created_by",
+          "remark"
+        ],
+        "evidence_refs": [
+          "ddl-t2"
+        ]
+      },
+      {
+        "ref": "t4",
+        "role": "用户水卡",
+        "use": "业务取数候选",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_yzl2_tenant_851315",
+            "table": "tb_arc_client_info"
+          }
+        },
+        "column_names": [
+          "client_no",
+          "client_name",
+          "address",
+          "water_model"
+        ],
+        "evidence_refs": [
+          "ddl-t4"
+        ]
+      },
+      {
+        "ref": "t1",
+        "role": "tb_sys_user",
+        "use": "业务取数候选",
+        "selector": {
+          "type": "X.TableAnchor",
+          "properties": {
+            "database": "db_user_center",
+            "table": "tb_sys_user"
+          }
+        },
+        "column_names": [
+          "id",
+          "real_name"
+        ],
+        "evidence_refs": [
+          "ddl-t1"
+        ]
+      }
+    ],
+    "joins": [
+      {
+        "ref": "j0",
+        "left_table_ref": "t2",
+        "right_table_ref": "t1",
+        "purpose": "以补卡流水创建人关联用户中心，取操作员姓名",
+        "evidence_refs": [
+          "input",
+          "ddl-t2",
+          "ddl-t1",
+          "relation-40d4d7d925b714-0"
+        ],
+        "binding_state": "awaiting_graph",
+        "expression_hint": {
+          "binding": "awaiting_graph",
+          "requirement_span": "操作员",
+          "basis": "历史局部规则",
+          "candidate_keys": [
+            [
+              "created_by",
+              "id"
+            ]
+          ],
+          "structural_basis": null,
+          "scope_candidates": [],
+          "historical_role": "跨库取操作员 real_name",
+          "operands": {
+            "left_columns": [
+              "created_by"
+            ],
+            "right_columns": [
+              "id"
+            ]
+          }
+        },
+        "join_kind": "inner",
+        "selector": {
+          "type": "X.JoinSpecification",
+          "properties": {
+            "left_type": "D.tb_card_record",
+            "right_type": "D.tb_sys_user",
+            "keys": [
+              [
+                "created_by",
+                "id"
+              ]
+            ],
+            "scope_keys": [],
+            "review_status": "awaiting_graph"
+          }
+        }
+      },
+      {
+        "ref": "j1",
+        "left_table_ref": "t2",
+        "right_table_ref": "t4",
+        "purpose": "以户号补户名、地址",
+        "evidence_refs": [
+          "input",
+          "ddl-t2",
+          "ddl-t4",
+          "relation-67168f29336790-0"
+        ],
+        "binding_state": "awaiting_graph",
+        "expression_hint": {
+          "binding": "awaiting_graph",
+          "requirement_span": "补卡",
+          "basis": "历史局部规则",
+          "candidate_keys": [
+            [
+              "client_no",
+              "client_no"
+            ]
+          ],
+          "structural_basis": null,
+          "scope_candidates": [],
+          "historical_role": "以户号补户名、地址",
+          "selection": "reviewed_connector",
+          "historical_join_kind": "inner",
+          "join_kind_status": "当前需求的保留方向待图谱核定",
+          "operands": {
+            "left_columns": [
+              "client_no"
+            ],
+            "right_columns": [
+              "client_no"
+            ]
+          }
+        },
+        "selector": {
+          "type": "X.JoinSpecification",
+          "properties": {
+            "left_type": "D.tb_card_record",
+            "right_type": "D.tb_arc_client_info",
+            "keys": [
+              [
+                "client_no",
+                "client_no"
+              ]
+            ],
+            "scope_keys": [],
+            "review_status": "awaiting_graph"
+          }
+        }
+      }
+    ],
+    "role_lookups": [
+      {
+        "source_table_ref": "t2",
+        "target_table_ref": "t1",
+        "role": "经办人",
+        "requirement_span": "操作员",
+        "source_columns": [
+          "created_by"
+        ],
+        "display_column": "real_name",
+        "basis": "reviewed_role_relation",
+        "ambiguous_source": false,
+        "rule_id": "relation-40d4d7d925b714",
+        "key_pairs": [
+          [
+            "created_by",
+            "id"
+          ]
+        ],
+        "open_items": [],
+        "binding_state": "awaiting_graph",
+        "evidence_refs": [
+          "input",
+          "ddl-t2",
+          "ddl-t1",
+          "relation-40d4d7d925b714-0"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "steps": [
+      {
+        "id": "s0",
+        "op": "filter",
+        "inputs": [],
+        "args": {
+          "requirement_span": "补卡业务",
+          "detail": "仅保留卡记录中业务类型为补卡的流水（busi_type=3，依据局部运算规则）；非补卡的换表、售卡、充值等卡业务排除",
+          "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+          "fields": [
+            "db_yzl2_tenant_851315.tb_card_record.busi_type"
+          ],
+          "rule_guard": "仅补卡；换表、售卡、充值等其他卡业务不得沿用。",
+          "historical_calculation": "补卡事件的流水类型为 busi_type=3。"
+        },
+        "evidence_refs": [
+          "input",
+          "ddl-t2",
+          "operation-aa9d9a66bf4eb1-0"
+        ]
+      },
+      {
+        "id": "s1",
+        "op": "time_window",
+        "inputs": [],
+        "args": {
+          "requirement_span": "按日期区间列出",
+          "detail": "按日期区间列出",
+          "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+          "fields": [
+            "db_yzl2_tenant_851315.tb_card_record.created_date"
+          ],
+          "rule_guard": "其他业务时间或不同日界不继承。",
+          "historical_calculation": "补卡事件使用 created_date；原区间是原始起止值。"
+        },
+        "evidence_refs": [
+          "input",
+          "ddl-t2",
+          "operation-1a700812c0750e-0"
+        ]
+      },
+      {
+        "id": "s2",
+        "op": "project",
+        "inputs": [],
+        "args": {
+          "requirement_span": "户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注",
+          "detail": "户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注",
+          "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+          "fields": [
+            "db_yzl2_tenant_851315.tb_card_record.client_no",
+            "db_yzl2_tenant_851315.tb_arc_client_info.client_name",
+            "db_yzl2_tenant_851315.tb_arc_client_info.address",
+            "db_yzl2_tenant_851315.tb_card_record.card_no",
+            "db_yzl2_tenant_851315.tb_arc_client_info.water_model",
+            "db_yzl2_tenant_851315.tb_card_record.created_date",
+            "db_user_center.tb_sys_user.real_name",
+            "db_yzl2_tenant_851315.tb_card_record.remark"
+          ],
+          "rule_guard": "不要取当前客户的最新卡号。",
+          "historical_calculation": "补卡明细的旧卡号取 card_no。"
+        },
+        "evidence_refs": [
+          "input",
+          "ddl-t2",
+          "ddl-t4",
+          "ddl-t1",
+          "operation-73d66798f79a6f-0"
+        ]
+      },
+      {
+        "id": "s3",
+        "op": "sum",
+        "inputs": [],
+        "args": {
+          "requirement_span": "合计",
+          "detail": "合计",
+          "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+          "fields": []
+        },
+        "evidence_refs": [
+          "input"
+        ]
+      }
+    ],
+    "mode": "独立业务规则组合",
+    "grain": "每行代表一次补卡业务（tb_card_record 中 busi_type=3 的一条补卡流水），按补卡时间区间过滤；最后追加一行手续费合计",
+    "partial": true,
+    "applied_rule_ids": [
+      "relation-40d4d7d925b714",
+      "relation-67168f29336790",
+      "operation-aa9d9a66bf4eb1",
+      "operation-1a700812c0750e",
+      "operation-73d66798f79a6f"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "input",
+      "origin": "调用方上下文",
+      "source": "request.clarification_result.content"
+    },
+    {
+      "id": "ddl-t2",
+      "origin": "报表配置",
+      "source": "schema_catalog.json",
+      "section": "db_yzl2_tenant_851315.tb_card_record"
+    },
+    {
+      "id": "ddl-t4",
+      "origin": "报表配置",
+      "source": "schema_catalog.json",
+      "section": "db_yzl2_tenant_851315.tb_arc_client_info"
+    },
+    {
+      "id": "ddl-t1",
+      "origin": "报表配置",
+      "source": "schema_catalog.json",
+      "section": "db_user_center.tb_sys_user"
+    },
+    {
+      "id": "relation-40d4d7d925b714-0",
+      "origin": "SQL原文",
+      "source": "sources/17.md",
+      "lines": [
+        154,
+        160
+      ]
+    },
+    {
+      "id": "relation-67168f29336790-0",
+      "origin": "SQL原文",
+      "source": "sources/17.md",
+      "lines": [
+        156,
+        157
+      ]
+    },
+    {
+      "id": "operation-aa9d9a66bf4eb1-0",
+      "origin": "SQL原文",
+      "source": "sources/17.md",
+      "lines": [
+        156,
+        163
+      ]
+    },
+    {
+      "id": "operation-1a700812c0750e-0",
+      "origin": "SQL原文",
+      "source": "sources/17.md",
+      "lines": [
+        152,
+        162
+      ]
+    },
+    {
+      "id": "operation-73d66798f79a6f-0",
+      "origin": "SQL原文",
+      "source": "sources/17.md",
+      "lines": [
+        150,
+        156
+      ]
+    }
+  ],
+  "open_items": [
+    "手续费字段来源不明：tb_card_record 无手续费列，需确认是否取自 tb_daily_chg/tb_daily_chg_detail 的费用金额或其他卡业务费用表，以及是否与补卡同粒度",
+    "补卡业务类型编码 busi_type=3 来自局部规则，需业务方确认该字典值即“补卡”",
+    "日期区间起止值未提供，无法确定边界（是否含首尾日）",
+    "操作员角色：tb_card_record.created_by 是否即补卡经办人需确认（也可能是制卡/系统写入人）",
+    "用水类别取 tb_arc_client_info.water_model 为档案当前值，是否为补卡发生时点的类别待核",
+    "合计行的展示形式（是否单独一行、其他列是否留空）待核",
+    "部分关系缺少当前需求引文，待核。",
+    "“按日期区间列出”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+    "“户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+    "“合计”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。"
+  ],
+  "match_trace": {
+    "case_ids": [],
+    "rule_ids": [
+      "relation-40d4d7d925b714",
+      "relation-67168f29336790",
+      "operation-aa9d9a66bf4eb1",
+      "operation-1a700812c0750e",
+      "operation-73d66798f79a6f"
+    ],
+    "selection": "rules_only",
+    "binding_state": "awaiting_graph",
+    "planning_mode": "rules_only",
+    "diagnostics": []
+  },
+  "channel_trace": {
+    "selected": "clarified",
+    "reason": "usable_rewrite",
+    "clarification_source": "latest",
+    "provisional": false
+  },
+  "channels": {
+    "original": {
+      "status": "ready_for_match",
+      "plan": {
+        "contract_version": "0.1",
+        "request_id": "d7b7e853-d83e-4bf1-8817-d2a9639364fb",
+        "status": "ready_for_match",
+        "request": {
+          "text": "按日期区间列出每一次补卡业务：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [
+            "db_yzl2_tenant_851315",
+            "db_user_center"
+          ],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [
+            {
+              "ref": "t2",
+              "role": "智能表操作记录",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_card_record"
+                }
+              },
+              "column_names": [
+                "busi_type",
+                "client_no",
+                "card_no",
+                "amount",
+                "created_by",
+                "created_date",
+                "remark"
+              ],
+              "evidence_refs": [
+                "ddl-t2"
+              ]
+            },
+            {
+              "ref": "t1",
+              "role": "tb_sys_user",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_user_center",
+                  "table": "tb_sys_user"
+                }
+              },
+              "column_names": [
+                "real_name",
+                "id"
+              ],
+              "evidence_refs": [
+                "ddl-t1"
+              ]
+            }
+          ],
+          "joins": [
+            {
+              "ref": "j0",
+              "left_table_ref": "t2",
+              "right_table_ref": "t1",
+              "purpose": "经办人",
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "ddl-t1",
+                "relation-40d4d7d925b714-0"
+              ],
+              "binding_state": "awaiting_graph",
+              "expression_hint": {
+                "binding": "awaiting_graph",
+                "requirement_span": "操作员",
+                "basis": "历史局部规则",
+                "candidate_keys": [
+                  [
+                    "created_by",
+                    "id"
+                  ]
+                ],
+                "structural_basis": null,
+                "scope_candidates": [],
+                "historical_role": "跨库取操作员 real_name",
+                "selection": "requested_role_lookup",
+                "historical_join_kind": "inner",
+                "join_kind_status": "当前需求的保留方向待图谱核定",
+                "operands": {
+                  "left_columns": [
+                    "created_by"
+                  ],
+                  "right_columns": [
+                    "id"
+                  ]
+                }
+              },
+              "selector": {
+                "type": "X.JoinSpecification",
+                "properties": {
+                  "left_type": "D.tb_card_record",
+                  "right_type": "D.tb_sys_user",
+                  "keys": [
+                    [
+                      "created_by",
+                      "id"
+                    ]
+                  ],
+                  "scope_keys": [],
+                  "review_status": "awaiting_graph"
+                }
+              }
+            }
+          ],
+          "role_lookups": [
+            {
+              "source_table_ref": "t2",
+              "target_table_ref": "t1",
+              "role": "经办人",
+              "requirement_span": "操作员",
+              "source_columns": [
+                "created_by"
+              ],
+              "display_column": "real_name",
+              "basis": "reviewed_role_relation",
+              "ambiguous_source": false,
+              "rule_id": "relation-40d4d7d925b714",
+              "key_pairs": [
+                [
+                  "created_by",
+                  "id"
+                ]
+              ],
+              "open_items": [],
+              "binding_state": "awaiting_graph",
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "ddl-t1",
+                "relation-40d4d7d925b714-0"
+              ]
+            }
+          ]
+        },
+        "semantics": {
+          "steps": [
+            {
+              "id": "s0",
+              "op": "filter",
+              "inputs": [],
+              "args": {
+                "requirement_span": "每一次补卡业务",
+                "detail": "在智能表操作记录中筛选补卡业务流水（busi_type=3），仅取补卡，不含换表、售卡、充值等",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.busi_type"
+                ],
+                "rule_guard": "仅补卡；换表、售卡、充值等其他卡业务不得沿用。",
+                "historical_calculation": "补卡事件的流水类型为 busi_type=3。"
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "operation-aa9d9a66bf4eb1-0"
+              ]
+            },
+            {
+              "id": "s1",
+              "op": "time_window",
+              "inputs": [],
+              "args": {
+                "requirement_span": "按日期区间",
+                "detail": "以补卡业务创建时间即补卡时间过滤需求给定的日期区间；起止边界（含/不含）待核",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.created_date"
+                ],
+                "rule_guard": "其他业务时间或不同日界不继承。",
+                "historical_calculation": "补卡事件使用 created_date；原区间是原始起止值。"
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "operation-1a700812c0750e-0"
+              ]
+            },
+            {
+              "id": "s2",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "旧卡号",
+                "detail": "补卡明细的旧卡号取 card_no，不取当前客户最新卡号",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.card_no"
+                ],
+                "rule_guard": "不要取当前客户的最新卡号。",
+                "historical_calculation": "补卡明细的旧卡号取 card_no。",
+                "expression": "t2.card_no"
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2",
+                "operation-73d66798f79a6f-0"
+              ]
+            },
+            {
+              "id": "s3",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "补卡时间",
+                "detail": "补卡时间",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.created_date"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2"
+              ]
+            },
+            {
+              "id": "s4",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "手续费",
+                "detail": "手续费金额字段待核，暂以记录中的金额字段 amount 作为候选；是否另有专门补卡手续费口径需确认",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.amount"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2"
+              ]
+            },
+            {
+              "id": "s5",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "备注",
+                "detail": "展示补卡记录备注，取 remark",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.remark"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2"
+              ]
+            },
+            {
+              "id": "s6",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "户号",
+                "detail": "展示补卡记录自身户号 client_no",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.client_no"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2"
+              ]
+            },
+            {
+              "id": "s7",
+              "op": "total",
+              "inputs": [],
+              "args": {
+                "requirement_span": "并给出合计",
+                "detail": "并给出合计",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_card_record.amount"
+                ],
+                "expression": "SUM(t2.amount)"
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t2"
+              ]
+            }
+          ],
+          "mode": "独立业务规则组合",
+          "grain": "每一条补卡业务记录一行（户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员、备注），并另给手续费合计",
+          "partial": true,
+          "applied_rule_ids": [
+            "relation-40d4d7d925b714",
+            "operation-aa9d9a66bf4eb1",
+            "operation-1a700812c0750e",
+            "operation-73d66798f79a6f"
+          ]
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "ddl-t2",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_card_record"
+          },
+          {
+            "id": "ddl-t1",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_user_center.tb_sys_user"
+          },
+          {
+            "id": "relation-40d4d7d925b714-0",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              154,
+              160
+            ]
+          },
+          {
+            "id": "operation-aa9d9a66bf4eb1-0",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              156,
+              163
+            ]
+          },
+          {
+            "id": "operation-1a700812c0750e-0",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              152,
+              162
+            ]
+          },
+          {
+            "id": "operation-73d66798f79a6f-0",
+            "origin": "SQL原文",
+            "source": "sources/17.md",
+            "lines": [
+              150,
+              156
+            ]
+          }
+        ],
+        "open_items": [
+          "补卡业务流水是否就是 tb_card_record（busi_type=3）：anchor 仅有原话匹配，需核定表分支与行粒度",
+          "户名、地址、用水类别在本流水上无已证实连接边：户名/地址应取客户档案哪个实体（tb_arc_client_info 或销户表），用水类别的取数路径（客户主用水价还是水价类别定义）均待核",
+          "手续费对应的物理字段未确认：amount 是否为补卡手续费，还是另有补卡手续费字段/费用类型定义，待核",
+          "操作员：补卡记录的 created_by 指向 tb_sys_user.id 的 local role 为经办人，但该边 e3 未在选定集合中声明；若采用则需确认 created_by 是否即补卡经办人而非录入/创建人",
+          "日期区间边界（含起止日、日界时区）与参数名未给出，待核",
+          "合计是否包含空值行、是否需要分组小计以及是否与明细同时输出，待核",
+          "“每一次补卡业务”的简式含未核验的标识或常量，已保留业务说明。",
+          "“按日期区间”的简式含未核验的标识或常量，已保留业务说明。",
+          "“补卡时间”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“并给出合计”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [
+            "relation-40d4d7d925b714",
+            "operation-aa9d9a66bf4eb1",
+            "operation-1a700812c0750e",
+            "operation-73d66798f79a6f"
+          ],
+          "selection": "rules_only",
+          "binding_state": "awaiting_graph",
+          "planning_mode": "rules_only",
+          "diagnostics": []
+        }
+      }
+    },
+    "clarified": {
+      "status": "ready_for_match",
+      "plan_ref": "#"
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "10": {
+    "R1": {
+      "credit": 0.5,
+      "evidence": "客户与账户键customer_no，但LEFT。"
+    },
+    "R2": {
+      "credit": 0.5,
+      "evidence": "客户与表册book_no，额外ltdno且LEFT。"
+    },
+    "R3": {
+      "credit": 0.5,
+      "evidence": "表册到片区area_no，LEFT。"
+    },
+    "R4": {
+      "credit": 0,
+      "evidence": "水厂仅用region_no，未关联组织中心。"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "逐户读取当前余额，未给当前日期展示。"
+    },
+    "C2": {
+      "credit": 0.5,
+      "evidence": "按户号和region_no可选过滤，未定位水厂。"
+    },
+    "C3": {
+      "credit": 1,
+      "evidence": "投影账户balance。"
+    },
+    "C4": {
+      "credit": 1,
+      "evidence": "表达式balance−frozen_balance，没有替零。"
+    },
+    "C5": {
+      "credit": 0.5,
+      "evidence": "分别sum有效，但两步没有与明细并列的总计行。"
+    },
+    "prediction_sha256": "3efedfbe2d20d32c540dce706a02413b3a0a22b10b017a60bae9a148df11b805"
+  },
+  "12": {
+    "R1": {
+      "credit": 0,
+      "evidence": "未选正式客户档案。"
+    },
+    "R2": {
+      "credit": 0,
+      "evidence": "未选客户价格。"
+    },
+    "R3": {
+      "credit": 0,
+      "evidence": "只投影price，客户价格到有效水价无路径。"
+    },
+    "R4": {
+      "credit": 0,
+      "evidence": "拆表已选，remove_id只在待核出现，无实际关系。"
+    },
+    "R5": {
+      "credit": 0,
+      "evidence": "投影施工员ID，无人员关系。"
+    },
+    "R6": {
+      "credit": 0,
+      "evidence": "投影申请人工号，无人员关系。"
+    },
+    "C1": {
+      "credit": 0,
+      "evidence": "实际换表日期限在审批期间，未按审批日期筛。"
+    },
+    "C2": {
+      "credit": 0.5,
+      "evidence": "筛实际发生换表，缺meter_change_date非空。"
+    },
+    "C3": {
+      "credit": 0.5,
+      "evidence": "主单oldto及拆表oldto已投影，缺newto。"
+    },
+    "C4": {
+      "credit": 0.5,
+      "evidence": "写明负余额为欠费，缺非负NULL。"
+    },
+    "C5": {
+      "credit": 0.5,
+      "evidence": "写明正余额为剩余，缺非正NULL。"
+    },
+    "C6": {
+      "credit": 1,
+      "evidence": "每笔实际换表工单一行，无新增合计。"
+    },
+    "prediction_sha256": "7475ad9a21f4f32e88e0a30091a6b31c1dbd401d756b589912b9a09b230b619e",
+    "extras": {
+      "calculations": [
+        "S1添加“审批通过”作为额外筛选，将已实际换表且审批日在区间但审批状态不同的记录剔除；此项独立于C1把日期窗口施加给换表日的错误。"
+      ]
+    }
+  },
+  "18": {
+    "R1": {
+      "credit": 1,
+      "evidence": "费用→用量按fee_id和ltdno内连。"
+    },
+    "R2": {
+      "credit": 0,
+      "evidence": "未选用水信息。"
+    },
+    "R3": {
+      "credit": 1,
+      "evidence": "用量algorithm_no内连阶梯定义step_algorithm_no。"
+    },
+    "R4": {
+      "credit": 0.5,
+      "evidence": "费用到账户档案有连接目的，缺键和LEFT。"
+    },
+    "C1": {
+      "credit": 0.5,
+      "evidence": "fee_date时间窗口，边界待核。"
+    },
+    "C2": {
+      "credit": 1,
+      "evidence": "按client_no筛单户。"
+    },
+    "C3": {
+      "credit": 0.5,
+      "evidence": "逐期费用账单，缺户名、地址、表号分组。"
+    },
+    "C4": {
+      "credit": 0,
+      "evidence": "未定义step_order空补一。"
+    },
+    "C5": {
+      "credit": 1,
+      "evidence": "已匹配阶梯并逐档汇总charge_water，规则明确NULL用零。"
+    },
+    "C6": {
+      "credit": 0,
+      "evidence": "只计算item1_money三档合计，缺逐档水费。"
+    },
+    "C7": {
+      "credit": 1,
+      "evidence": "单期按档1/2/3合计item1_money。"
+    },
+    "C8": {
+      "credit": 0.5,
+      "evidence": "追加区间小计总额，缺逐档总量与金额。"
+    },
+    "prediction_sha256": "dfbc6d3cc9dce19e8b8a11e817f5e2d377d4774467e985931bff995d5e41b37f"
+  },
+  "A": {
+    "checks": [
+      [
+        1,
+        "review_date过滤并以任务id一行。"
+      ],
+      [
+        0.5,
+        "S3绑定deliver_by、real_name，但无连接、绑定目的只是原话，id仅见待核。"
+      ],
+      [
+        1,
+        "S4明确review_by另联用户实名并分列，已绑定real_name。"
+      ]
+    ],
+    "prediction_sha256": "c9a4cd38c33274532a237c7bee9ca7a444e0e1dea7926dbd78b4d47be33a0dd0"
+  },
+  "B": {
+    "checks": [
+      [
+        1,
+        "time_window绑定bill_settle_date。"
+      ],
+      [
+        1,
+        "按bill_settle_worker分组，最终粒度正确。"
+      ],
+      [
+        0.5,
+        "average绑定bill_money_received，但先过滤未填金额，全部NULL的一组会消失。"
+      ]
+    ],
+    "prediction_sha256": "abb1ab663dc98466dbc4af5d0108cf71561ff0f00a5f70b77656256ef7f8b030"
+  },
+  "C": {
+    "checks": [
+      [
+        1,
+        "明确back_time−dispatch_time。"
+      ],
+      [
+        1,
+        "留阈值参数和非工作时间日历待核。"
+      ],
+      [
+        1,
+        "逐工单判定待阈值传入，未硬编码。"
+      ]
+    ],
+    "prediction_sha256": "18184e01da88c5f4e2de80e7f5d2f15c5f7cb6397e5a2ccaaf1b74003872927a"
+  },
+  "D": {
+    "checks": [
+      [
+        1,
+        "应抄记录按this_copy_date设置区间。"
+      ],
+      [
+        0.5,
+        "有到tb_sys_org的业务连接，复核点包括ltdno→三个不同编码，缺可供核定的结构化键。"
+      ],
+      [
+        1,
+        "分公司和户号去重，按分公司计数。"
+      ]
+    ],
+    "prediction_sha256": "db34158d2324ce518d29ef8f85113a3303153dc20c43fc7584dc7f7219d1adfd"
+  }
+}

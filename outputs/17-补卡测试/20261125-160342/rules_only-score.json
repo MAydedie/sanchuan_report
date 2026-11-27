@@ -1,0 +1,100 @@
+{
+  "case_id": "17",
+  "planning_mode": "rules_only",
+  "selected_channel": "clarified",
+  "scheme": "evaluation/generalization/protocol.md — 按冻结的17号业务细则，对本次双通道实际选中的主计划评估",
+  "prediction_sha256": "792f2fe164cc7bf13267a9a674fb513ca0a60b7ed3c4904ebc75902d2c484aae",
+  "source_sha256": "8a32e9a3b3f05ef2a655a8674e8f76e68fad7d1d606b1ab4da8c2b29941442a3",
+  "source_lines": [
+    [
+      145,
+      193,
+      "result"
+    ]
+  ],
+  "scores": {
+    "databases": 100.0,
+    "tables": 75.0,
+    "relations": 37.5,
+    "calculations": 16.666666666666668
+  },
+  "details": {
+    "databases": {
+      "score": 100.0,
+      "tp": [
+        "db_user_center",
+        "db_yzl2_tenant_851315"
+      ],
+      "fp": [],
+      "fn": [],
+      "neutral_optional": [],
+      "exact_required_set": true,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "tables": {
+      "score": 75.0,
+      "tp": [
+        "db_user_center.tb_sys_user",
+        "db_yzl2_tenant_851315.tb_arc_client_info",
+        "db_yzl2_tenant_851315.tb_card_record"
+      ],
+      "fp": [],
+      "fn": [
+        "db_yzl2_tenant_851315.tb_alg_fee_price",
+        "db_yzl2_tenant_851315.tb_arc_client_price"
+      ],
+      "neutral_optional": [],
+      "exact_required_set": false,
+      "precision": 1.0,
+      "recall": 0.6
+    },
+    "relations": {
+      "score": 37.5,
+      "checks": [
+        {
+          "criterion": "inner tb_card_record.client_no tb_arc_client_info.client_no",
+          "credit": 0.5,
+          "observation": "j1 以 client_no 关联补卡流水和客户档案。historical_join_kind=inner，当前 join_kind 仍待图谱核定。"
+        },
+        {
+          "criterion": "inner tb_arc_client_info.client_no tb_arc_client_price.client_no",
+          "credit": 0,
+          "observation": "未选择客户价格表，缺客户档案到客户价格的户号连接。"
+        },
+        {
+          "criterion": "inner tb_arc_client_price.algorithm_no tb_alg_fee_price.algorithm_no",
+          "credit": 0,
+          "observation": "未选择价格定义表，缺客户价格到价格定义的算法编号连接。"
+        },
+        {
+          "criterion": "inner tb_card_record.created_by db_user_center.tb_sys_user.id",
+          "credit": 1,
+          "observation": "j0 明确为 inner，以流水 created_by 对应用户中心 tb_sys_user.id 并取 real_name。"
+        }
+      ],
+      "extra_errors": []
+    },
+    "calculations": {
+      "score": 16.666666666666668,
+      "checks": [
+        {
+          "criterion": "按补卡事件及已记录条件过滤",
+          "credit": 0.5,
+          "observation": "s0 选中 busi_type=3，s1 绑定 created_date；缺排除“低保水费”和六项非空可选条件。"
+        },
+        {
+          "criterion": "九列投影整行去重、每行30元",
+          "credit": 0,
+          "observation": "s2 列举九项，但用 water_model 代替应显示的 algorithm_name，无固定30元和九列整行去重。"
+        },
+        {
+          "criterion": "同批明细计笔数与手续费，空集分别0及NULL",
+          "credit": 0,
+          "observation": "s3 仅有 sum 操作和“合计”引文，无绑定费用或明细依赖，无可核计数、空集策略、合计行布局。"
+        }
+      ],
+      "extra_errors": []
+    }
+  }
+}

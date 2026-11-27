@@ -1,0 +1,57 @@
+[
+  {
+    "case": "03",
+    "scenario": "故意将余额小于改为小于等于",
+    "data": "local_chifeng_backup",
+    "reference_rows": 0,
+    "generated_rows": 74,
+    "reference_only": 0,
+    "generated_only": 74,
+    "distinct_reference_rows": 0,
+    "equal": false,
+    "column_names_and_order": [
+      "序号",
+      "户号",
+      "户名",
+      "地址",
+      "可用余额",
+      "表身号",
+      "水表状态",
+      "是否启用应急用水",
+      "应急用水时间"
+    ],
+    "reference_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "generated_digest": "e471297f13075496712a12ecff14d2c76c19a2a7508a7227041292cb6af9c5d9",
+    "totals": null
+  },
+  {
+    "case": "17",
+    "scenario": "故意将每笔30元改为31元",
+    "data": "constructed_fixture",
+    "reference_rows": 3,
+    "generated_rows": 3,
+    "reference_only": 3,
+    "generated_only": 3,
+    "distinct_reference_rows": 3,
+    "equal": false,
+    "column_names_and_order": [
+      "户号",
+      "户名",
+      "地址",
+      "旧卡号",
+      "用水类别",
+      "手续费",
+      "补卡时间",
+      "操作员",
+      "补卡备注"
+    ],
+    "reference_digest": "3e68cbfa7f031b3ff9c258daad809e97c55676808c88fab9372f80a1afa5e149",
+    "generated_digest": "3e72fb5ba7527dbbe0ec27861638a2c0e3a8c424a6f0068636e5b17829cea3d5",
+    "totals": [
+      {
+        "fee": "60",
+        "detail_count": "2"
+      }
+    ]
+  }
+]

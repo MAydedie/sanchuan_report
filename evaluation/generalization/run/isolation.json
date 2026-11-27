@@ -1,0 +1,88 @@
+{
+  "protocol": "临时数据根目录白名单；同一 FastAPI /v1/preprocess、Preprocessor、真实 DeepSeek 客户端。记录数据目录的文件打开事件，来源行号可作为证据引用，运行时不读历史原文。",
+  "probes": [
+    {
+      "planning_mode": "rules_only",
+      "input": "给开户窗口列出所选立户日期区间里的户号、用水地址和立户日期，按立户日期从早到晚排列，每户一行。",
+      "model": "deepseek-flash",
+      "model_attempts": 2,
+      "successful_model_calls": 2,
+      "visible_files": [
+        "contracts/match-request.schema.json",
+        "portable_rules.json",
+        "schema_catalog.json",
+        "schema_keys.json"
+      ],
+      "opened_data_files": [
+        "contracts/match-request.schema.json",
+        "portable_rules.json",
+        "schema_catalog.json",
+        "schema_keys.json"
+      ],
+      "loaded_historical_templates": false,
+      "read_raw_sources": false,
+      "http_status": 200,
+      "handoff_status": "ready_for_match",
+      "valid_handoff": true,
+      "case_ids": [],
+      "rule_ids": [
+        "operation-488a84a87fd1c1"
+      ],
+      "tables": [
+        "db_yzl2_tenant_851315.tb_arc_client_info"
+      ],
+      "step_types": [
+        "time_window",
+        "project",
+        "project",
+        "project",
+        "order"
+      ],
+      "open_items": [
+        "\\\"开户窗口\\\"与表结构字段的对应关系未在需求中明确，需确认是否直接取用户水卡档案（tb_arc_client_info）",
+        "\\\"所选立户日期区间\\\"的具体起止日期及是否包含边界未提供（参数未给出值）",
+        "\\\"每户一行\\\"的最终唯一性和去重口径未明，需确认是否按 client_no 去重",
+        "用户水卡档案（tb_arc_client_info）与注销用户水卡（tb_arc_client_info_cancel）、预立户水卡（tb_arc_client_info_pre）之间是否需要区分口径，需求未说明",
+        "“所选立户日期区间里的”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+        "“按立户日期从早到晚排列”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。"
+      ]
+    },
+    {
+      "planning_mode": "schema_only",
+      "input": "查看人员账号档案，每个账号一行，只列登录名和真实姓名，不需要组织信息、计数或合计。",
+      "model": "deepseek-flash",
+      "model_attempts": 2,
+      "successful_model_calls": 2,
+      "visible_files": [
+        "contracts/match-request.schema.json",
+        "schema_catalog.json",
+        "schema_keys.json"
+      ],
+      "opened_data_files": [
+        "contracts/match-request.schema.json",
+        "schema_catalog.json",
+        "schema_keys.json"
+      ],
+      "loaded_historical_templates": false,
+      "read_raw_sources": false,
+      "http_status": 200,
+      "handoff_status": "ready_for_match",
+      "valid_handoff": true,
+      "case_ids": [],
+      "rule_ids": [],
+      "tables": [
+        "db_user_center.tb_sys_user"
+      ],
+      "step_types": [
+        "project"
+      ],
+      "open_items": [
+        "是否只统计未删除账号（db_user_center.tb_sys_user.deleted=0）需求未说明",
+        "是否需要限定租户（tenant_id=851315）需求未说明",
+        "同一 username 是否可能多行（重复/多租户），如需账号唯一需核对主键唯一口径",
+        "“只列登录名和真实姓名”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。"
+      ]
+    }
+  ],
+  "scope": "各模式各一个新输入，只验证物理隔离部署、真实调用和交接格式，不用作准确率估计。"
+}

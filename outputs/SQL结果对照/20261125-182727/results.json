@@ -1,0 +1,456 @@
+{
+  "as_of": "2026-11-25T18:47:01+08:00",
+  "origin": "http://127.0.0.1:8791/v1/generate-sql",
+  "source_docs": "D:\\三川\\许哥需求澄清\\sanchuan_demo_re\\sanchuan_demo_re\\赤峰-19报表_V1.0",
+  "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+  "source_version": "完整 19 案例；原 SQL 第 3 节，输入取第 1.1 节审定原问；19 为空壳。",
+  "engine": "MySQL 8.0.43, local named pipe, InnoDB consistent read-only snapshot; incoming SQL never modified to match the reference.",
+  "new_cases_with_reference": 16,
+  "new_delivery_by_status": {
+    "needs_clarification": 9,
+    "insufficient_evidence": 7
+  },
+  "new_reference_rows": 150111,
+  "new_delivered": 0,
+  "new_measured_pairs": 0,
+  "new_result_matches": 0,
+  "all_references": 18,
+  "all_measured_equal": 2,
+  "cases": [
+    {
+      "case": "01",
+      "title": "天账单信息-赤峰",
+      "source": "current_measurement",
+      "status": "needs_clarification",
+      "http": 200,
+      "reference_rows": 1,
+      "reference_total_label_rows": 1,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2026-07-01",
+        "end_date": "2026-07-01 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "累计水量的业务口径未定：是表计累计读数（日结应抄记录本期行至）还是截至当日的累计实收水量",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "01/original-request/response.json"
+    },
+    {
+      "case": "02",
+      "title": "阶梯用量区域统计-赤峰",
+      "source": "current_measurement",
+      "status": "insufficient_evidence",
+      "http": 200,
+      "reference_rows": 1,
+      "reference_total_label_rows": 1,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2000-01-01",
+        "end_date": "2026-11-25 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_alg_step_fee_method_define.step_order",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "02/original-request/response.json",
+      "additional_request": {
+        "status": "insufficient_evidence",
+        "reason": "需求未完整覆盖：输出时间列，取开始日期与结束日期拼接",
+        "evidence": "02/response.json"
+      }
+    },
+    {
+      "case": "03",
+      "title": "欠费清单-赤峰",
+      "source": "previous_verified",
+      "reference_rows": 152476,
+      "generated_rows": 152476,
+      "reference_only": 0,
+      "generated_only": 0,
+      "equal": true,
+      "status": "ready",
+      "reference_mode": "default",
+      "info": "上轮同一备份全量 9 列逐值对照。"
+    },
+    {
+      "case": "04",
+      "title": "【赤峰】水费通知",
+      "source": "current_measurement",
+      "status": "insufficient_evidence",
+      "http": 200,
+      "reference_rows": 0,
+      "reference_total_label_rows": 0,
+      "reference_mode": "default",
+      "parameters": {
+        "clientNo": "本机所选抄表户号",
+        "availableBalance": 0
+      },
+      "scope": "主查询，另依赖余额、编号服务及脚本组装通知单",
+      "reason": "字典编码缺少同字段的样本依据：D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "04/original-request/response.json",
+      "additional_request": {
+        "status": "insufficient_evidence",
+        "reason": "字典编码缺少同字段的样本依据：D.db_yzl2_tenant_851315.tb_cpd_copy_data.copy_mark",
+        "evidence": "04/response.json"
+      }
+    },
+    {
+      "case": "05",
+      "title": "余额修改清单",
+      "source": "current_measurement",
+      "status": "insufficient_evidence",
+      "http": 200,
+      "reference_rows": 101,
+      "reference_total_label_rows": 1,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2000-01-01",
+        "end_date": "2026-11-25 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "取值无法核对到问题原文：D.db_user_center.tb_sys_user.tenant_id",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "05/original-request/response.json",
+      "additional_request": {
+        "status": "insufficient_evidence",
+        "reason": "取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_arc_client_price.major_port",
+        "evidence": "05/response.json"
+      }
+    },
+    {
+      "case": "06",
+      "title": "卡表换表记录",
+      "source": "current_measurement",
+      "status": "needs_clarification",
+      "http": 200,
+      "reference_rows": 0,
+      "reference_total_label_rows": 0,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2000-01-01",
+        "end_date": "2026-11-25 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "换表类型过滤的来源列：需求指定 tb_card_record.change_type，但当前字段目录中 tb_card_record 无 change_type 列，原报表 SQL 使用 a.change_type，需确认实际来源列或改用 tb_cpd_change_meter.change_type。",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "06/original-request/response.json",
+      "additional_request": {
+        "status": "needs_clarification",
+        "reason": "“换表员”在换表记录中无对应来源列，仅有施工员 construction_worker_id 候选，语义不等同",
+        "evidence": "06/response.json"
+      }
+    },
+    {
+      "case": "07",
+      "title": "各厂家收费情况",
+      "source": "current_measurement",
+      "status": "needs_clarification",
+      "http": 200,
+      "reference_rows": 1,
+      "reference_total_label_rows": 1,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2000-01-01",
+        "end_date": "2026-11-25 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "水表厂家取哪个来源：水表型号表 tb_base_meter_type.factory_code 经水表档案关联，还是厂家档案 tb_base_factory.factory_name",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "07/original-request/response.json"
+    },
+    {
+      "case": "08",
+      "title": "合开发表统计汇总表-赤峰",
+      "source": "current_measurement",
+      "status": "needs_clarification",
+      "http": 200,
+      "reference_rows": 0,
+      "reference_total_label_rows": 0,
+      "reference_mode": "legacy_group",
+      "parameters": {
+        "st_date": "2026-06-01",
+        "end_date": "2026-06-01 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "缴费日期字段口径歧义：需求原文为“缴费日期区间”，物理表 tb_daily_chg 同时存在交易日期 jr_trans_date 和创建时间 created_date，报表配置输出使用 created_date，需确认按哪个字段筛选。",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "08/original-request/response.json",
+      "additional_request": {
+        "status": "needs_clarification",
+        "reason": "开票明细 tb_invoice_print_detail 与缴费流水 tb_daily_chg 之间按 correlation_no=jr_serialid 的关联在给定图谱中无来源关系声明，无法确认基数与作用域（是否需附加 ltdno 等条件）",
+        "evidence": "08/response.json"
+      }
+    },
+    {
+      "case": "09",
+      "title": "年账单信息",
+      "source": "current_measurement",
+      "status": "insufficient_evidence",
+      "http": 200,
+      "reference_rows": 93,
+      "reference_total_label_rows": 1,
+      "reference_mode": "legacy_group",
+      "parameters": {
+        "st_date": "2000-01-01",
+        "end_date": "2026-11-25 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "用户月结用量数据表 tb_client_data_monthly（water_month、water_used）在本次图谱中未定位到物理表/列，无法生成耗用量部分。",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "09/original-request/response.json"
+    },
+    {
+      "case": "10",
+      "title": "当前实时余额统计",
+      "source": "current_measurement",
+      "status": "needs_clarification",
+      "http": 200,
+      "reference_rows": 1,
+      "reference_total_label_rows": 1,
+      "reference_mode": "default",
+      "parameters": {},
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "水厂维度：业务库 ltdno 与组织目录 db_user_center.tb_sys_org 的关联键未确定（id 还是 org_no），且“水厂”对应组织层级（分公司/营业所）未明确，无法闭合水厂名称输出与筛选。",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "10/original-request/response.json",
+      "additional_request": {
+        "status": "needs_clarification",
+        "reason": "账户表 tb_arc_customer_info.ltdno（分公司编号）与组织表 D.db_user_center.tb_sys_org 的关联键未在图谱中登记（id/org_no/dept_code 均无来源关系），无法确定水厂名称映射与按水厂筛选口径",
+        "evidence": "10/response.json"
+      }
+    },
+    {
+      "case": "11",
+      "title": "按用水性质统计",
+      "source": "current_measurement",
+      "status": "needs_clarification",
+      "http": 200,
+      "reference_rows": 1,
+      "reference_total_label_rows": 1,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2000-01-01",
+        "end_date": "2026-11-25 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "“分公司”业务对象存在歧义：报表配置取 tb_cpd_area.area_name（片区/区域名称），而 db_user_center.tb_sys_org 定义为“分公司”组织表",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "11/original-request/response.json",
+      "additional_request": {
+        "status": "needs_clarification",
+        "reason": "统计期间口径未确定：原报表日期条件实际筛客户档案 created_date（建档期间），注释中的 fee_date 未执行，问题未给出时间范围，需业务确认按哪个期间统计",
+        "evidence": "11/response.json"
+      }
+    },
+    {
+      "case": "12",
+      "title": "换表清单",
+      "source": "current_measurement",
+      "status": "insufficient_evidence",
+      "http": 200,
+      "reference_rows": 100,
+      "reference_total_label_rows": 0,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2000-01-01",
+        "end_date": "2026-11-25 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "“换表欠费金额”缺少可定位的实时欠费统计来源表及欠费金额字段（报表计划引用的tb_fee_arrears_summary在本次图谱中不存在）",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "12/original-request/response.json",
+      "additional_request": {
+        "status": "insufficient_evidence",
+        "reason": "审批中心表（tb_approval_center）在本次图谱中未定位到物理表，无法核验其审批状态、审批时间字段及与换表工单的关联键，审批期间口径无法按原题闭合。",
+        "evidence": "12/response.json"
+      }
+    },
+    {
+      "case": "13",
+      "title": "月账单信息",
+      "source": "current_measurement",
+      "status": "insufficient_evidence",
+      "http": 200,
+      "reference_rows": 101,
+      "reference_total_label_rows": 1,
+      "reference_mode": "legacy_group",
+      "parameters": {
+        "st_date": "2000-01-01",
+        "end_date": "2026-11-25 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "“用户月结用量数据”对应的物理表未在本次图谱中定位：候选目录无 tb_client_data_monthly，需确认该月结数据由哪张表承载（应抄记录 tb_cpd_copy_data 或另有月结表）",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "13/original-request/response.json"
+    },
+    {
+      "case": "14",
+      "title": "用户档案-用水性质",
+      "source": "current_measurement",
+      "status": "insufficient_evidence",
+      "http": 200,
+      "reference_rows": 149708,
+      "reference_total_label_rows": 0,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2000-01-01",
+        "end_date": "2026-11-25 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "r12 水表出库状态筛选：需求指定 tb_cpd_book.state，但该表物理字段目录（含补读结果）中不存在 state 列",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "14/original-request/response.json",
+      "additional_request": {
+        "status": "insufficient_evidence",
+        "reason": "水表出库状态筛选：需求文字指向表册表，但表册表无该字段",
+        "evidence": "14/response.json"
+      }
+    },
+    {
+      "case": "15",
+      "title": "缴费记录单户-赤峰",
+      "source": "current_measurement",
+      "status": "needs_clarification",
+      "http": 200,
+      "reference_rows": 1,
+      "reference_total_label_rows": 1,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2017-08-20",
+        "end_date": "2017-08-20 23:59:59",
+        "hh": "本机所选卡表流水户号"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "取值无法核对到问题原文：D.db_yzl2_tenant_851315.tb_daily_chg.created_date",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "15/original-request/response.json",
+      "additional_request": {
+        "status": "needs_clarification",
+        "reason": "水表段 tb_daily_chg 与 tb_pregathering_detail 按 jr_serialid+charge_way 的关联关系在图谱中缺失，无法确认关联唯一性，存在一对多放大风险",
+        "evidence": "15/response.json"
+      }
+    },
+    {
+      "case": "16",
+      "title": "缴费记录大表-赤峰",
+      "source": "current_measurement",
+      "status": "needs_clarification",
+      "http": 200,
+      "reference_rows": 1,
+      "reference_total_label_rows": 1,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2026-06-01",
+        "end_date": "2026-06-01 23:59:59"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "第三路补充分支的 9 条指定流水号名单未在需求原文中给出，仅存在于原 SQL",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "16/original-request/response.json",
+      "additional_request": {
+        "status": "needs_clarification",
+        "reason": "水表类型字段 tb_base_meter_type.meter_type 未在候选字段元数据中提供，无法确认其物理列与 PC 取值口径",
+        "evidence": "16/response.json"
+      }
+    },
+    {
+      "case": "17",
+      "title": "补卡报表",
+      "source": "previous_verified",
+      "reference_rows": 1,
+      "generated_rows": 1,
+      "reference_only": 0,
+      "generated_only": 0,
+      "equal": true,
+      "status": "ready",
+      "reference_mode": "default",
+      "info": "上轮同一备份的实测；17 号的 1 行为合计。"
+    },
+    {
+      "case": "18",
+      "title": "阶梯用量单户统计",
+      "source": "current_measurement",
+      "status": "needs_clarification",
+      "http": 200,
+      "reference_rows": 1,
+      "reference_total_label_rows": 1,
+      "reference_mode": "default",
+      "parameters": {
+        "st_date": "2000-01-01",
+        "end_date": "2026-11-25 23:59:59",
+        "client_no": "本机所选账单户号"
+      },
+      "scope": "完整取数 SQL（全部页）",
+      "reason": "阶梯水费组成 item1_money 与阶梯档位的对应关系未闭合：tb_water_detail 仅有 algorithm_no（用水类别），阶梯水价定义表以 step_algorithm_no 标识各档阶梯水价，二者编码体系不同（样本中 tb_water_detail.algorithm_no 为 K54/B54 等，阶梯定义 step_algorithm_no 为 A01/A02/A03 等），缺少 tb_water_detail ",
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "evidence": "18/original-request/response.json",
+      "additional_request": {
+        "status": "needs_clarification",
+        "reason": "分档金额（第1至第3档各多少钱）在 tb_water_detail 中应以 item1_money/item2_money/item3_money 还是其他字段取数未确认",
+        "evidence": "18/response.json"
+      }
+    },
+    {
+      "case": "19",
+      "title": "CF赤峰普票-空壳说明",
+      "source": "current_measurement",
+      "status": "no_reference",
+      "api_status": "insufficient_evidence",
+      "reference_rows": null,
+      "generated_rows": null,
+      "reference_only": null,
+      "generated_only": null,
+      "equal": null,
+      "info": "本版本 dataSets 数量为 0，无取数接口或 SQL；请补充报表实际使用的数据集或取数接口。",
+      "evidence": "19/response.json"
+    }
+  ]
+}

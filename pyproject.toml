@@ -1,0 +1,18 @@
+[project]
+name = "reportprep"
+version = "0.1.0"
+description = "将赤峰报表需求整理成带证据的图谱匹配请求"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "fastapi==0.165.0",
+    "httpx==0.28.1",
+    "jsonschema==4.26.0",
+    "pydantic==2.14.4",
+    "uvicorn==0.54.0",
+]
+
+[project.optional-dependencies]
+extraction = ["langextract[openai]==1.7.2", "sqlglot==30.35.0"]
+
+[tool.uv]
+package = false

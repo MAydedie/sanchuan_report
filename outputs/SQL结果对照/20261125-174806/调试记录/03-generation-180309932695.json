@@ -1,0 +1,92 @@
+{
+  "generationMode": "reviewed_report",
+  "caseId": "03",
+  "generationVersion": "reviewed-report-1",
+  "sourceHash": "274ab6bb7c6b996414801b51db8969523b7c113d66bfa2db67242e9ce03fa706",
+  "model": "deepseek-flash",
+  "unavailableParameters": [],
+  "openItems": [
+    "标题与取数有差异。经澄清若需未销账单、欠费金额或账龄，这张历史报表仅可作为近似案例。"
+  ],
+  "status": "ready",
+  "sql": "SELECT row_number() over(order by t1.client_no) AS `序号`,\n       t1.client_no AS `户号`,\n       t1.client_name AS `户名`,\n       t1.address_full AS `地址`,\n       t2.balance AS `可用余额`,\n       t1.meter_no AS `表身号`,\n       t5.dict_value_display AS `水表状态`,\n       null AS `是否启用应急用水`,\n       null AS `应急用水时间`\nFROM `db_yzl2_tenant_851315`.`tb_arc_client_info` AS `t1`\nLEFT JOIN `db_yzl2_tenant_851315`.`tb_arc_customer_info` AS `t2` ON t2.customer_no = t1.customer_no\nLEFT JOIN `db_yzl2_tenant_851315`.`tb_base_meter` AS `t4` ON t4.meter_no = t1.meter_no\nLEFT JOIN (SELECT DISTINCT src.`dict_value_actual` AS `dict_value_actual`, src.`dict_value_display` AS `dict_value_display`, src.`dict_no` AS `dict_no` FROM `db_yzl2_tenant_851315`.`tb_sys_dict_value` AS src) AS `t5` ON t5.dict_value_actual = t4.valve_position AND t5.dict_no = 'wm_valve_position'\nLEFT JOIN `db_yzl2_tenant_851315`.`tb_base_meter_type` AS `t6` ON t6.type_no = t4.type_no AND t6.deleted = 0\nWHERE ((NULLIF(CAST(:hh AS CHAR), '') IS NULL OR t1.client_no = :hh) AND (NULLIF(CAST(:hm AS CHAR), '') IS NULL OR t1.client_name = :hm) AND (NULLIF(CAST(:address AS CHAR), '') IS NULL OR t1.address = :address) AND (NULLIF(CAST(:bsh AS CHAR), '') IS NULL OR t1.meter_no = :bsh) AND (NULLIF(CAST(:balance AS CHAR), '') IS NULL OR t2.balance < :balance) AND (NULLIF(CAST(:sbzt AS CHAR), '') IS NULL OR t4.valve_position = :sbzt) AND (NULLIF(CAST(:sbcj AS CHAR), '') IS NULL OR t6.factory_code = :sbcj))",
+  "dialect": "mysql",
+  "questions": [],
+  "message": "历史报表 SQL 已通过来源与结构校验。",
+  "attempts": 1,
+  "parameters": [
+    {
+      "name": "hh",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_arc_client_info.client_no"
+    },
+    {
+      "name": "hm",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_arc_client_info.client_name"
+    },
+    {
+      "name": "address",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_arc_client_info.address"
+    },
+    {
+      "name": "bsh",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_arc_client_info.meter_no"
+    },
+    {
+      "name": "balance",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_arc_customer_info.balance"
+    },
+    {
+      "name": "sbzt",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_base_meter.valve_position"
+    },
+    {
+      "name": "sbcj",
+      "required": false,
+      "type": "scalar",
+      "description": "可选；NULL 或空字符串关闭，字段 db_yzl2_tenant_851315.tb_base_meter_type.factory_code"
+    }
+  ],
+  "checks": {
+    "singleReadOnlySelect": true,
+    "catalogFields": true,
+    "exactReviewedJoins": true,
+    "scopedDistinctKeys": true,
+    "outputExpressions": true,
+    "fixedAndOptionalPredicates": true,
+    "outputColumns": [
+      "序号",
+      "户号",
+      "户名",
+      "地址",
+      "可用余额",
+      "表身号",
+      "水表状态",
+      "是否启用应急用水",
+      "应急用水时间"
+    ]
+  },
+  "id": "2a8b42d7-d6ac-464e-a414-d57b14205904",
+  "createdAt": "2026-11-25T10:03:09.901Z",
+  "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+  "session": "06daa36a-a33f-4b3c-b8f3-05cc756d397b",
+  "question": "按户展示客户基础信息、可用余额、水表编号与水表状态，可用于按户号/户名/地址/表身号/余额/水表状态/厂家等条件筛选出需要关注的用户。",
+  "versions": {
+    "catalog": "sql-catalog-1.3.0",
+    "prompt": "sql-grounding-1.3.11",
+    "node": "v22.20.0"
+  },
+  "executed": false,
+  "requestId": "48ddfad0-d059-45ce-bac8-b3685834481d"
+}

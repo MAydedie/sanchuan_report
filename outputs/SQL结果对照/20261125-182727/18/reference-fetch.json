@@ -1,0 +1,21 @@
+{
+  "direct_select_rows": 1,
+  "textual_total_rows": 1,
+  "non_total_rows": 0,
+  "distinct_raw_rows": 1,
+  "column_names_if_nonempty": [
+    "时间",
+    "户号",
+    "户名",
+    "地址",
+    "表身号",
+    "1级阶梯水量",
+    "1级阶梯水费",
+    "2级阶梯水量",
+    "2级阶梯水费",
+    "3级阶梯水量",
+    "3级阶梯水费",
+    "小计水费"
+  ],
+  "row_multiset_sha256": "eba826f06dbbc7f6b0bf3fc6d71233ff595eacc2815aec333b70f0e77e190da7"
+}

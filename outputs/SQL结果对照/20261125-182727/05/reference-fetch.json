@@ -1,0 +1,20 @@
+{
+  "direct_select_rows": 101,
+  "textual_total_rows": 1,
+  "non_total_rows": 100,
+  "distinct_raw_rows": 101,
+  "column_names_if_nonempty": [
+    "id",
+    "户号",
+    "户名",
+    "用水地址",
+    "表身号",
+    "用水性质",
+    "上期余额",
+    "本期余额",
+    "备注",
+    "操作人",
+    "操作时间"
+  ],
+  "row_multiset_sha256": "a143319dadeeafc8106bfa26715b69e84fdf464964954f560e44ac45f5b5806b"
+}

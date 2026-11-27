@@ -1,0 +1,180 @@
+{
+  "10": {
+    "title": "当前实时余额统计",
+    "source_document": "10_褰撳墠瀹炴椂浣欓缁熻.md",
+    "section": "3. 查数 SQL",
+    "lines": [
+      [
+        140,
+        190
+      ]
+    ],
+    "required_databases": [
+      "db_user_center",
+      "db_yzl2_tenant_851315"
+    ],
+    "entry_tables": [
+      "db_yzl2_tenant_851315.tb_arc_client_info",
+      "db_yzl2_tenant_851315.tb_arc_customer_info"
+    ],
+    "historical_result_tables": [
+      "db_user_center.tb_sys_org",
+      "db_yzl2_tenant_851315.tb_arc_client_info",
+      "db_yzl2_tenant_851315.tb_arc_customer_info",
+      "db_yzl2_tenant_851315.tb_cpd_area",
+      "db_yzl2_tenant_851315.tb_cpd_book"
+    ],
+    "option_tables_shown": [
+      "db_user_center.tb_sys_org",
+      "db_user_center.tb_sys_org_type",
+      "db_yzl2_tenant_851315.tb_cpd_area",
+      "db_yzl2_tenant_851315.tb_cpd_book"
+    ],
+    "grain": "查询时点的逐户余额，另有合计",
+    "relations": [
+      "客户档案按 customer_no 内连预收账户",
+      "档案 book_no → 表册。表册 area_no → 片区",
+      "档案 ltdno → db_user_center.tb_sys_org.id，取 name 展示水厂"
+    ],
+    "operations": [
+      "报表时间取 NOW()，此版本不以历史开始/结束日期筛快照",
+      "账户余额取 balance，可用余额取 balance - frozen_balance，未做 NULL 替零",
+      "基于同一明细分别合计可用余额和账户余额"
+    ],
+    "discriminators": [
+      "余额快照",
+      "水厂组织名",
+      "账户余额与可用余额两套数"
+    ],
+    "anti_matches": [
+      "误走余额修改流水",
+      "增加日期区间条件",
+      "把水厂表仅列为下拉"
+    ],
+    "required_result_tables": [
+      "db_user_center.tb_sys_org",
+      "db_yzl2_tenant_851315.tb_arc_client_info",
+      "db_yzl2_tenant_851315.tb_arc_customer_info",
+      "db_yzl2_tenant_851315.tb_cpd_area",
+      "db_yzl2_tenant_851315.tb_cpd_book"
+    ]
+  },
+  "12": {
+    "title": "换表清单",
+    "source_document": "12_鎹㈣〃娓呭崟.md",
+    "section": "3. 查数 SQL",
+    "lines": [
+      [
+        135,
+        200
+      ]
+    ],
+    "required_databases": [
+      "db_user_center",
+      "db_yzl2_tenant_851315"
+    ],
+    "entry_tables": [
+      "db_yzl2_tenant_851315.tb_cpd_change_meter"
+    ],
+    "historical_result_tables": [
+      "db_user_center.tb_sys_user",
+      "db_yzl2_tenant_851315.tb_alg_fee_price",
+      "db_yzl2_tenant_851315.tb_arc_client_info",
+      "db_yzl2_tenant_851315.tb_arc_client_price",
+      "db_yzl2_tenant_851315.tb_base_meter",
+      "db_yzl2_tenant_851315.tb_cpd_change_meter",
+      "db_yzl2_tenant_851315.tb_cpd_remove_meter",
+      "db_yzl2_tenant_851315.tb_sys_change_type"
+    ],
+    "option_tables_shown": [
+      "db_user_center.tb_sys_org",
+      "db_yzl2_tenant_851315.tb_sys_change_type"
+    ],
+    "grain": "按审批日期查询已实际换表的每笔换表业务",
+    "relations": [
+      "换表主记录 remove_id → 拆表记录 id，取拆表行到",
+      "construction_worker_id 与 request_worker 分别左连 db_user_center.tb_sys_user.id，取换表员与申请人",
+      "客户档案经客户价格连接有效水价，另补表具口径和换表类型"
+    ],
+    "operations": [
+      "以 approve_date 限期，同时要求 meter_change_date 非空",
+      "old_balance < 0 时列原负值为欠费，> 0 时列原正值为剩余。条件不成立返回 NULL",
+      "输出明细和行号，原表不另附总计。缴费金额、换表余额、稽查换表日期为空串"
+    ],
+    "discriminators": [
+      "审批时间",
+      "实际换表",
+      "两种人员角色",
+      "欠费和剩余额度分列"
+    ],
+    "anti_matches": [
+      "套用卡表流水 busi_type=4 或用创建时间替代审批日期",
+      "两个人都用 created_by",
+      "把欠费改为绝对值或把零当金额"
+    ],
+    "required_result_tables": [
+      "db_user_center.tb_sys_user",
+      "db_yzl2_tenant_851315.tb_alg_fee_price",
+      "db_yzl2_tenant_851315.tb_arc_client_info",
+      "db_yzl2_tenant_851315.tb_arc_client_price",
+      "db_yzl2_tenant_851315.tb_cpd_change_meter",
+      "db_yzl2_tenant_851315.tb_cpd_remove_meter"
+    ]
+  },
+  "18": {
+    "title": "阶梯用量单户统计",
+    "source_document": "18_闃舵鐢ㄩ噺鍗曟埛缁熻.md",
+    "section": "3. 查数 SQL",
+    "lines": [
+      [
+        122,
+        185
+      ]
+    ],
+    "required_databases": [
+      "db_yzl2_tenant_851315"
+    ],
+    "entry_tables": [
+      "db_yzl2_tenant_851315.tb_fee_info",
+      "db_yzl2_tenant_851315.tb_water_detail"
+    ],
+    "historical_result_tables": [
+      "db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+      "db_yzl2_tenant_851315.tb_arc_client_info",
+      "db_yzl2_tenant_851315.tb_cpd_book",
+      "db_yzl2_tenant_851315.tb_fee_info",
+      "db_yzl2_tenant_851315.tb_water_detail",
+      "db_yzl2_tenant_851315.tb_water_info"
+    ],
+    "option_tables_shown": [],
+    "grain": "按 fee_id、户号、户名、地址、表身号聚合的账单行，另有总计",
+    "relations": [
+      "账单通过 fee_id + ltdno 关联用水明细和用水信息",
+      "明细 algorithm_no 内连阶梯定义 step_algorithm_no，未命中定义的明细不入统计",
+      "客户档案由 client_no + ltdno 左连，原查询还左连表册，表册没有输出列"
+    ],
+    "operations": [
+      "按 fee_date BETWEEN 开始和结束值，无结束日期加一天。传入时可按户或表筛选",
+      "已命中定义的记录若 step_order 为空按一阶。各档条件汇总 charge_water 与 item1_money",
+      "仅一至三档的 item1_money 构成小计水费。以账单粒度出行，对分档水量、水费、小计追加总计"
+    ],
+    "discriminators": [
+      "每期账单",
+      "单户或单表",
+      "阶梯档位",
+      "小计水费和总计"
+    ],
+    "anti_matches": [
+      "按片区、表册出行",
+      "照抄区域阶梯的结束日期加一天",
+      "把一户多张账单压成一行"
+    ],
+    "required_result_tables": [
+      "db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+      "db_yzl2_tenant_851315.tb_arc_client_info",
+      "db_yzl2_tenant_851315.tb_fee_info",
+      "db_yzl2_tenant_851315.tb_water_detail",
+      "db_yzl2_tenant_851315.tb_water_info"
+    ]
+  }
+}

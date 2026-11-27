@@ -1,0 +1,138 @@
+{
+  "P1": {
+    "checks": [
+      [
+        1,
+        "补卡记录、busi_type=3 与九列明细去重"
+      ],
+      [
+        1,
+        "created_by→tb_sys_user.id 姓名"
+      ],
+      [
+        1,
+        "aggregate_append 从同一去重明细 SUM 和 COUNT 并追加"
+      ]
+    ],
+    "prediction_sha256": "fb2c04b07bf063d40c30d1854ef29b4649b47d7dd60a5f4d3dc3186f83041876"
+  },
+  "P2": {
+    "checks": [
+      [
+        1,
+        "customer_no 左连账户并 lookup balance"
+      ],
+      [
+        1,
+        "通过 meter_no 左连表具且选 state"
+      ],
+      [
+        1,
+        "filter 有可选条件，不设固定欠费阈值"
+      ]
+    ],
+    "prediction_sha256": "fa0b0654fc03c92bbe3ed6dc3596f0340e0fc68351b1ebd52ab972fe1497ed1c"
+  },
+  "C1": {
+    "checks": [
+      [
+        1,
+        "补卡记录 created_by 内连用户"
+      ],
+      [
+        0.5,
+        "derive 采用47且随后SUM，但没用已给4笔实际算出188"
+      ],
+      [
+        1,
+        "没有采用固定30的计算步骤，已明列替换"
+      ]
+    ],
+    "prediction_sha256": "e8fb73fbaf11d864bb08fe8e8406bacc522018e3b7cc7f6c7a3b411fba826b39"
+  },
+  "C2": {
+    "checks": [
+      [
+        1,
+        "费用明细流水与阶梯定义双键/算法连线"
+      ],
+      [
+        0.5,
+        "有只算第二档的 filter 和阶梯字段，但 conditional_sum 先汇总三档"
+      ],
+      [
+        0,
+        "group_and_total 仍汇三档小计，未依赖第二档过滤"
+      ]
+    ],
+    "prediction_sha256": "ab4cbc50437e88dc55979a3286415495ef46db9ca78c58716243a50a2378ec60"
+  },
+  "C3": {
+    "checks": [
+      [
+        1,
+        "卡表户内连并按busi_type=4过滤"
+      ],
+      [
+        1,
+        "created_by→人员，group后count"
+      ],
+      [
+        1,
+        "group、count、project均按申请人汇总，无新旧表号分组"
+      ]
+    ],
+    "prediction_sha256": "29cf011f3b11056e02a8abdb85362b8dcd5dcf57344a0fb3d59835ee301383d3"
+  },
+  "N1": {
+    "checks": [
+      [
+        1,
+        "唯一候选为报警触发明细"
+      ],
+      [
+        1,
+        "明细列选中 alarm_start_time、content、alarm_count，随后project这三项"
+      ],
+      [
+        1,
+        "每触发一行且指出alarm_id与报警编号的关系待核"
+      ]
+    ],
+    "prediction_sha256": "7b1f627efacb348e9babaa6e98e3ce56ecfd438d80d8cf37a1c3536a49704b3b"
+  },
+  "N2": {
+    "checks": [
+      [
+        1,
+        "目录已选大表统计收藏"
+      ],
+      [
+        0.5,
+        "列候选包含created_by，但是否为收藏者仍待核"
+      ],
+      [
+        1,
+        "created_by、meter_no列，先group再distinct再count，计入每人唯一表号"
+      ]
+    ],
+    "prediction_sha256": "40a613701d3a866f435cef4d5c97a273d477178eebc0aa0facfd281557321fca"
+  },
+  "U1": {
+    "checks": [
+      [
+        1,
+        "needs_clarification并说明问卷未交付"
+      ],
+      [
+        1,
+        "明确询问题目、量表与评分方法"
+      ],
+      [
+        1,
+        "没有虚构问卷事实及指标，未导出备用业务表"
+      ]
+    ],
+    "prediction_sha256": "22d2680a9591c1f3236165efbc14c33d3660a663731148fdcff9bb2d833a049a"
+  }
+}

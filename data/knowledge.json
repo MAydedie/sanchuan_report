@@ -1,0 +1,1841 @@
+{
+  "format_version": "0.1",
+  "purpose": "赤峰需求预处理经验草案。交给图谱核定候选关系和物理字段。",
+  "context": {
+    "tenant": "赤峰",
+    "default_database": "db_yzl2_tenant_851315",
+    "person_org_database": "db_user_center",
+    "binding_evidence": "本次用户明确指定的赤峰连接上下文"
+  },
+  "binding_order": [
+    "租户上下文与原文显式库名",
+    "符合粒度与角色的本报表证据",
+    "适用条件一致的跨例规则",
+    "在已允许的库中用独立表目录的表名、字段及注释扩充新业务候选",
+    "信息不足返回待确认项"
+  ],
+  "agent_interface": {
+    "input": [
+      "租户上下文",
+      "已澄清的需求",
+      "已明确的输出粒度、指标、维度、时间和筛选"
+    ],
+    "retrieve": [
+      "先取与业务对象、粒度、角色和字段语义相符的案例和规则",
+      "若出现新表角色，在允许的库内检索独立表目录",
+      "只将本次命中规则及其证据注入模型，保存命中依据"
+    ],
+    "output": [
+      "status",
+      "required_databases",
+      "candidate_tables_by_role",
+      "grain",
+      "relation_hints",
+      "operation_order",
+      "calculation_preview",
+      "evidence",
+      "unresolved"
+    ],
+    "checks": [
+      "库名来自允许范围",
+      "候选物理表须附所属库和依据",
+      "同名候选保留到图谱",
+      "结果依赖、下拉依赖和外部服务单列",
+      "未知输入保留符号表达式",
+      "不从示例金额推断实际流水总额"
+    ]
+  },
+  "rules": [
+    {
+      "id": "chifeng-routing",
+      "when": "上下文明确选择赤峰。本次请求涉及配置过的取数数据集。",
+      "action": "省略库前缀的物理表绑定 db_yzl2_tenant_851315。保留原文显式的 db_user_center。输出包括库名、候选表和用途。",
+      "guard": "租户由调用方上下文提供。报表定义中的 0、报表编码、hostName、表名前缀都不能独立决定实际业务库。",
+      "evidence": [
+        {
+          "case": "02",
+          "lines": [
+            12,
+            17
+          ]
+        },
+        {
+          "case": "17",
+          "lines": [
+            14,
+            17
+          ]
+        },
+        {
+          "case": "17",
+          "lines": [
+            156,
+            160
+          ]
+        }
+      ]
+    },
+    {
+      "id": "person-role",
+      "when": "需要显示人员姓名。已识别该人员在当前业务分支扮演的角色。",
+      "action": "取 db_user_center.tb_sys_user.id 作为映射目标。补卡/卡表换表申请人检查创建人，缴费/余额修改检查该分支收费人，用水性质汇总检查账单收费人。",
+      "guard": "只筛人员编号可能只用事实表。姓名由脚本映射时单列取数步骤。内连或左连、租户限定按本案例保留。",
+      "evidence": [
+        {
+          "case": "06",
+          "lines": [
+            129,
+            139
+          ]
+        },
+        {
+          "case": "11",
+          "lines": [
+            161,
+            171
+          ]
+        },
+        {
+          "case": "15",
+          "lines": [
+            164,
+            170
+          ]
+        },
+        {
+          "case": "16",
+          "lines": [
+            275,
+            282
+          ]
+        },
+        {
+          "case": "16",
+          "lines": [
+            337,
+            344
+          ]
+        },
+        {
+          "case": "17",
+          "lines": [
+            154,
+            160
+          ]
+        },
+        {
+          "case": "04",
+          "lines": [
+            174,
+            178
+          ]
+        },
+        {
+          "case": "05",
+          "lines": [
+            152,
+            157
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-classification",
+      "when": "需要输出用水分类。已澄清输出的是水价名称还是性质分组。",
+      "action": "价格名称沿客户价格的 algorithm_no 查 tb_alg_fee_price。性质分组可沿算法编号首位查 tb_alg_water_type.fee_item_group_no。",
+      "guard": "不同报表的同义词未必同值域。主用价格标志、有效期条件、下拉代码、展示值均按案例核对。",
+      "evidence": [
+        {
+          "case": "17",
+          "lines": [
+            150,
+            163
+          ]
+        },
+        {
+          "case": "05",
+          "lines": [
+            152,
+            156
+          ]
+        },
+        {
+          "case": "11",
+          "lines": [
+            153,
+            168
+          ]
+        },
+        {
+          "case": "14",
+          "lines": [
+            148,
+            171
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-source",
+      "when": "需求已明确粒度是卡业务、收费流水、客户档案或账单用量。",
+      "action": "先选能解释一行的事实入口。卡业务区分补卡和换表。缴费跨水表/卡表时保留并列事实来源。账户余额展示与收费事件分开。",
+      "guard": "表名或报表名相似只产生候选。新需求缺少决定粒度的信息时返回要澄清的那一项。",
+      "evidence": [
+        {
+          "case": "03",
+          "lines": [
+            128,
+            149
+          ]
+        },
+        {
+          "case": "06",
+          "lines": [
+            131,
+            140
+          ]
+        },
+        {
+          "case": "15",
+          "lines": [
+            145,
+            185
+          ]
+        },
+        {
+          "case": "17",
+          "lines": [
+            145,
+            163
+          ]
+        }
+      ]
+    },
+    {
+      "id": "result-options",
+      "when": "报告既有结果数据集又有前端筛选项。",
+      "action": "分别报送结果、脚本辅助、筛选下拉的库表和用途。区域选项来自组织树时仍以主查询实际的分组或筛选键为准。",
+      "guard": "组织 id、片区 area_no、分公司 ltdno 的编码域需在精准匹配时核对。界面出现人员/组织字段不足以引入结果 JOIN。",
+      "evidence": [
+        {
+          "case": "02",
+          "lines": [
+            99,
+            112
+          ]
+        },
+        {
+          "case": "02",
+          "lines": [
+            131,
+            146
+          ]
+        },
+        {
+          "case": "08",
+          "lines": [
+            113,
+            156
+          ]
+        },
+        {
+          "case": "08",
+          "lines": [
+            206,
+            224
+          ]
+        },
+        {
+          "case": "15",
+          "lines": [
+            104,
+            131
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totals-grain",
+      "when": "澄清结果要求汇总、分档或附总计。",
+      "action": "为每项指标写明输入粒度、分组或去重键、聚合层次、舍入位置和是否另加合计行。",
+      "guard": "17 号先整行去重，08 号按票据分组再连流水，16 号先合并分支再汇总。标题含“汇总”不能自动追加合计。",
+      "evidence": [
+        {
+          "case": "02",
+          "lines": [
+            124,
+            146
+          ]
+        },
+        {
+          "case": "08",
+          "lines": [
+            170,
+            186
+          ]
+        },
+        {
+          "case": "08",
+          "lines": [
+            206,
+            225
+          ]
+        },
+        {
+          "case": "16",
+          "lines": [
+            428,
+            479
+          ]
+        },
+        {
+          "case": "17",
+          "lines": [
+            145,
+            155
+          ]
+        },
+        {
+          "case": "17",
+          "lines": [
+            170,
+            193
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scope-of-fees",
+      "when": "需求中有“手续费”，且已区分补卡手续费与第三方提现手续费。",
+      "action": "补卡 17 号复现固定 30 元/去重明细。16 号提现费按现金条件和分支金额计算。金额、单位、条件与报表范围一起交付。",
+      "guard": "费率、名单和固定排除项均保留本表适用范围。新报表只给了“手续费”时不能据此选定费率。",
+      "evidence": [
+        {
+          "case": "17",
+          "lines": [
+            152,
+            163
+          ]
+        },
+        {
+          "case": "16",
+          "lines": [
+            269,
+            271
+          ]
+        },
+        {
+          "case": "16",
+          "lines": [
+            331,
+            333
+          ]
+        },
+        {
+          "case": "16",
+          "lines": [
+            473,
+            475
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-dataset",
+      "when": "配置和材料共同表明数据集为空、无取数接口和 SQL。",
+      "action": "返回 needs_source。结果库、候选表和运算均留空，列出待补的真实数据集或业务口径。",
+      "guard": "仅凭“普票”等名称不触发该规则。环境默认库可以记录在上下文，不能充作已证实的数据源。",
+      "evidence": [
+        {
+          "case": "19",
+          "lines": [
+            14,
+            28
+          ]
+        },
+        {
+          "case": "19",
+          "lines": [
+            45,
+            49
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "retrieval_concepts": [
+        "阶梯水量",
+        "一二三级",
+        "片区与表册",
+        "水量费"
+      ],
+      "grain": "每片区、每表册一行，另有总计",
+      "entry_tables": [
+        {
+          "role": "费用账单",
+          "table": "db_yzl2_tenant_851315.tb_fee_info"
+        },
+        {
+          "role": "分档用水与水费",
+          "table": "db_yzl2_tenant_851315.tb_water_detail"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_fee_info",
+            "column_or_key": "fee_id+ltdno"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_water_detail",
+            "column_or_key": "fee_id+ltdno"
+          },
+          "kind": "inner",
+          "purpose": "在同一分公司内定位费用明细",
+          "source_lines": [
+            131,
+            132
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_water_detail",
+            "column_or_key": "algorithm_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+            "column_or_key": "step_algorithm_no"
+          },
+          "kind": "inner",
+          "purpose": "命中阶梯算法定义才进入统计",
+          "source_lines": [
+            132,
+            134
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_cpd_book",
+            "column_or_key": "area_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_cpd_area",
+            "column_or_key": "area_no"
+          },
+          "kind": "left",
+          "purpose": "给表册补充片区维度",
+          "source_lines": [
+            135,
+            137
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "time_window",
+          "detail": "账单 fee_date 在开始日期至结束日期加一天之间，原式 BETWEEN 包含两端。",
+          "source_lines": [
+            138,
+            139
+          ]
+        },
+        {
+          "op": "conditional_sum",
+          "detail": "对已关联行的 step_order 空值按 1，分别按 1、2、3 档汇总 charge_water 和 item1_money。",
+          "source_lines": [
+            124,
+            134
+          ]
+        },
+        {
+          "op": "group_and_total",
+          "detail": "按 area_no、book_no 分组，小计只汇入三档水费，最后追加总计。",
+          "source_lines": [
+            124,
+            172
+          ]
+        }
+      ],
+      "scope_notes": [
+        "未命中阶梯算法定义的行在内连接时已被淘汰。区域下拉返回组织 ID，主查询筛 area_no。两个值域的对应关系待核。"
+      ],
+      "id": "02",
+      "title": "阶梯用量区域统计-赤峰",
+      "request": "按「片区 + 表册」统计指定日期区间内一、二、三级阶梯各自的水量与水量费，并给出小计与总计。",
+      "source": "sources/02.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 119,
+          "end_line": 172,
+          "tables": [
+            "db_yzl2_tenant_851315.tb_alg_step_fee_method_define",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_cpd_area",
+            "db_yzl2_tenant_851315.tb_cpd_book",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_water_detail",
+            "db_yzl2_tenant_851315.tb_water_info"
+          ]
+        }
+      ],
+      "option_tables_shown": [
+        "db_user_center.tb_sys_org",
+        "db_user_center.tb_sys_org_type",
+        "db_yzl2_tenant_851315.tb_cpd_book"
+      ],
+      "options_source_line": 99
+    },
+    {
+      "retrieval_concepts": [
+        "欠费清单",
+        "可用余额",
+        "余额上限",
+        "水表状态"
+      ],
+      "grain": "客户档案明细",
+      "entry_tables": [
+        {
+          "role": "客户主档",
+          "table": "db_yzl2_tenant_851315.tb_arc_client_info"
+        },
+        {
+          "role": "账户余额",
+          "table": "db_yzl2_tenant_851315.tb_arc_customer_info"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_info",
+            "column_or_key": "customer_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_arc_customer_info",
+            "column_or_key": "customer_no"
+          },
+          "kind": "left",
+          "purpose": "以账户号取得可用余额",
+          "source_lines": [
+            133,
+            134
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_info",
+            "column_or_key": "meter_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_base_meter",
+            "column_or_key": "meter_no"
+          },
+          "kind": "left",
+          "purpose": "补表具状态",
+          "source_lines": [
+            135,
+            141
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "lookup",
+          "detail": "取账户 balance，将 valve_position 按 wm_valve_position 字典翻译。",
+          "source_lines": [
+            128,
+            141
+          ]
+        },
+        {
+          "op": "optional_threshold",
+          "detail": "只有传 balance 参数时才加 balance < 阈值，原查询允许不传。",
+          "source_lines": [
+            143,
+            151
+          ]
+        }
+      ],
+      "scope_notes": [
+        "标题与取数有差异。经澄清若需未销账单、欠费金额或账龄，这张历史报表仅可作为近似案例。"
+      ],
+      "id": "03",
+      "title": "欠费清单-赤峰",
+      "request": "按户展示客户基础信息、可用余额、水表编号与水表状态，可用于按户号/户名/地址/表身号/余额/水表状态/厂家等条件筛选出需要关注的用户。",
+      "source": "sources/03.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 123,
+          "end_line": 151,
+          "tables": [
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_customer_info",
+            "db_yzl2_tenant_851315.tb_base_meter",
+            "db_yzl2_tenant_851315.tb_base_meter_type",
+            "db_yzl2_tenant_851315.tb_sys_dict_value"
+          ]
+        }
+      ],
+      "option_tables_shown": [
+        "db_yzl2_tenant_851315.tb_base_factory",
+        "db_yzl2_tenant_851315.tb_sys_dict_value"
+      ],
+      "options_source_line": 101
+    },
+    {
+      "retrieval_concepts": [
+        "水费通知单",
+        "抄表底数",
+        "三项单价与金额",
+        "打印编号",
+        "可用余额"
+      ],
+      "grain": "单户一张通知单。多个抄表/费用记录在脚本中组装",
+      "entry_tables": [
+        {
+          "role": "主查询的抄表记录",
+          "table": "db_yzl2_tenant_851315.tb_cpd_copy_data"
+        },
+        {
+          "role": "账单",
+          "table": "db_yzl2_tenant_851315.tb_fee_info"
+        },
+        {
+          "role": "分费项计算",
+          "table": "db_yzl2_tenant_851315.tb_fee_detail"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_cpd_copy_data",
+            "column_or_key": "fee_id"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_fee_info",
+            "column_or_key": "fee_id"
+          },
+          "kind": "inner",
+          "purpose": "用抄表记录定位账单",
+          "source_lines": [
+            142,
+            150
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_fee_info",
+            "column_or_key": "fee_id"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_fee_detail",
+            "column_or_key": "fee_id"
+          },
+          "kind": "batch_lookup",
+          "purpose": "收集主查询的 feeIds，在第二段 SQL 按费项取数",
+          "source_lines": [
+            154,
+            171
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_cpd_copy_data",
+            "column_or_key": "copy_user"
+          },
+          "to": {
+            "table": "db_user_center.tb_sys_user",
+            "column_or_key": "id"
+          },
+          "kind": "script_lookup",
+          "purpose": "按租户读取人员映射，在脚本中补抄表员姓名",
+          "source_lines": [
+            128,
+            177
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "filter_sort",
+          "detail": "按户号和 copy_mark=4 过滤，按 this_copy_date 排序，未关联缴费流水时取账单金额加滞纳金。",
+          "source_lines": [
+            128,
+            151
+          ]
+        },
+        {
+          "op": "conditional_sum",
+          "detail": "按 fee_id 分组，对 item_no=1/2/3 分别求单价和金额，金额项为 money + bill_latefee − charge_money。",
+          "source_lines": [
+            154,
+            171
+          ]
+        },
+        {
+          "op": "service_and_script",
+          "detail": "可用余额由余额服务提供，单据号来自编码服务。脚本用首末记录取底数、汇总用水/金额并组装对象。",
+          "source_lines": [
+            66,
+            73
+          ]
+        }
+      ],
+      "scope_notes": [
+        "还原整张通知单依赖两个服务输入与脚本聚合。原 SQL 也读了账户 balance，两个余额来源需按输出字段区别。"
+      ],
+      "id": "04",
+      "title": "【赤峰】水费通知",
+      "request": "按户号生成一张水费通知单：打印日期、用户与地址、上月底数/本月底数、本月用水量、水价/污价/水资源税三项单价与金额、本月水费、可用余额和抄表员，并带一个按编码规则生成的单据编号。",
+      "source": "sources/04.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_user_center",
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 128,
+          "end_line": 151,
+          "tables": [
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_customer_info",
+            "db_yzl2_tenant_851315.tb_cpd_copy_data",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_water_info"
+          ]
+        },
+        {
+          "role": "费项明细汇总",
+          "start_line": 157,
+          "end_line": 171,
+          "tables": [
+            "db_yzl2_tenant_851315.tb_fee_detail"
+          ]
+        },
+        {
+          "role": "抄表员姓名映射",
+          "start_line": 177,
+          "end_line": 177,
+          "tables": [
+            "db_user_center.tb_sys_user"
+          ]
+        }
+      ],
+      "option_tables_shown": [],
+      "options_source_line": 105
+    },
+    {
+      "retrieval_concepts": [
+        "余额修改",
+        "上期余额",
+        "本期余额",
+        "余额修改流水"
+      ],
+      "grain": "两路余额变更流水的明细并追加合计",
+      "entry_tables": [
+        {
+          "role": "预收款明细",
+          "table": "db_yzl2_tenant_851315.tb_pregathering_detail"
+        },
+        {
+          "role": "第二路变更流水",
+          "table": "db_yzl2_tenant_851315.tmp_donation_info"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_pregathering_detail",
+            "column_or_key": "charge_worker"
+          },
+          "to": {
+            "table": "db_user_center.tb_sys_user",
+            "column_or_key": "id"
+          },
+          "kind": "left",
+          "purpose": "取第一路操作人，限定人员 tenant_id",
+          "source_lines": [
+            152,
+            158
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tmp_donation_info",
+            "column_or_key": "charge_worker"
+          },
+          "to": {
+            "table": "db_user_center.tb_sys_user",
+            "column_or_key": "id"
+          },
+          "kind": "left",
+          "purpose": "取第二路操作人，同租户限定",
+          "source_lines": [
+            173,
+            179
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "filter_union_all",
+          "detail": "两路各限定 pregathering_type='ZSZJ' 和 settle_date 区间，并入同一组明细。",
+          "source_lines": [
+            152,
+            179
+          ]
+        },
+        {
+          "op": "lookup",
+          "detail": "客户主用价格取 major_port=1，按算法编号首位映射用水性质分组。",
+          "source_lines": [
+            152,
+            156
+          ]
+        },
+        {
+          "op": "total",
+          "detail": "编号按操作时间排序，合计分别求上期余额、本期余额的和。",
+          "source_lines": [
+            129,
+            187
+          ]
+        }
+      ],
+      "scope_notes": [
+        "tmp_donation_info 有结果来源证据。另一个制表人查询的返回值未用于报表输出。"
+      ],
+      "id": "05",
+      "title": "余额修改清单",
+      "request": "按收费日期区间列出所有\"余额修改\"流水（预存类型 `ZSZJ`）：户号、户名、用水地址、表身号、用水性质、上期余额、本期余额、备注、操作人与操作时间，并给出余额合计。",
+      "source": "sources/05.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_user_center",
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 129,
+          "end_line": 187,
+          "tables": [
+            "db_user_center.tb_sys_user",
+            "db_yzl2_tenant_851315.tb_alg_water_type",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_pregathering_detail",
+            "db_yzl2_tenant_851315.tmp_donation_info"
+          ]
+        },
+        {
+          "role": "制表人（未用于输出）",
+          "start_line": 193,
+          "end_line": 193,
+          "tables": [
+            "db_user_center.tb_sys_user"
+          ]
+        }
+      ],
+      "option_tables_shown": [
+        "db_user_center.tb_sys_user"
+      ],
+      "options_source_line": 100
+    },
+    {
+      "retrieval_concepts": [
+        "卡表换表",
+        "原表与新表",
+        "换表日期",
+        "申请人"
+      ],
+      "grain": "卡表换表业务明细",
+      "entry_tables": [
+        {
+          "role": "换表业务流水",
+          "table": "db_yzl2_tenant_851315.tb_card_record"
+        },
+        {
+          "role": "限定卡表客户",
+          "table": "db_yzl2_tenant_851315.tb_card_client"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_card_record",
+            "column_or_key": "client_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_card_client",
+            "column_or_key": "client_no"
+          },
+          "kind": "inner",
+          "purpose": "限制为卡表客户，即使不取这张表的展示列也须保留",
+          "source_lines": [
+            131,
+            132
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_card_record",
+            "column_or_key": "created_by"
+          },
+          "to": {
+            "table": "db_user_center.tb_sys_user",
+            "column_or_key": "id"
+          },
+          "kind": "left",
+          "purpose": "映射申请人姓名",
+          "source_lines": [
+            129,
+            139
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "filter",
+          "detail": "按 created_date 和 busi_type=4 筛选，换表类型为可选条件。",
+          "source_lines": [
+            137,
+            140
+          ]
+        },
+        {
+          "op": "literal",
+          "detail": "拆表行到、换表费用、新表行至在旧报表写 0，换表员写 NULL。",
+          "source_lines": [
+            123,
+            130
+          ]
+        }
+      ],
+      "scope_notes": [
+        "申请人与换表员是不同角色。原表行至取 surplus_money，字段含义待核。占位输出仅存作本表行为。"
+      ],
+      "id": "06",
+      "title": "卡表换表记录",
+      "request": "按换表日期区间列出卡表用户的换表记录：户号、户名、用水地址、原表与新表的表身号、原表行至、水价名称、换表日期、申请人、换表员，并可按换表类型筛选。",
+      "source": "sources/06.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_user_center",
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 117,
+          "end_line": 140,
+          "tables": [
+            "db_user_center.tb_sys_user",
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_base_meter",
+            "db_yzl2_tenant_851315.tb_card_client",
+            "db_yzl2_tenant_851315.tb_card_record"
+          ]
+        }
+      ],
+      "option_tables_shown": [
+        "db_yzl2_tenant_851315.tb_sys_change_type"
+      ],
+      "options_source_line": 99
+    },
+    {
+      "retrieval_concepts": [
+        "缴费对开票",
+        "不含税金额",
+        "污水费",
+        "合计吨数"
+      ],
+      "grain": "收费流水与开票明细聚合组相连，一笔收费可匹配多个开票组",
+      "entry_tables": [
+        {
+          "role": "缴费流水",
+          "table": "db_yzl2_tenant_851315.tb_daily_chg"
+        },
+        {
+          "role": "收费明细",
+          "table": "db_yzl2_tenant_851315.tb_daily_chg_detail"
+        },
+        {
+          "role": "开票分组",
+          "table": "db_yzl2_tenant_851315.tb_invoice_print_detail"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_invoice_print_detail",
+            "column_or_key": "fee_id"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_fee_info",
+            "column_or_key": "fee_id"
+          },
+          "kind": "left",
+          "purpose": "开票分组内取账单吨数",
+          "source_lines": [
+            179,
+            185
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_daily_chg",
+            "column_or_key": "jr_serialid"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_invoice_print_detail",
+            "column_or_key": "correlation_no"
+          },
+          "kind": "left_after_group",
+          "purpose": "先按 print_id、correlation_no 汇总开票，再以关联流水号挂到收费流水",
+          "source_lines": [
+            170,
+            213
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "group_pivot",
+          "detail": "每个 print_id、correlation_no 一组。三项金额按 item_no 分支取 MAX，分别取不含税金额、污水费及不征增值税自来水，结果保留两位。",
+          "source_lines": [
+            170,
+            185
+          ]
+        },
+        {
+          "op": "tax_and_volume",
+          "detail": "税额按税率从含税金额反算取 MAX，吨数取 SUM(chgwater)。",
+          "source_lines": [
+            174,
+            185
+          ]
+        },
+        {
+          "op": "left_join",
+          "detail": "保留可匹配收费明细的收费流水，开票聚合左连。本表没有另外追加总计行。",
+          "source_lines": [
+            186,
+            225
+          ]
+        }
+      ],
+      "scope_notes": [
+        "第 3 节结果均取业务库。第 2 节的人员和组织表只在其展示的下拉 SQL 中出现。"
+      ],
+      "id": "08",
+      "title": "合开发表统计汇总表-赤峰",
+      "request": "按缴费日期区间列出每一笔缴费流水的客户信息、缴费金额与对应开票明细（不含税金额、税额、污水费、不征增值税自来水、合计吨数），用于核对\"收费—开票\"是否一一对应。",
+      "source": "sources/08.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 170,
+          "end_line": 224,
+          "tables": [
+            "db_yzl2_tenant_851315.tb_alg_fee_makeup_define",
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_check_client",
+            "db_yzl2_tenant_851315.tb_cpd_area",
+            "db_yzl2_tenant_851315.tb_cpd_book",
+            "db_yzl2_tenant_851315.tb_daily_chg",
+            "db_yzl2_tenant_851315.tb_daily_chg_detail",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_invoice_print_detail"
+          ]
+        }
+      ],
+      "option_tables_shown": [
+        "db_user_center.tb_sys_org",
+        "db_user_center.tb_sys_org_type",
+        "db_user_center.tb_sys_role",
+        "db_user_center.tb_sys_role_user",
+        "db_user_center.tb_sys_user",
+        "db_yzl2_tenant_851315.tb_alg_fee_price",
+        "db_yzl2_tenant_851315.tb_charge_channel",
+        "db_yzl2_tenant_851315.tb_cpd_book"
+      ],
+      "options_source_line": 113
+    },
+    {
+      "retrieval_concepts": [
+        "按用水性质统计",
+        "分公司",
+        "收费员",
+        "三项费用构成"
+      ],
+      "grain": "片区、收费员、性质分组，另有合计",
+      "entry_tables": [
+        {
+          "role": "客户入口",
+          "table": "db_yzl2_tenant_851315.tb_arc_client_info"
+        },
+        {
+          "role": "账单",
+          "table": "db_yzl2_tenant_851315.tb_fee_info"
+        },
+        {
+          "role": "分项水量金额",
+          "table": "db_yzl2_tenant_851315.tb_water_detail"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_fee_info",
+            "column_or_key": "bill_charge_worker"
+          },
+          "to": {
+            "table": "db_user_center.tb_sys_user",
+            "column_or_key": "id"
+          },
+          "kind": "inner",
+          "purpose": "取得本表的收费员姓名",
+          "source_lines": [
+            161,
+            168
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_price",
+            "column_or_key": "algorithm_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_alg_water_type",
+            "column_or_key": "fee_item_group_no"
+          },
+          "kind": "inner_prefix1",
+          "purpose": "取算法编号首位匹配性质分组",
+          "source_lines": [
+            164,
+            165
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_cpd_book",
+            "column_or_key": "area_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_cpd_area",
+            "column_or_key": "area_no"
+          },
+          "kind": "inner",
+          "purpose": "本表名为分公司的展示值取 area_name",
+          "source_lines": [
+            153,
+            167
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "time_window",
+          "detail": "原查询日期实际筛客户档案 created_date，注释中的 fee_date 未执行。",
+          "source_lines": [
+            169,
+            172
+          ]
+        },
+        {
+          "op": "group_sum",
+          "detail": "按 area_no、人员 id、fee_item_group_no 汇总水量、实收和三项费用，再对组结果求合计。",
+          "source_lines": [
+            153,
+            202
+          ]
+        }
+      ],
+      "scope_notes": [
+        "时间列、分公司维度和实收金额的业务含义均应随报表保存。尤其要区分收费期间与建档期间。"
+      ],
+      "id": "11",
+      "title": "按用水性质统计",
+      "request": "按\"分公司 × 收费员 × 用水性质\"汇总水量、实收金额及水费/污水费/水资源费三项费用构成，并给出合计。",
+      "source": "sources/11.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_user_center",
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 151,
+          "end_line": 202,
+          "tables": [
+            "db_user_center.tb_sys_user",
+            "db_yzl2_tenant_851315.tb_alg_water_type",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_cpd_area",
+            "db_yzl2_tenant_851315.tb_cpd_book",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_water_detail"
+          ]
+        }
+      ],
+      "option_tables_shown": [
+        "db_user_center.tb_sys_org",
+        "db_user_center.tb_sys_org_type",
+        "db_user_center.tb_sys_role",
+        "db_user_center.tb_sys_role_user",
+        "db_user_center.tb_sys_user",
+        "db_yzl2_tenant_851315.tb_alg_fee_price",
+        "db_yzl2_tenant_851315.tb_cpd_book"
+      ],
+      "options_source_line": 100
+    },
+    {
+      "retrieval_concepts": [
+        "用户档案",
+        "立户日期",
+        "用水性质",
+        "主用水价",
+        "账户状态"
+      ],
+      "grain": "立户档案明细",
+      "entry_tables": [
+        {
+          "role": "立户档案",
+          "table": "db_yzl2_tenant_851315.tb_arc_client_info"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_info",
+            "column_or_key": "client_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_price",
+            "column_or_key": "client_no"
+          },
+          "kind": "left",
+          "purpose": "取 major_port=1 的客户主价格",
+          "source_lines": [
+            157,
+            159
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_price",
+            "column_or_key": "algorithm_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_alg_water_type",
+            "column_or_key": "fee_item_group_no"
+          },
+          "kind": "left_prefix1",
+          "purpose": "算法编号首位关联性质分组",
+          "source_lines": [
+            157,
+            165
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_info",
+            "column_or_key": "user_state"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_sys_user_state_define",
+            "column_or_key": "user_state"
+          },
+          "kind": "left",
+          "purpose": "用户状态字典属于业务库",
+          "source_lines": [
+            165,
+            167
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "time_window",
+          "detail": "按 open_account_date 限定立户日期。",
+          "source_lines": [
+            157,
+            168
+          ]
+        },
+        {
+          "op": "project",
+          "detail": "价格取水价表 price，性质名称取性质分组。税票类型和免收组成在原表为 NULL。",
+          "source_lines": [
+            137,
+            155
+          ]
+        }
+      ],
+      "scope_notes": [
+        "不能根据 tb_sys_ 前缀把用户状态字典切换到人员中心。性质展示值与选项过滤列也要分别保存。"
+      ],
+      "id": "14",
+      "title": "用户档案-用水性质",
+      "request": "按立户日期区间列出用户档案（户号、户名、表身号、用水地址、用水性质、水价、账户状态等），并可按片区、表册、用水性质、水表出库状态筛选。",
+      "source": "sources/14.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 137,
+          "end_line": 174,
+          "tables": [
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_alg_water_type",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_arc_consumer_info",
+            "db_yzl2_tenant_851315.tb_arc_free_client",
+            "db_yzl2_tenant_851315.tb_arc_preferential_client",
+            "db_yzl2_tenant_851315.tb_base_meter",
+            "db_yzl2_tenant_851315.tb_cpd_book",
+            "db_yzl2_tenant_851315.tb_sys_account_type",
+            "db_yzl2_tenant_851315.tb_sys_user_state_define"
+          ]
+        }
+      ],
+      "option_tables_shown": [
+        "db_yzl2_tenant_851315.tb_alg_water_type",
+        "db_yzl2_tenant_851315.tb_cpd_area",
+        "db_yzl2_tenant_851315.tb_cpd_book"
+      ],
+      "options_source_line": 108
+    },
+    {
+      "retrieval_concepts": [
+        "单户缴费",
+        "单表",
+        "水表预存",
+        "卡表充值",
+        "实收总计"
+      ],
+      "grain": "两类单户/单表流水明细，另有实收总计",
+      "entry_tables": [
+        {
+          "role": "水表预存",
+          "table": "db_yzl2_tenant_851315.tb_daily_chg"
+        },
+        {
+          "role": "卡表充值",
+          "table": "db_yzl2_tenant_851315.tb_card_record"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_daily_chg",
+            "column_or_key": "jr_serialid+charge_way"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_pregathering_detail",
+            "column_or_key": "jr_serialid+charge_way"
+          },
+          "kind": "left",
+          "purpose": "水表分支按流水号和渠道双键取得余额",
+          "source_lines": [
+            157,
+            160
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_card_record",
+            "column_or_key": "fee_id"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_fee_info",
+            "column_or_key": "fee_id"
+          },
+          "kind": "left",
+          "purpose": "卡表分支取得上期与本期余额",
+          "source_lines": [
+            179,
+            186
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "union_all",
+          "detail": "水表段用 jr_trans_money_in，卡表段用 amount。两段按 created_date 限期，卡表另要求 buy_date 非空。",
+          "source_lines": [
+            145,
+            202
+          ]
+        },
+        {
+          "op": "total",
+          "detail": "明细合并后 ROUND(SUM(实收金额),2)。",
+          "source_lines": [
+            203,
+            227
+          ]
+        }
+      ],
+      "scope_notes": [
+        "人员中心用于下拉。主查询两路按收费员编号筛选，无人员中心姓名关联。卡表段的可选渠道/收费员分支出现未定义别名 t7。传这些参数时需核对。"
+      ],
+      "id": "15",
+      "title": "缴费记录单户-赤峰",
+      "request": "查询单户/单表在指定日期区间内的缴费流水：水表预存与卡表充值两段的流水号、表身号、缴费日期、上期/本期余额与实收金额，并给出实收总计。",
+      "source": "sources/15.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 145,
+          "end_line": 227,
+          "tables": [
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_arc_consumer_info",
+            "db_yzl2_tenant_851315.tb_card_record",
+            "db_yzl2_tenant_851315.tb_daily_chg",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_pregathering_detail",
+            "db_yzl2_tenant_851315.tb_sys_dict_value"
+          ]
+        }
+      ],
+      "option_tables_shown": [
+        "db_user_center.tb_sys_org",
+        "db_user_center.tb_sys_org_type",
+        "db_user_center.tb_sys_role",
+        "db_user_center.tb_sys_role_user",
+        "db_user_center.tb_sys_user",
+        "db_yzl2_tenant_851315.tb_cpd_book"
+      ],
+      "options_source_line": 102
+    },
+    {
+      "retrieval_concepts": [
+        "缴费记录大表",
+        "非卡表及卡表",
+        "第三方提现",
+        "退费",
+        "票据状态",
+        "收费员"
+      ],
+      "grain": "三路流水合并后的明细和合计，物理行唯一性待核",
+      "entry_tables": [
+        {
+          "role": "非卡表与历史名单分支",
+          "table": "db_yzl2_tenant_851315.tb_daily_chg"
+        },
+        {
+          "role": "预收明细",
+          "table": "db_yzl2_tenant_851315.tb_pregathering_detail"
+        },
+        {
+          "role": "卡表充值分支",
+          "table": "db_yzl2_tenant_851315.tb_card_record"
+        },
+        {
+          "role": "充值账单",
+          "table": "db_yzl2_tenant_851315.tb_fee_info"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_daily_chg",
+            "column_or_key": "jr_serialid"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_pregathering_detail",
+            "column_or_key": "jr_serialid"
+          },
+          "kind": "left",
+          "purpose": "普通分支取余额与收费人，本表只按流水号。15 号另有渠道双键。",
+          "source_lines": [
+            275,
+            282
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_card_record",
+            "column_or_key": "fee_id"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_fee_info",
+            "column_or_key": "fee_id"
+          },
+          "kind": "inner",
+          "purpose": "卡表分支取充值账单及余额",
+          "source_lines": [
+            337,
+            339
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_pregathering_detail",
+            "column_or_key": "charge_worker"
+          },
+          "to": {
+            "table": "db_user_center.tb_sys_user",
+            "column_or_key": "id"
+          },
+          "kind": "left",
+          "purpose": "非卡表/名单分支的收费员。后续 WHERE 排除 admin 会筛掉未匹配人员",
+          "source_lines": [
+            275,
+            296
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_card_record",
+            "column_or_key": "charge_worker"
+          },
+          "to": {
+            "table": "db_user_center.tb_sys_user",
+            "column_or_key": "id"
+          },
+          "kind": "left",
+          "purpose": "卡表分支的收费员。后续 WHERE 排除 admin",
+          "source_lines": [
+            337,
+            352
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_invoice_print_detail",
+            "column_or_key": "print_id"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_invoice_print_record",
+            "column_or_key": "id"
+          },
+          "kind": "inner_exists",
+          "purpose": "在开票时间区间检查状态 2，关联两种流水号",
+          "source_lines": [
+            221,
+            247
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "split_sources",
+          "detail": "非卡表按 created_date。卡表按 buy_date 且要求 fee_code IS NULL。第三路只处理原 SQL 指定名单。三路 UNION ALL。",
+          "source_lines": [
+            249,
+            416
+          ]
+        },
+        {
+          "op": "lookup",
+          "detail": "当前客户档案和注销档案 UNION ALL，按查询区间预查开票标志，再挂回业务流水。",
+          "source_lines": [
+            221,
+            286
+          ]
+        },
+        {
+          "op": "net_and_fee",
+          "detail": "分支一/三的 YCTF 实收取负出账金额，RT 的 money_in 为入减出。卡表 RT 为 amount 减 give_change。现金提现费为 0，其他按各分支原始入账额或 amount × 0.002，提现额乘 0.998。",
+          "source_lines": [
+            250,
+            388
+          ]
+        },
+        {
+          "op": "total",
+          "detail": "等各分支合并后求和，提现手续费与提现金额在合计层 ROUND 至两位。",
+          "source_lines": [
+            428,
+            479
+          ]
+        }
+      ],
+      "scope_notes": [
+        "状态只回答查询区间内的有效开票记录。九条流水号是本报表受限例外，不将名单复制到通用规则。现行和注销档案可能放大流水行数，需图谱/数据核定。"
+      ],
+      "id": "16",
+      "title": "缴费记录大表-赤峰",
+      "request": "按日期区间列出每一笔收费/充值流水（预存、退费、卡表充值），带户号户名地址、实收金额、结算方式、第三方提现手续费、退费与开票状态、收费员，并给出合计。",
+      "source": "sources/16.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_user_center",
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 211,
+          "end_line": 479,
+          "tables": [
+            "db_user_center.tb_sys_user",
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_info_cancel",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_arc_consumer_info",
+            "db_yzl2_tenant_851315.tb_base_meter",
+            "db_yzl2_tenant_851315.tb_base_meter_type",
+            "db_yzl2_tenant_851315.tb_card_record",
+            "db_yzl2_tenant_851315.tb_daily_chg",
+            "db_yzl2_tenant_851315.tb_fee_info",
+            "db_yzl2_tenant_851315.tb_invoice_print_detail",
+            "db_yzl2_tenant_851315.tb_invoice_print_record",
+            "db_yzl2_tenant_851315.tb_pregathering_detail",
+            "db_yzl2_tenant_851315.tb_sys_dict_value"
+          ]
+        }
+      ],
+      "option_tables_shown": [
+        "db_user_center.tb_sys_org",
+        "db_user_center.tb_sys_org_type",
+        "db_user_center.tb_sys_role",
+        "db_user_center.tb_sys_role_user",
+        "db_user_center.tb_sys_user",
+        "db_yzl2_tenant_851315.tb_alg_fee_price",
+        "db_yzl2_tenant_851315.tb_base_factory",
+        "db_yzl2_tenant_851315.tb_charge_channel",
+        "db_yzl2_tenant_851315.tb_cpd_book",
+        "db_yzl2_tenant_851315.tb_sys_dict_value",
+        "db_yzl2_tenant_851315.tb_sys_settle_way"
+      ],
+      "options_source_line": 129
+    },
+    {
+      "retrieval_concepts": [
+        "补卡",
+        "旧卡号",
+        "操作员",
+        "手续费",
+        "逐笔",
+        "合计"
+      ],
+      "grain": "按补卡明细展示九列去重，另附合计",
+      "entry_tables": [
+        {
+          "role": "补卡业务流水",
+          "table": "db_yzl2_tenant_851315.tb_card_record"
+        }
+      ],
+      "relation_hints": [
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_card_record",
+            "column_or_key": "client_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_info",
+            "column_or_key": "client_no"
+          },
+          "kind": "inner",
+          "purpose": "以户号补户名、地址",
+          "source_lines": [
+            156,
+            157
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_info",
+            "column_or_key": "client_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_price",
+            "column_or_key": "client_no"
+          },
+          "kind": "inner",
+          "purpose": "取客户关联的水价算法编号",
+          "source_lines": [
+            157,
+            158
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_arc_client_price",
+            "column_or_key": "algorithm_no"
+          },
+          "to": {
+            "table": "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "column_or_key": "algorithm_no"
+          },
+          "kind": "inner",
+          "purpose": "取得用水类别 algorithm_name",
+          "source_lines": [
+            158,
+            159
+          ]
+        },
+        {
+          "from": {
+            "table": "db_yzl2_tenant_851315.tb_card_record",
+            "column_or_key": "created_by"
+          },
+          "to": {
+            "table": "db_user_center.tb_sys_user",
+            "column_or_key": "id"
+          },
+          "kind": "inner",
+          "purpose": "跨库取操作员 real_name",
+          "source_lines": [
+            154,
+            160
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "filter",
+          "detail": "原表按 busi_type=3、created_date BETWEEN 起止及 algorithm_name <> '低保水费' 筛选。",
+          "source_lines": [
+            156,
+            163
+          ]
+        },
+        {
+          "op": "literal",
+          "detail": "每个展示明细的手续费取常量 30 元，旧卡号取卡流水 card_no。",
+          "source_lines": [
+            147,
+            155
+          ]
+        },
+        {
+          "op": "distinct",
+          "detail": "按户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员、补卡备注整行去重。",
+          "source_lines": [
+            145,
+            155
+          ]
+        },
+        {
+          "op": "aggregate_append",
+          "detail": "从同一去重明细计算 SUM(手续费)、COUNT(1)，UNION ALL 追加合计。原版笔数落在操作员列。",
+          "source_lines": [
+            170,
+            193
+          ]
+        }
+      ],
+      "scope_notes": [
+        "类型码、固定费率、排除低保水费都可还原本报表。其业务原因和公司范围的适用性待确认。展示旧卡号来自流水，卡号筛选用档案 card_no。无明细时 COUNT 为 0，SUM 为 NULL。"
+      ],
+      "id": "17",
+      "title": "补卡报表",
+      "request": "按日期区间列出每一次补卡业务：户号、户名、地址、旧卡号、用水类别、手续费、补卡时间、操作员和备注，并给出合计。",
+      "source": "sources/17.md",
+      "evidence_status": "有原 SQL 实现证据。企业通用口径待业务确认。",
+      "result_databases": [
+        "db_user_center",
+        "db_yzl2_tenant_851315"
+      ],
+      "sql_blocks": [
+        {
+          "role": "主结果",
+          "start_line": 145,
+          "end_line": 193,
+          "tables": [
+            "db_user_center.tb_sys_user",
+            "db_yzl2_tenant_851315.tb_alg_fee_price",
+            "db_yzl2_tenant_851315.tb_arc_client_info",
+            "db_yzl2_tenant_851315.tb_arc_client_price",
+            "db_yzl2_tenant_851315.tb_card_record"
+          ]
+        }
+      ],
+      "option_tables_shown": [
+        "db_user_center.tb_sys_user",
+        "db_yzl2_tenant_851315.tb_alg_fee_price"
+      ],
+      "options_source_line": 108,
+      "calculation_preview": {
+        "amount_per_detail": {
+          "kind": "literal",
+          "value": 30,
+          "unit": "元/去重明细行",
+          "business_scope": "仅按本版本补卡报表复现"
+        },
+        "on_inputs_known": {
+          "input": "n 为原展示九列 DISTINCT 后明细行数",
+          "count": "n",
+          "sum": {
+            "if_n_positive": "30 × n",
+            "if_n_zero": null
+          }
+        },
+        "unresolved": [
+          "类型 3 是否涵盖全部业务补卡",
+          "固定金额与低保排除的业务适用范围",
+          "同户多水价记录是否应增加展示明细"
+        ],
+        "legacy_presentation": {
+          "count_column": "操作员",
+          "source": {
+            "case": "17",
+            "lines": [
+              182,
+              193
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "19",
+      "title": "CF赤峰普票（空壳报表说明）",
+      "source": "sources/19.md",
+      "condition": "本版本 dataSets 数量为 0，无取数接口或 SQL",
+      "status": "needs_source",
+      "result_databases": [],
+      "entry_tables": [],
+      "operations": [],
+      "evidence": {
+        "case": "19",
+        "lines": [
+          14,
+          28
+        ]
+      }
+    }
+  ]
+}

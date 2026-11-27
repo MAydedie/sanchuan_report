@@ -1,0 +1,14 @@
+{
+  "03": {
+    "selected_utf8_bytes": 8506,
+    "wire_gzip_bytes": 2686,
+    "reduction_percent": 68.4,
+    "lossless_json_roundtrip": true
+  },
+  "17": {
+    "selected_utf8_bytes": 14877,
+    "wire_gzip_bytes": 4284,
+    "reduction_percent": 71.2,
+    "lossless_json_roundtrip": true
+  }
+}

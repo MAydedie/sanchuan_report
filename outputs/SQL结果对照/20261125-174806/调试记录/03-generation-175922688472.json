@@ -1,0 +1,26 @@
+{
+  "generationMode": "reviewed_report",
+  "caseId": "03",
+  "generationVersion": "reviewed-report-1",
+  "sourceHash": "274ab6bb7c6b996414801b51db8969523b7c113d66bfa2db67242e9ce03fa706",
+  "model": "deepseek-flash",
+  "unavailableParameters": [],
+  "openItems": [
+    "标题与取数有差异。经澄清若需未销账单、欠费金额或账龄，这张历史报表仅可作为近似案例。"
+  ],
+  "status": "insufficient_evidence",
+  "questions": [],
+  "message": "模型生成结果未通过报表结构校验：AST 表或别名不在已绑定作用域",
+  "id": "54b28172-34ab-4739-8a4e-258ff6f939ac",
+  "createdAt": "2026-11-25T09:59:22.656Z",
+  "dataset": "302691a2917756aedf9ad1b57e4eaa84daaadc0ccec157f14df501716190a8ea",
+  "session": "06daa36a-a33f-4b3c-b8f3-05cc756d397b",
+  "question": "按户展示客户基础信息、可用余额、水表编号与水表状态，可用于按户号/户名/地址/表身号/余额/水表状态/厂家等条件筛选出需要关注的用户。",
+  "versions": {
+    "catalog": "sql-catalog-1.3.0",
+    "prompt": "sql-grounding-1.3.11",
+    "node": "v22.20.0"
+  },
+  "executed": false,
+  "requestId": "cf53a2e3-21db-47b4-93fd-0fab202873e0"
+}

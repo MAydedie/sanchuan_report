@@ -1,0 +1,424 @@
+{
+  "endpoint": "http://127.0.0.1:8792/v1/preprocess",
+  "rows": {
+    "E": {
+      "http": 200,
+      "packet": {
+        "contract_version": "0.1",
+        "request_id": "e2dd3ca2-aba0-467c-bd34-1bef8074fcbd",
+        "status": "ready_for_match",
+        "request": {
+          "text": "复水业务要拿任务号核对交接记录。每笔任务并排看最先发起的人叫什么、后来分派的人叫什么，两个姓名都要，复水执行人的名字不用。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [
+            "db_yzl2_tenant_851315",
+            "db_user_center"
+          ],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [
+            {
+              "ref": "t1",
+              "role": "复水流程",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_cpd_restore_water"
+                }
+              },
+              "column_names": [
+                "restore_no",
+                "initiate_by",
+                "assign_by",
+                "restore_by"
+              ],
+              "evidence_refs": [
+                "ddl-t1"
+              ]
+            },
+            {
+              "ref": "t3",
+              "role": "tb_sys_user",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_user_center",
+                  "table": "tb_sys_user"
+                }
+              },
+              "column_names": [
+                "id",
+                "real_name"
+              ],
+              "evidence_refs": [
+                "ddl-t3"
+              ]
+            }
+          ],
+          "joins": []
+        },
+        "semantics": {
+          "steps": [
+            {
+              "id": "s0",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "任务号核对交接记录",
+                "detail": "以复水任务号作为核对业务键；任务号取t1.restore_no，保留原始任务编号，不做拆分",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_restore_water.restore_no"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1"
+              ]
+            },
+            {
+              "id": "s1",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "最先发起的人叫什么",
+                "detail": "最先发起的人叫什么",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_restore_water.initiate_by",
+                  "db_user_center.tb_sys_user.real_name"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1",
+                "ddl-t3"
+              ]
+            },
+            {
+              "id": "s2",
+              "op": "project",
+              "inputs": [],
+              "args": {
+                "requirement_span": "后来分派的人叫什么",
+                "detail": "后来分派的人叫什么",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_cpd_restore_water.assign_by",
+                  "db_user_center.tb_sys_user.real_name"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1",
+                "ddl-t3"
+              ]
+            }
+          ],
+          "mode": "独立业务规则组合",
+          "grain": "每笔复水任务一行，核对任务号，并展示最先发起人姓名和后来分派人姓名",
+          "partial": true,
+          "applied_rule_ids": []
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "ddl-t1",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_cpd_restore_water"
+          },
+          {
+            "id": "ddl-t3",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_user_center.tb_sys_user"
+          }
+        ],
+        "open_items": [
+          "复水任务号restore_no是否为唯一核对键、是否存在子编号需合并待核",
+          "发起人initiate_by与分派人assign_by到用户中心人员主键id的连接关系及是否存工号待核",
+          "人员档案同一id是否仅一条有效记录、real_name空值如何展示待核",
+          "时间范围未指定，是否需要按发起时间或分派时间筛选待核",
+          "部分关系未能与所选物理表对齐，待图谱查找。",
+          "“最先发起的人叫什么”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。",
+          "“后来分派的人叫什么”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [],
+          "selection": "rules_only",
+          "binding_state": "awaiting_graph",
+          "planning_mode": "rules_only",
+          "diagnostics": [
+            {
+              "stage": "planner",
+              "kind": "invalid_structure",
+              "detail": "steps.0.rule"
+            }
+          ]
+        }
+      }
+    },
+    "F": {
+      "http": 200,
+      "packet": {
+        "contract_version": "0.1",
+        "request_id": "09c46351-ad26-4fa1-8367-78097d89b38c",
+        "status": "ready_for_match",
+        "request": {
+          "text": "仓储报数以水表首次检定日为准，给定起止两天都要算。报出各仓库在区间里有几只不同表身号的入库设备，仓库即使同名也分开，每个仓库留一条结果。",
+          "tenant": "851315",
+          "default_database": "db_yzl2_tenant_851315",
+          "result_databases": [
+            "db_yzl2_tenant_851315"
+          ],
+          "evidence_refs": [
+            "input"
+          ]
+        },
+        "graph_hints": {
+          "tables": [
+            {
+              "ref": "t2",
+              "role": "水表入库",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_wm_in"
+                }
+              },
+              "column_names": [
+                "id",
+                "meter_no",
+                "wm_in_warehouse_no",
+                "wm_in_date",
+                "deleted"
+              ],
+              "evidence_refs": [
+                "ddl-t2"
+              ]
+            },
+            {
+              "ref": "t3",
+              "role": "水表入库记录表",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_wm_inbound_record"
+                }
+              },
+              "column_names": [
+                "store_id",
+                "store_name",
+                "batch_no",
+                "created_by"
+              ],
+              "evidence_refs": [
+                "ddl-t3"
+              ]
+            },
+            {
+              "ref": "t4",
+              "role": "水表入库明细表（完整版）",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_wm_inbound_detail"
+                }
+              },
+              "column_names": [
+                "meter_no",
+                "batch_no",
+                "verification_date"
+              ],
+              "evidence_refs": [
+                "ddl-t4"
+              ]
+            },
+            {
+              "ref": "t1",
+              "role": "tb_base_store",
+              "use": "业务取数候选",
+              "selector": {
+                "type": "X.TableAnchor",
+                "properties": {
+                  "database": "db_yzl2_tenant_851315",
+                  "table": "tb_base_store"
+                }
+              },
+              "column_names": [
+                "id",
+                "store_name"
+              ],
+              "evidence_refs": [
+                "ddl-t1"
+              ]
+            }
+          ],
+          "joins": []
+        },
+        "semantics": {
+          "steps": [
+            {
+              "id": "s0",
+              "op": "filter",
+              "inputs": [],
+              "args": {
+                "requirement_span": "以水表首次检定日",
+                "detail": "限定入库明细的检定日期（首次检定时间）作为筛选日期字段；该字段即业务所称首次检定日，待核",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": []
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            },
+            {
+              "id": "s1",
+              "op": "distinct",
+              "inputs": [],
+              "args": {
+                "requirement_span": "不同表身号",
+                "detail": "按仓库实体与表身号组合去重，得到每个仓库下的唯一表身号集合",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_base_store.id",
+                  "db_yzl2_tenant_851315.tb_wm_inbound_detail.meter_no"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1",
+                "ddl-t4"
+              ]
+            },
+            {
+              "id": "s2",
+              "op": "count",
+              "inputs": [
+                "s1"
+              ],
+              "args": {
+                "requirement_span": "有几只不同表身号的入库设备",
+                "detail": "有几只不同表身号的入库设备",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": []
+              },
+              "evidence_refs": [
+                "input"
+              ]
+            },
+            {
+              "id": "s3",
+              "op": "group",
+              "inputs": [],
+              "args": {
+                "requirement_span": "仓库即使同名也分开，每个仓库留一条结果",
+                "detail": "按仓库实体主键 t1.id 分组（不用仓库名称分组），输出仓库名称与数量各一条",
+                "interpretation_status": "需求与目录支持的候选解释，待图谱核定",
+                "fields": [
+                  "db_yzl2_tenant_851315.tb_base_store.id",
+                  "db_yzl2_tenant_851315.tb_base_store.store_name"
+                ]
+              },
+              "evidence_refs": [
+                "input",
+                "ddl-t1"
+              ]
+            }
+          ],
+          "requested_scope": {
+            "date_windows": [
+              {
+                "quote": "以水表首次检定日",
+                "role": "水表首次检定",
+                "use": "window"
+              }
+            ],
+            "row_grains": [],
+            "null_policies": []
+          },
+          "pending_steps": [
+            {
+              "op": "time_window",
+              "requirement_span": "给定起止两天都要算",
+              "reason": "日期窗口尚未绑定当前要求的日期角色：水表首次检定"
+            }
+          ],
+          "mode": "独立业务规则组合",
+          "grain": "每个仓库（按仓库实体区分，即使同名也分开）一行，统计该仓库在闭区间内首次检定日为区间内的入库设备中不同表身号的数量",
+          "partial": true,
+          "applied_rule_ids": []
+        },
+        "evidence": [
+          {
+            "id": "input",
+            "origin": "需求原文",
+            "source": "request.text"
+          },
+          {
+            "id": "ddl-t2",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_wm_in"
+          },
+          {
+            "id": "ddl-t3",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_wm_inbound_record"
+          },
+          {
+            "id": "ddl-t4",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_wm_inbound_detail"
+          },
+          {
+            "id": "ddl-t1",
+            "origin": "报表配置",
+            "source": "schema_catalog.json",
+            "section": "db_yzl2_tenant_851315.tb_base_store"
+          }
+        ],
+        "open_items": [
+          "仓库实体与入库记录的连接键未在候选边中给出：t2.wm_in_warehouse_no 指向 t1.id，t3.store_id 指向 t1.id，但缺少 t2→t3 或 t4→t3 的批次号连接边，需图谱确认 t4.batch_no→t3.batch_no 或 t2.id→t3.batch_no 是否成立",
+          "首次检定日字段确认：t4.verification_date 与 t10/ t15.calibration_date 均标注首次检定时间，需确认正式业务流水采用哪张表及字段",
+          "入库设备口径确认：仅统计正常入库（是否需排除预入库/删除标记 deleted）待核",
+          "t2 的入库流水与 t3/t4 明细的互补关系待核：若明细已能表达入库设备是否仍需 t2 参与",
+          "起止日参数未给出具体值，需业务提供 PARAM('起始日')/PARAM('截止日')",
+          "空值口径：表身号为空是否计入去重计数、仓库无设备时是否输出 0 行待核",
+          "部分关系未能与所选物理表对齐，待图谱查找。",
+          "“给定起止两天都要算”的计算留待核定。日期窗口尚未绑定当前要求的日期角色：水表首次检定",
+          "“有几只不同表身号的入库设备”的候选解释出现无依据的常数、字段或空值口径，已回退到原文。"
+        ],
+        "match_trace": {
+          "case_ids": [],
+          "rule_ids": [],
+          "selection": "rules_only",
+          "binding_state": "awaiting_graph",
+          "planning_mode": "rules_only",
+          "diagnostics": []
+        }
+      }
+    }
+  }
+}

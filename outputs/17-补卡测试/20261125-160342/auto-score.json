@@ -1,0 +1,67 @@
+{
+  "usable": true,
+  "status": "ready_for_match",
+  "prediction_sha256": "e76e512d4635367ea763b29a292a2ae0d498ba63fc357bf8572445214b446c98",
+  "source_sha256": "8a32e9a3b3f05ef2a655a8674e8f76e68fad7d1d606b1ab4da8c2b29941442a3",
+  "source_lines": [
+    [
+      145,
+      193,
+      "result"
+    ]
+  ],
+  "block_citations": [
+    {
+      "role": "result",
+      "source_lines": [
+        145,
+        193
+      ],
+      "verified": true
+    }
+  ],
+  "details": {
+    "databases": {
+      "score": 100.0,
+      "matched": 2,
+      "required": 2,
+      "predicted": 2,
+      "f1_denominator": 4,
+      "missing": [],
+      "extra": []
+    },
+    "tables": {
+      "score": 100.0,
+      "matched": 5,
+      "required": 5,
+      "predicted": 5,
+      "f1_denominator": 10,
+      "missing": [],
+      "extra": []
+    },
+    "relations": {
+      "score": 100.0,
+      "matched": 13,
+      "required": 13,
+      "predicted": 13,
+      "f1_denominator": 26,
+      "missing": [],
+      "extra": []
+    },
+    "calculations": {
+      "score": 100.0,
+      "matched": 38,
+      "required": 38,
+      "predicted": 38,
+      "f1_denominator": 76,
+      "missing": [],
+      "extra": []
+    }
+  },
+  "scores": {
+    "databases": 100.0,
+    "tables": 100.0,
+    "relations": 100.0,
+    "calculations": 100.0
+  }
+}
