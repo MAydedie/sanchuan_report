@@ -1,0 +1,110 @@
+{
+ "版本": "review-v1",
+ "仓库": "MAydedie/sanchuan_report（报表需求预处理线：ReportPrep 赤峰报表需求预处理服务）",
+ "克隆": "C:/Users/Administrator/AppData/Local/Temp/sanchuan_report",
+ "扫描基线": "main @ 6cf76ce（Initial commit，357 文件）",
+ "条目": [
+  {
+   "id": "R01",
+   "文件": "reportprep/services/preprocessor.py",
+   "候选": "机器分 3（需人工确认）：模板选择/组包主模型任务，INSTRUCTIONS 提示词固定值指令 4 处 + 校验拒绝后 repair 重问循环（411 首问 + 435 修复重问）",
+   "建议判定": "可窄（部分，增量待逐位核定）",
+   "三条标准自评": {
+    "判断空间封闭": "基本封闭——mode 仅 replay/compose/clarify/no_source 四枚举；case_ids/joins 仅复制候选 ID（提示词明令「仅复制 ID，服务端会从证据中查出关联详情」）；tables 仅限案例结果表或 schema_candidates 全限定名；steps.op 是封闭枚举",
+    "能钉原文": "是——grain 须逐字摘录 text；步骤 quote 逐字引用且代码强制校验（第 561 行 step.quote not in builder.request.text 直接拒绝）",
+    "客观唯一": "是——输出经 Pydantic Selection + _materialize 本地证据素材化，InvalidPlanError → repair 重问 → 可恢复错误走 _local_original 本地回退；审定原问已有确定性路径（reviewed_full_request，第 382 行）"
+   },
+   "证据": [
+    "提示词 INSTRUCTIONS（59 行起）：禁止生成 SQL、禁止发明物理名称，候选全部由服务端注入",
+    "第 411 行 generate_json 首问调用；435 行 repair 重问；414/445/450 三处 _local_original 本地回退",
+    "第 561 行：步骤引用不在需求原文中即拒绝入计划（模型编造无法落地）",
+    "已有本地确定性路径：负例判断（builder.no_source）、审定原问直取（reviewed_full_request）、检索先行（_retrieve_templates）",
+    "模型异常时走 _local_original 或部分计划（本地证据足够时返回 partial）"
+   ],
+   "反例与风险": "replay/compose/clarify 的模式选择与「选哪个案例有据」是业务语义判断，属开放语义不可窄——与三线判据口径一致；可窄增量只可能在「候选唯一时代码直判跳过模型」这类判断位，具体逐位核定须在实施阶段做，本条只定范围不定细则",
+   "待人工核验": true,
+   "代审方": "AI",
+   "人工闸": {
+    "判定": "采纳",
+    "签字": "用户·会话指令",
+    "日期": "2026-11-27"
+   }
+  },
+  {
+   "id": "R02",
+   "文件": "reportprep/services/rule_engine.py",
+   "候选": "机器分 3（需人工确认）：两处模型调用——intent 拆词（342）+ planner 组包（413），带白名单约束与重试 2 次循环",
+   "建议判定": "可窄（部分）——intent 开放不可窄，planner 候选封闭可窄",
+   "三条标准自评": {
+    "判断空间封闭": "分两半——intent 调用（342）：自由文本拆业务概念，开放语义；planner 调用（413）：表须用本轮提供的 tN 标识（越界即 ValueError）、joins 用 edge ID、steps.op 封闭枚举，候选完全封闭",
+    "能钉原文": "是——intent 侧 facets.quote 必须 in request.text（第 372 行附近本地校验，编造即弃）；planner 侧 quote 同样逐字",
+    "客观唯一": "是——planner 输出经 Choice 校验 + tN 白名单 + 最多 2 次重试，失败落 _local_handoff 本地交接（379/438）；模型不可用不阻塞，返回本地计划"
+   },
+   "证据": [
+    "第 342 行 intent 调用：entity_ids 越界/非 int 丢弃（代码自证「0 <= i < len(self.entities)」），facets.quote 不在原文即弃",
+    "第 413 行 planner 调用：messages(PLAN, context)，context 只含服务端算出的表候选/连接候选/运算规则",
+    "第 431 行附近：t not in tables 直接 ValueError「表须使用本轮提供的 tN 标识」",
+    "tests/test_rule_mode_isolation.py：rules_only 模式 model.generate_json.assert_not_awaited()——已存在「纯代码路径零模型调用」的隔离测试先例",
+    "_local_handoff 两处：模型全挂也能出本地计划"
+   ],
+   "反例与风险": "intent 的业务概念拆词是开放语义（口语→业务名称），任何规则接管都会引入方言/新词漏拆风险，不可窄；可窄位是 planner「候选唯一时直判」——但 candidate 唯一性判定本身要代码实现，须防把「只有一个候选」误当成「唯一正确」；rules_only 模式已零模型，wkb 预填若做须与该模式互斥关系写明",
+   "待人工核验": true,
+   "代审方": "AI",
+   "人工闸": {
+    "判定": "采纳",
+    "签字": "用户·会话指令",
+    "日期": "2026-11-27"
+   }
+  },
+  {
+   "id": "R03",
+   "文件": "reportprep/extraction/text_evidence.py + extraction/__main__.py",
+   "候选": "机器低分：DeepSeekExtractorModel（LangExtract 包装，78 行）+ CLI 装配（118 行），对报表文档 1.1/2.2 节做模型提取",
+   "建议判定": "不适配（离线数据准备工具链，开放语义）",
+   "三条标准自评": {
+    "判断空间封闭": "否——从报表文档原文提取业务要素，开放语义",
+    "能钉原文": "是——LangExtract 机制自带原文对齐，但提取结果是数据准备的原料而非请求路径上的决策",
+    "客观唯一": "否——提取结果随模型波动，属一次性数据加工"
+   },
+   "证据": [
+    "extraction/__main__.py 是独立 CLI（--with-text 开关），产 data/ 下的知识/规则文件，不在服务请求路径（api/app.py 不引用）",
+    "产出物（knowledge.json/portable_rules.json）一旦审定即为离线数据，与 wkb「请求路径上的模型调用」不同位"
+   ],
+   "反例与风险": "无——工具链与三线任何已赋能位无同构关系；硬约束「LLM 只做转换」在此天然成立（提取就是转换）",
+   "待人工核验": true,
+   "代审方": "AI",
+   "人工闸": {
+    "判定": "采纳",
+    "签字": "用户·会话指令",
+    "日期": "2026-11-27"
+   }
+  },
+  {
+   "id": "R04",
+   "文件": "传输/装配/评估/文档 5 文件：llm/client.py（网关）、api/app.py（装配）、evaluation/simulate.py（评估模拟）、调用链导读.py（文档）、tests/test_workflow.py（测试）",
+   "候选": "机器间接传播召回：client.py 重问循环、simulate.py validate_plan 拒绝分支、其余为引用传播",
+   "建议判定": "不在赋能范围（网关/装配/测试/文档，无业务判断位）",
+   "三条标准自评": {
+    "判断空间封闭": "不适用——client.py 是 OpenAI 兼容传输网关（httpx + chat/completions，纯转换）；app.py 仅注入 client；simulate.py 是评估工具；导读与测试不参与请求路径",
+    "能钉原文": "不适用",
+    "客观唯一": "不适用——client 的 DeepSeekError/Timeout 分类是传输错误语义，非业务决策"
+   },
+   "证据": [
+    "client.py：模型名/地址来自 config/settings.toml，DPAPI 凭据本机存（明确不入仓）",
+    "app.py 第 28 行：DeepSeekClient(settings) 单点注入 Preprocessor，无业务逻辑",
+    "evaluation/simulate.py 与 tests/ 不在服务运行路径"
+   ],
+   "反例与风险": "无；网关若是未来做「按位管开关」的挂点，属实施阶段选址，本条只定范围",
+   "待人工核验": true,
+   "代审方": "AI",
+   "人工闸": {
+    "判定": "采纳",
+    "签字": "用户·会话指令",
+    "日期": "2026-11-27"
+   }
+  }
+ ],
+ "扫描器记录": "首扫仅召回 1 任务（client.py）——扫描器不认 ReportPrep 的 DeepSeekClient/generate_json 包装；已扩 wkb/scanner.py py 模式（generate_json(/DeepSeekClient(/DeepSeekExtractorModel()，重扫 9 任务。该修复在我们自己的 SDK 仓（lkytyc/sanchuan），赋能对象仓零改动。",
+ "独立性说明": "识别仅基于仓内代码静态阅读，未运行其服务、未调 DeepSeek、未查看任何外部输出；赋能对象仓文件零改动。",
+ "签收说明": "四条判定经用户会话批示「全采纳」（2026-11-27），由 AI 代填；签字栏记「用户·会话指令·2026-11-27」。"
+}

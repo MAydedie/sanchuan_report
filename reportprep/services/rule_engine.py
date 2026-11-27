@@ -335,6 +335,15 @@ class RuleEngine:
                 ["目前只有单据或报表名称，请说明需要每行列出什么、要统计哪些指标，或提供对应的数据集。"],
             )
         facets = literal_facets(request.text)
+        # wkb 预填（默认关）：判据 P1 命中时以纯代码计划替代 intent+planner 两次模型调用。
+        try:
+            from wkb.prefill import 预填计划
+        except ImportError:
+            预填计划 = None
+        if 预填计划 is not None:
+            prefilled = 预填计划(self, request, facets)
+            if prefilled is not None:
+                return prefilled
         semantic_names = []
         unavailable = False
         try:

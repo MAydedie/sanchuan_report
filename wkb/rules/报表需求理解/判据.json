@@ -1,0 +1,37 @@
+{
+ "版本": "wkb-prefill-v1",
+ "来源": "人工闸/报表线-终审核对单.json（R01~R04 已签收，用户·会话指令·2026-11-27）",
+ "开关": "WKB_REPORT_PREFILL（缺省 off，仅显式 on/1/true 启用）",
+ "对象": "MAydedie/sanchuan_report @ main 6cf76ce",
+ "规则": [
+  {
+   "id": "P1",
+   "位": "reportprep/services/rule_engine.py prepare_one（intent+planner 两次模型调用）",
+   "判定": "启用时：若 _stated_intent 命中唯一无歧义意图（冲突/费率/多周期一律不命中），且候选表可被需求原文锚定（物理表名或业务描述逐字出现），则跳过两次模型调用，以代码合成 Choice 并走既有 _materialize 校验产出计划",
+   "状态": "启用",
+   "依据": "R02 采纳（planner 候选封闭可窄）；确定性提取复用仓内已验证的 original_fallback._stated_intent",
+   "校验": "输出仍经 Choice/Step 模型校验与 _materialize；open_items 明示字段/连接键/剩余口径待图谱核对"
+  },
+  {
+   "id": "P2",
+   "位": "reportprep/services/rule_engine.py intent 拆词",
+   "判定": "永不单独窄化（口语→业务概念是开放语义）；P1 仅在确定性提取可完整替代 intent+planner 时整体跳过",
+   "状态": "红线",
+   "依据": "R02 反例与风险（已签收）"
+  },
+  {
+   "id": "P3",
+   "位": "reportprep/services/preprocessor.py",
+   "判定": "本版不实施预填；可窄增量待逐位核定（mode 选择与案例取舍是业务语义）",
+   "状态": "待核",
+   "依据": "R01 采纳时的建议判定：可窄（部分，增量待逐位核定）"
+  },
+  {
+   "id": "P4",
+   "位": "extraction 工具链、llm/client.py 网关、api/app.py 装配、evaluation/simulate.py、调用链导读.py、tests/",
+   "判定": "不在赋能范围（离线工具/传输/装配/评估/文档/测试，无业务判断位）",
+   "状态": "范围外",
+   "依据": "R03/R04 采纳"
+  }
+ ]
+}
